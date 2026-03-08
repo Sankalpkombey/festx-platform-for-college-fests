@@ -199,20 +199,27 @@ const MyEvents = () => {
                         <p className="p-4 text-sm text-muted-foreground">No registrants yet.</p>
                       ) : (
                         <div className="divide-y divide-foreground/10">
-                          <div className="grid grid-cols-[1fr_1fr_1fr_120px] gap-2 px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                          <div className="grid grid-cols-[1fr_1fr_1fr_100px_60px] gap-2 px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                             <span>Name</span>
                             <span>College</span>
                             <span>Phone</span>
                             <span>Registered</span>
+                            <span></span>
                           </div>
                           {event.registrants.map((reg) => (
-                            <div key={reg.id} className="grid grid-cols-[1fr_1fr_1fr_120px] gap-2 px-4 py-3 text-sm items-center">
+                            <div key={reg.id} className="grid grid-cols-[1fr_1fr_1fr_100px_60px] gap-2 px-4 py-3 text-sm items-center">
                               <span className="font-medium truncate">{reg.display_name || 'Unknown'}</span>
                               <span className="text-muted-foreground truncate">{reg.college_name || '—'}</span>
                               <span className="text-muted-foreground truncate">{reg.phone || '—'}</span>
                               <span className="text-muted-foreground text-xs">
                                 {new Date(reg.registered_at).toLocaleDateString()}
                               </span>
+                              <button
+                                onClick={() => setSelectedRegistrant(reg)}
+                                className="text-[11px] font-medium uppercase underline hover:no-underline"
+                              >
+                                View
+                              </button>
                             </div>
                           ))}
                         </div>
