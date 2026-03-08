@@ -181,6 +181,11 @@ const Discover = () => {
 
     if (selectedCategory !== 'all' && event.category !== selectedCategory) return false;
 
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      if (!event.title.toLowerCase().includes(q) && !event.address.toLowerCase().includes(q)) return false;
+    }
+
     if (!date) return true;
     const eventDate = new Date(event.target_date);
     const selectedDate = new Date(date);
