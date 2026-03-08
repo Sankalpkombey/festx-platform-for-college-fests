@@ -292,9 +292,22 @@ const Discover = () => {
         </div>
       </section>
 
+      {/* Marquee Strip */}
+      <MarqueeStrip />
+
       {/* Auto-scrolling Events Carousel */}
       <section className="h-screen snap-start snap-always flex items-center">
         <EventsCarousel />
+      </section>
+
+      {/* Stats Counter */}
+      <section className="h-screen snap-start snap-always flex items-center justify-center">
+        <StatsCounter />
+      </section>
+
+      {/* Featured Event Spotlight */}
+      <section className="h-screen snap-start snap-always">
+        <FeaturedEvent />
       </section>
 
       {/* Events Section */}
