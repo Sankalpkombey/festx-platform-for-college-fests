@@ -211,6 +211,14 @@ const Discover = () => {
     );
   });
 
+  // Reset visible count when filters change
+  useEffect(() => {
+    setVisibleCount(EVENTS_PER_PAGE);
+  }, [selectedCategory, searchQuery, date]);
+
+  const paginatedEvents = filteredEvents.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredEvents.length;
+
   const scrollToEvents = () => {
     const eventsSection = document.getElementById('events-section');
     eventsSection?.scrollIntoView({ behavior: 'smooth' });
