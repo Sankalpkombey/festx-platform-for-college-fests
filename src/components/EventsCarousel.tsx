@@ -128,7 +128,14 @@ export const EventsCarousel = () => {
       {/* CTA Button */}
       <div className="flex justify-center mt-6 md:mt-8 px-4">
         <button
-          onClick={() => navigate('/discover')}
+          onClick={() => {
+            const section = document.getElementById('events-section');
+            if (section) {
+              section.scrollIntoView({ behavior: 'smooth' });
+            } else {
+              navigate('/discover');
+            }
+          }}
           className="border border-foreground px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] text-foreground hover:bg-foreground hover:text-background transition-colors duration-200"
         >
           View All Events →
