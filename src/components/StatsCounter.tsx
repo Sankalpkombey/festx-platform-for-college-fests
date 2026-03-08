@@ -105,13 +105,13 @@ export const StatsCounter = () => {
         }}
       />
 
-      <h2 className="relative z-10 text-lg md:text-xl font-medium text-muted-foreground uppercase tracking-[0.2em]">
+      <h2 className="relative z-10 text-lg md:text-xl font-medium text-muted-foreground uppercase tracking-[0.1em] md:tracking-[0.2em]">
         Our community in numbers
       </h2>
 
       <div className="relative z-10 w-full max-w-3xl mx-auto">
         <div className="w-full h-px bg-foreground/10 mb-10 md:mb-14" />
-        <div className="flex flex-wrap items-start justify-center gap-10 md:gap-16 lg:gap-20">
+        <div className="flex flex-wrap items-start justify-center gap-8 md:gap-16 lg:gap-20">
           {stats.map((stat, index) => (
             <Fragment key={stat.label}>
               {index > 0 && (

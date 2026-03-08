@@ -261,10 +261,10 @@ const Discover = () => {
           }}
         />
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-6 md:mb-10 inline-flex flex-col items-center" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>
+          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-medium mb-6 md:mb-10 inline-flex flex-col items-center" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>
             <div className="flex items-center flex-wrap justify-center">
-              <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>Discover</span>
-              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px relative inline-grid text-center overflow-hidden">
+              <span className="border border-foreground px-2 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>Discover</span>
+              <span className="bg-[#ff6bff] border border-foreground px-2 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-4 rounded-[16px] sm:rounded-[20px] md:rounded-[40px] -ml-px relative inline-grid text-center overflow-hidden">
                 {/* Invisible sizer for consistent width */}
                 <span className="invisible col-start-1 row-start-1">{LONGEST_WORD}</span>
                 {ROTATING_WORDS.map((word, i) => (
@@ -282,11 +282,11 @@ const Discover = () => {
               </span>
             </div>
             <div className="flex items-center -mt-px">
-              <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.5s', animationFillMode: 'both' }}>across</span>
-              <span className="border border-l-0 border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.6s', animationFillMode: 'both' }}>colleges</span>
+              <span className="border border-foreground px-2 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.5s', animationFillMode: 'both' }}>across</span>
+              <span className="border border-l-0 border-foreground px-2 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.6s', animationFillMode: 'both' }}>colleges</span>
             </div>
           </h1>
-          <p className="text-sm md:text-base lg:text-[18px] text-foreground max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
+          <p className="text-sm md:text-base lg:text-[18px] text-foreground max-w-2xl mx-auto px-2 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
             Explore fests, hackathons, seminars, sports and more happening across colleges near you.
           </p>
         </div>
@@ -314,7 +314,7 @@ const Discover = () => {
       <section id="events-section" className="min-h-screen snap-start snap-always px-4 md:px-8 pb-16 pt-12 md:pt-20">
         <div>
           {/* Search + Location row */}
-          <div className="flex flex-wrap items-center gap-0 mb-6 md:mb-8 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
+          <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-2 sm:gap-0 mb-6 md:mb-8 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
             <div className="relative w-full sm:w-auto mb-2 sm:mb-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
@@ -357,7 +357,7 @@ const Discover = () => {
           </div>
 
           {/* Category Filter Bar */}
-          <div className="flex flex-wrap gap-0 mb-8 animate-fade-in" style={{ animationDelay: '0.85s', animationFillMode: 'both' }}>
+          <div className="flex gap-0 mb-8 overflow-x-auto scrollbar-hide animate-fade-in" style={{ animationDelay: '0.85s', animationFillMode: 'both' }}>
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.value}
