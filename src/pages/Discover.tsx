@@ -357,7 +357,7 @@ const Discover = () => {
           </div>
 
           {/* Category Filter Bar */}
-          <div className="flex flex-wrap gap-0 mb-8 animate-fade-in" style={{ animationDelay: '0.85s', animationFillMode: 'both' }}>
+          <div className="flex gap-0 mb-8 overflow-x-auto scrollbar-hide animate-fade-in" style={{ animationDelay: '0.85s', animationFillMode: 'both' }}>
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.value}

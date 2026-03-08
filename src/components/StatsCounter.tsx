@@ -111,7 +111,7 @@ export const StatsCounter = () => {
 
       <div className="relative z-10 w-full max-w-3xl mx-auto">
         <div className="w-full h-px bg-foreground/10 mb-10 md:mb-14" />
-        <div className="flex flex-wrap items-start justify-center gap-10 md:gap-16 lg:gap-20">
+        <div className="flex flex-wrap items-start justify-center gap-8 md:gap-16 lg:gap-20">
           {stats.map((stat, index) => (
             <Fragment key={stat.label}>
               {index > 0 && (

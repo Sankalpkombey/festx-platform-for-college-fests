@@ -99,7 +99,7 @@ export const FeaturedEvent = () => {
         <div className="flex gap-3 md:gap-4">
           {units.map((u) => (
             <div key={u.label} className="flex flex-col items-center">
-              <div className="border border-white/30 bg-white/10 backdrop-blur-sm px-3 md:px-5 py-2 md:py-3">
+              <div className="border border-white/30 bg-white/10 backdrop-blur-sm px-2 sm:px-3 md:px-5 py-1.5 sm:py-2 md:py-3">
                 <span className="text-2xl md:text-4xl font-medium text-white tabular-nums">
                   {String(u.value).padStart(2, '0')}
                 </span>
