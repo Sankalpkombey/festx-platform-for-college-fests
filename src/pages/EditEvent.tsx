@@ -558,6 +558,9 @@ const EditEvent = () => {
                   </button>
                 </div>
               </div>
+
+              {/* Registrants Section */}
+              {id && <EventRegistrants eventId={id} />}
             </div>
           </div>
         ) : null}
