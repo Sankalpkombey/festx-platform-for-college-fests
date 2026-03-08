@@ -261,6 +261,9 @@ const Admin = () => {
         description="Manage events and content for your event platform"
       />
       <div className="max-w-4xl mx-auto">
+        <button onClick={() => navigate('/')} className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6">
+          <ArrowLeft className="w-4 h-4" /> Back to home
+        </button>
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-4xl font-normal text-[#1A1A1A] tracking-[-0.02em]">
             Event CMS
