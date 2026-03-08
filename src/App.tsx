@@ -12,6 +12,7 @@ import EditEvent from "./pages/EditEvent";
 import Colleges from "./pages/Colleges";
 import CollegeDetail from "./pages/CollegeDetail";
 import TeamDetail from "./pages/TeamDetail";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
