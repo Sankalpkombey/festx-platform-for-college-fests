@@ -54,6 +54,7 @@ const CreateEvent = () => {
   const [teamId, setTeamId] = useState('');
   const [colleges, setColleges] = useState<CollegeOption[]>([]);
   const [teams, setTeams] = useState<TeamOption[]>([]);
+  const [isApprovedMember, setIsApprovedMember] = useState<boolean | null>(null);
   
   const locationInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
