@@ -182,6 +182,7 @@ export const Navbar: React.FC = () => {
                 >
                   PROFILE
                 </Link>
+                {isCreator && (
                 <Link 
                   to="/my-events" 
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -190,6 +191,7 @@ export const Navbar: React.FC = () => {
                 >
                   MY EVENTS
                 </Link>
+                )}
                 <button 
                   onClick={async () => {
                     await supabase.auth.signOut();
