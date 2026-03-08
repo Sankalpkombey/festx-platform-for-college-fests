@@ -4,7 +4,7 @@ import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
+import { Plus, Users } from 'lucide-react';
 
 interface Team {
   id: string;
@@ -56,12 +56,20 @@ const Teams = () => {
                 <div
                   key={team.id}
                   onClick={() => navigate(`/teams/${team.id}`)}
-                  className="border border-foreground/20 p-5 cursor-pointer hover:border-foreground transition-colors"
+                  className="border border-foreground/20 p-5 cursor-pointer hover:border-foreground transition-colors flex items-start gap-4"
                 >
-                  {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-12 h-12 object-contain mb-3" />}
-                  <h3 className="text-lg font-medium">{team.name}</h3>
-                  {team.colleges?.name && <p className="text-sm text-muted-foreground">{team.colleges.name}</p>}
-                  {team.description && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{team.description}</p>}
+                  <div className="w-14 h-14 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+                    {team.logo_url ? (
+                      <img src={team.logo_url} alt={team.name} className="w-full h-full object-contain" />
+                    ) : (
+                      <Users className="w-6 h-6 text-muted-foreground" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-medium">{team.name}</h3>
+                    {team.colleges?.name && <p className="text-sm text-muted-foreground">{team.colleges.name}</p>}
+                    {team.description && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{team.description}</p>}
+                  </div>
                 </div>
               ))}
             </div>

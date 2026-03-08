@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { GraduationCap, Users } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
@@ -63,8 +64,14 @@ const CollegeDetail = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-4 mb-8">
-            {college.logo_url && <img src={college.logo_url} alt={college.name} className="w-16 h-16 object-contain" />}
+          <div className="flex items-center gap-5 mb-8">
+            <div className="w-20 h-20 rounded-2xl bg-muted flex items-center justify-center shrink-0 overflow-hidden border border-border">
+              {college.logo_url ? (
+                <img src={college.logo_url} alt={college.name} className="w-full h-full object-contain" />
+              ) : (
+                <GraduationCap className="w-8 h-8 text-muted-foreground" />
+              )}
+            </div>
             <div>
               <h1 className="text-3xl md:text-5xl font-medium">{college.name}</h1>
               {(college.city || college.state) && (
@@ -85,10 +92,18 @@ const CollegeDetail = () => {
               <h2 className="text-xl font-medium mb-4">Student Teams</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {teams.map((team) => (
-                  <div key={team.id} onClick={() => navigate(`/teams/${team.id}`)} className="border border-foreground/20 p-4 cursor-pointer hover:border-foreground transition-colors">
-                    {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-10 h-10 object-contain mb-2" />}
-                    <h3 className="font-medium">{team.name}</h3>
-                    {team.description && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{team.description}</p>}
+                  <div key={team.id} onClick={() => navigate(`/teams/${team.id}`)} className="border border-foreground/20 p-4 cursor-pointer hover:border-foreground transition-colors flex items-start gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+                      {team.logo_url ? (
+                        <img src={team.logo_url} alt={team.name} className="w-full h-full object-contain" />
+                      ) : (
+                        <Users className="w-5 h-5 text-muted-foreground" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-medium">{team.name}</h3>
+                      {team.description && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{team.description}</p>}
+                    </div>
                   </div>
                 ))}
               </div>
