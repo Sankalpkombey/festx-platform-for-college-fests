@@ -21,6 +21,20 @@ const eventSchema = z.object({
   description: z.string().trim().min(1, 'Description is required').max(2000, 'Description must be less than 2000 characters'),
 });
 
+interface CollegeOption { id: string; name: string; }
+interface TeamOption { id: string; name: string; }
+
+const CATEGORY_OPTIONS = [
+  { value: 'hackathon', label: 'Hackathon' },
+  { value: 'cultural', label: 'Cultural' },
+  { value: 'sports', label: 'Sports' },
+  { value: 'workshop', label: 'Workshop' },
+  { value: 'seminar', label: 'Seminar' },
+  { value: 'fest', label: 'Fest' },
+  { value: 'competition', label: 'Competition' },
+  { value: 'other', label: 'Other' },
+];
+
 const CreateEvent = () => {
   const [eventName, setEventName] = useState('');
   const [startDate, setStartDate] = useState<Date | undefined>();
@@ -34,6 +48,11 @@ const CreateEvent = () => {
   const [user, setUser] = useState<User | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [category, setCategory] = useState('other');
+  const [collegeId, setCollegeId] = useState('');
+  const [teamId, setTeamId] = useState('');
+  const [colleges, setColleges] = useState<CollegeOption[]>([]);
+  const [teams, setTeams] = useState<TeamOption[]>([]);
   
   const locationInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -59,6 +78,19 @@ const CreateEvent = () => {
     });
 
     return () => subscription.unsubscribe();
+  }, []);
+
+  // Fetch colleges and teams
+  useEffect(() => {
+    const fetchOptions = async () => {
+      const [colRes, teamRes] = await Promise.all([
+        supabase.from('colleges').select('id, name').order('name'),
+        supabase.from('student_teams').select('id, name').order('name'),
+      ]);
+      if (colRes.data) setColleges(colRes.data);
+      if (teamRes.data) setTeams(teamRes.data);
+    };
+    fetchOptions();
   }, []);
 
   useEffect(() => {
@@ -181,18 +213,23 @@ const CreateEvent = () => {
       const creatorName = profile?.display_name || user.email?.split('@')[0] || 'Anonymous';
 
       // Insert event into database
+      const insertData: any = {
+        title: eventName,
+        description: description,
+        date: dateStr,
+        time: timeStr,
+        address: location,
+        background_image_url: publicUrl,
+        target_date: targetDate.toISOString(),
+        creator: creatorName,
+        category: category,
+      };
+      if (collegeId) insertData.college_id = collegeId;
+      if (teamId) insertData.team_id = teamId;
+
       const { error: insertError } = await supabase
         .from('events')
-        .insert({
-          title: eventName,
-          description: description,
-          date: dateStr,
-          time: timeStr,
-          address: location,
-          background_image_url: publicUrl,
-          target_date: targetDate.toISOString(),
-          creator: creatorName,
-        });
+        .insert(insertData);
 
       if (insertError) throw insertError;
 
@@ -352,6 +389,48 @@ const CreateEvent = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
+
+            {/* Category */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="text-[11px] font-medium uppercase tracking-wider text-[#999] mb-1 block">Category</label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full px-3 py-2.5 text-[14px] md:text-[17px] text-black border border-black focus:outline-none bg-white appearance-none cursor-pointer"
+                >
+                  {CATEGORY_OPTIONS.map((c) => (
+                    <option key={c.value} value={c.value}>{c.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-medium uppercase tracking-wider text-[#999] mb-1 block">College</label>
+                <select
+                  value={collegeId}
+                  onChange={(e) => setCollegeId(e.target.value)}
+                  className="w-full px-3 py-2.5 text-[14px] md:text-[17px] text-black border border-black focus:outline-none bg-white appearance-none cursor-pointer"
+                >
+                  <option value="">None</option>
+                  {colleges.map((c) => (
+                    <option key={c.id} value={c.id}>{c.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-medium uppercase tracking-wider text-[#999] mb-1 block">Team</label>
+                <select
+                  value={teamId}
+                  onChange={(e) => setTeamId(e.target.value)}
+                  className="w-full px-3 py-2.5 text-[14px] md:text-[17px] text-black border border-black focus:outline-none bg-white appearance-none cursor-pointer"
+                >
+                  <option value="">None</option>
+                  {teams.map((t) => (
+                    <option key={t.id} value={t.id}>{t.name}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
                 {/* Submit Button */}
                 <div className="group flex items-center self-stretch relative overflow-hidden mt-4 md:mt-8">
