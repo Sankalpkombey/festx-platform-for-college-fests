@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { GraduationCap, Users } from 'lucide-react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { GraduationCap, Users, Plus } from 'lucide-react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
 
 interface College {
   id: string;
