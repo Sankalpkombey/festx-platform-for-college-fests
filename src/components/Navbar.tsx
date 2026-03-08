@@ -10,19 +10,28 @@ export const Navbar: React.FC = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCreator, setIsCreator] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
   const [pendingRoute, setPendingRoute] = useState<string | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
-      if (session?.user) checkCreatorStatus(session.user.id);
+      if (session?.user) {
+        checkCreatorStatus(session.user.id);
+        checkAdminStatus(session.user.id);
+      }
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
-      if (session?.user) checkCreatorStatus(session.user.id);
-      else setIsCreator(false);
+      if (session?.user) {
+        checkCreatorStatus(session.user.id);
+        checkAdminStatus(session.user.id);
+      } else {
+        setIsCreator(false);
+        setIsAdmin(false);
+      }
     });
 
     return () => subscription.unsubscribe();
@@ -38,6 +47,15 @@ export const Navbar: React.FC = () => {
     setIsCreator(!!data && data.length > 0);
   };
 
+  const checkAdminStatus = async (userId: string) => {
+    const { data } = await supabase
+      .from('user_roles')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .limit(1);
+    setIsAdmin(!!data && data.length > 0);
+  };
   useEffect(() => {
     if (user && pendingRoute) {
       navigate(pendingRoute);
@@ -102,6 +120,15 @@ export const Navbar: React.FC = () => {
               className="relative overflow-hidden bg-white text-black h-[34px] px-3 flex items-center text-[11px] font-medium uppercase border-l-0 border border-black leading-none group"
             >
               <span className="relative z-10">MY EVENTS</span>
+              <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
+            </Link>
+            )}
+            {isAdmin && (
+            <Link 
+              to="/admin" 
+              className="relative overflow-hidden bg-white text-black h-[34px] px-3 flex items-center text-[11px] font-medium uppercase border-l-0 border border-black leading-none group"
+            >
+              <span className="relative z-10">ADMIN</span>
               <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
             </Link>
             )}
@@ -190,6 +217,16 @@ export const Navbar: React.FC = () => {
                   style={{ animationDelay: '0.3s', animationFillMode: 'both' }}
                 >
                   MY EVENTS
+                </Link>
+                )}
+                {isAdmin && (
+                <Link 
+                  to="/admin" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex-1 flex items-center justify-center text-[#1A1A1A] text-[17px] font-medium uppercase border-b border-black tracking-[-0.34px] animate-fade-in"
+                  style={{ animationDelay: '0.35s', animationFillMode: 'both' }}
+                >
+                  ADMIN
                 </Link>
                 )}
                 <button 
