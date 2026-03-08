@@ -25,7 +25,7 @@ const CreateTeam = () => {
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     name: '',
-    college_id: '',
+    college_id: searchParams.get('college') || '',
     description: '',
     logo_url: '',
     instagram_url: '',
