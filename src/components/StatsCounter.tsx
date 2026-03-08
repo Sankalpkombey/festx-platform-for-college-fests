@@ -110,7 +110,7 @@ export const StatsCounter = () => {
   }, []);
 
   return (
-    <div ref={ref} className="relative flex flex-col items-center justify-center gap-10 md:gap-14 px-4 py-16">
+    <div ref={ref} className="relative flex flex-col items-center justify-center gap-10 md:gap-14 px-4 py-16 overflow-hidden">
       {/* Background grid pattern */}
       <div
         className="absolute inset-0 opacity-[0.06] pointer-events-none"
