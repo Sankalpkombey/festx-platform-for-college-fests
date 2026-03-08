@@ -16,6 +16,7 @@ import { Footer } from '@/components/Footer';
 import { MarqueeStrip } from '@/components/MarqueeStrip';
 import { StatsCounter } from '@/components/StatsCounter';
 import { FeaturedEvent } from '@/components/FeaturedEvent';
+import { AuthSheet } from '@/components/AuthSheet';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
