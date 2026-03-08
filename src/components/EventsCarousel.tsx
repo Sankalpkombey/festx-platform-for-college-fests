@@ -126,7 +126,7 @@ export const EventsCarousel = () => {
       </div>
 
       {/* CTA Button */}
-      <div className="flex justify-center mt-4 md:mt-5 px-4 pb-1">
+      <div className="flex justify-center mt-2 md:mt-3 px-4 pb-1">
         <button
           onClick={() => {
             const section = document.getElementById('events-section');
