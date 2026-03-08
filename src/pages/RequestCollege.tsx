@@ -25,6 +25,8 @@ const RequestCollege = () => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [logoUrl, setLogoUrl] = useState('');
   const [form, setForm] = useState({
     name: '',
     city: '',
@@ -44,6 +46,40 @@ const RequestCollege = () => {
     };
     check();
   }, [navigate]);
+
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || !e.target.files[0]) return;
+    const file = e.target.files[0];
+
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    if (!validTypes.includes(file.type)) {
+      toast({ title: 'Invalid file type', description: 'Please upload a JPG, PNG, or WebP image', variant: 'destructive' });
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast({ title: 'File too large', description: 'Logo must be less than 2MB', variant: 'destructive' });
+      return;
+    }
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    setUploading(true);
+    const ext = file.name.split('.').pop();
+    const fileName = `${user.id}/${Date.now()}.${ext}`;
+
+    const { error: uploadError } = await supabase.storage.from('college-logos').upload(fileName, file);
+    if (uploadError) {
+      toast({ title: 'Upload failed', description: uploadError.message, variant: 'destructive' });
+      setUploading(false);
+      return;
+    }
+
+    const { data: { publicUrl } } = supabase.storage.from('college-logos').getPublicUrl(fileName);
+    setLogoUrl(publicUrl);
+    setUploading(false);
+    toast({ title: 'Logo uploaded' });
+  };
 
   const handleSubmit = async () => {
     const parsed = requestSchema.safeParse(form);
@@ -65,6 +101,7 @@ const RequestCollege = () => {
       college_email: form.college_email.trim(),
       linkedin_url: form.linkedin_url.trim(),
       designation: form.designation.trim(),
+      logo_url: logoUrl || null,
       requested_by: user.id,
     });
 
@@ -119,6 +156,15 @@ const RequestCollege = () => {
                 <div>
                   <Label htmlFor="website_url">College Website</Label>
                   <Input id="website_url" value={form.website_url} onChange={update('website_url')} className="mt-1" placeholder="https://www.iitm.ac.in" />
+                </div>
+                <div>
+                  <Label htmlFor="logo">College Logo</Label>
+                  {logoUrl && (
+                    <img src={logoUrl} alt="Logo preview" className="w-16 h-16 object-contain mt-1 mb-2 border border-foreground/10 p-1" />
+                  )}
+                  <Input id="logo" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleLogoUpload} disabled={uploading} className="mt-1" />
+                  {uploading && <p className="text-xs text-muted-foreground mt-1">Uploading...</p>}
+                  <p className="text-xs text-muted-foreground mt-1">JPG, PNG, or WebP. Max 2MB.</p>
                 </div>
               </div>
             </div>

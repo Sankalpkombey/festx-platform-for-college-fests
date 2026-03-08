@@ -9,6 +9,7 @@ interface CollegeRequest {
   city: string | null;
   state: string | null;
   website_url: string | null;
+  logo_url: string | null;
   college_id_number: string | null;
   college_email: string | null;
   linkedin_url: string | null;
@@ -25,7 +26,7 @@ export const AdminCollegeRequests = () => {
   const fetchRequests = async () => {
     const { data, error } = await supabase
       .from('college_requests' as any)
-      .select('id, name, city, state, website_url, college_id_number, college_email, linkedin_url, designation, created_at, requested_by')
+      .select('id, name, city, state, website_url, logo_url, college_id_number, college_email, linkedin_url, designation, created_at, requested_by')
       .eq('status', 'pending')
       .order('created_at', { ascending: true });
 
@@ -63,6 +64,7 @@ export const AdminCollegeRequests = () => {
       city: req.city,
       state: req.state,
       website_url: req.website_url,
+      logo_url: req.logo_url,
     });
 
     if (insertError) {

@@ -1,0 +1,1 @@
+ALTER TABLE public.college_requests ADD COLUMN logo_url text;

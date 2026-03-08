@@ -23,6 +23,7 @@ export type Database = {
           designation: string | null
           id: string
           linkedin_url: string | null
+          logo_url: string | null
           name: string
           requested_by: string
           state: string | null
@@ -37,6 +38,7 @@ export type Database = {
           designation?: string | null
           id?: string
           linkedin_url?: string | null
+          logo_url?: string | null
           name: string
           requested_by: string
           state?: string | null
@@ -51,6 +53,7 @@ export type Database = {
           designation?: string | null
           id?: string
           linkedin_url?: string | null
+          logo_url?: string | null
           name?: string
           requested_by?: string
           state?: string | null
