@@ -67,6 +67,7 @@ const EditTeam = () => {
         instagram_url: team.instagram_url || '',
         website_url: team.website_url || '',
         logo_url: team.logo_url || '',
+        contact_email: (team as any).contact_email || '',
       });
       setLoading(false);
     };
