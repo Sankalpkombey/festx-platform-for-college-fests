@@ -9,6 +9,7 @@ export const Navbar: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCreator, setIsCreator] = useState(false);
   const navigate = useNavigate();
   const [pendingRoute, setPendingRoute] = useState<string | null>(null);
 
