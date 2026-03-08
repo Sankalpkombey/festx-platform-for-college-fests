@@ -36,7 +36,7 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
       onClick={onClick}
     >
       {/* Rotating badge background */}
-      <div className="w-full h-full animate-[spin_20s_linear_infinite]">
+      <div className="w-full h-full animate-[spin_20s_linear_infinite] relative">
         <img src={badgeImage} alt="Badge" className="w-full h-full" />
         
         {/* Circular text repeated around badge */}
@@ -45,7 +45,7 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
             <path id="circlePath" d="M 100, 30 a 70,70 0 1,1 0,140 a 70,70 0 1,1 0,-140" />
           </defs>
           {Array.from({ length: repetitions }).map((_, index) => (
-            <text key={index} className="text-[16px] font-bold uppercase" fill="black">
+            <text key={index} className="text-[16px] font-black uppercase tracking-wider" fill="black" stroke="black" strokeWidth="0.2">
               <textPath href="#circlePath" startOffset={`${index * offsetIncrement}%`}>
                 {text}
               </textPath>
