@@ -85,7 +85,7 @@ export const EventsCarousel = () => {
                 e.stopPropagation();
                 navigate(`/event/${event.id}`);
               }}
-              className="relative flex-shrink-0 w-[55vw] sm:w-[45vw] md:w-[32vw] lg:w-[28vw] aspect-[3/4] max-h-[700px] cursor-pointer overflow-hidden rounded-sm group"
+              className="relative flex-shrink-0 w-[55vw] sm:w-[45vw] md:w-[32vw] lg:w-[28vw] aspect-[3/4] max-h-full cursor-pointer overflow-hidden rounded-sm group"
             >
               <img
                 src={event.background_image_url}
