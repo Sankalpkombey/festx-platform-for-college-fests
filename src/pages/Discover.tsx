@@ -93,7 +93,7 @@ const Discover = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-
+  const [showBadge, setShowBadge] = useState(true);
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
