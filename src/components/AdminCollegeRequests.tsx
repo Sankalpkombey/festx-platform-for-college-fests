@@ -9,6 +9,7 @@ interface CollegeRequest {
   city: string | null;
   state: string | null;
   website_url: string | null;
+  logo_url: string | null;
   college_id_number: string | null;
   college_email: string | null;
   linkedin_url: string | null;
