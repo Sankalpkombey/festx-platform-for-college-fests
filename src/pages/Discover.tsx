@@ -203,14 +203,14 @@ const Discover = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background h-screen overflow-y-auto snap-y snap-mandatory">
       <SEOHead
         title="Discover Events"
         description="Explore popular events near you, browse by category, or check out some of the great community calendars."
         keywords="events, discover events, community events, local events, event calendar"
       />
 
-      <div className="animate-fade-in" style={{ animationDelay: '0.1s', animationFillMode: 'both' }}>
+      <div className="animate-fade-in fixed top-0 left-0 right-0 z-50" style={{ animationDelay: '0.1s', animationFillMode: 'both' }}>
         <Navbar />
       </div>
 
@@ -222,7 +222,7 @@ const Discover = () => {
       />
 
       {/* Hero Section */}
-      <section className="pt-32 md:pt-40 lg:pt-48 pb-6 md:pb-16 lg:pb-24 px-4 md:px-8 relative overflow-hidden">
+      <section className="h-screen snap-start snap-always flex flex-col items-center justify-center px-4 md:px-8 relative overflow-hidden">
         {/* Dot grid pattern */}
         <div
           className="absolute inset-0 opacity-[0.07] pointer-events-none"
@@ -271,10 +271,12 @@ const Discover = () => {
       </section>
 
       {/* Auto-scrolling Events Carousel */}
-      <EventsCarousel />
+      <section className="h-screen snap-start snap-always flex items-center">
+        <EventsCarousel />
+      </section>
 
       {/* Events Section */}
-      <section id="events-section" className="px-4 md:px-8 pb-16 pt-6 md:pt-16">
+      <section id="events-section" className="min-h-screen snap-start snap-always px-4 md:px-8 pb-16 pt-12 md:pt-20">
         <div>
           {/* Search + Location row */}
           <div className="flex flex-wrap items-center gap-0 mb-6 md:mb-8 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
@@ -365,7 +367,11 @@ const Discover = () => {
           </div>
         </div>
       </section>
-      <Footer />
+
+      {/* Footer */}
+      <section className="snap-start">
+        <Footer />
+      </section>
     </div>
   );
 };
