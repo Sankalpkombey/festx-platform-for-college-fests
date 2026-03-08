@@ -261,10 +261,10 @@ const Discover = () => {
           }}
         />
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-6 md:mb-10 inline-flex flex-col items-center" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>
+          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-medium mb-6 md:mb-10 inline-flex flex-col items-center" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>
             <div className="flex items-center flex-wrap justify-center">
-              <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>Discover</span>
-              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px relative inline-grid text-center overflow-hidden">
+              <span className="border border-foreground px-2 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>Discover</span>
+              <span className="bg-[#ff6bff] border border-foreground px-2 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-4 rounded-[16px] sm:rounded-[20px] md:rounded-[40px] -ml-px relative inline-grid text-center overflow-hidden">
                 {/* Invisible sizer for consistent width */}
                 <span className="invisible col-start-1 row-start-1">{LONGEST_WORD}</span>
                 {ROTATING_WORDS.map((word, i) => (
