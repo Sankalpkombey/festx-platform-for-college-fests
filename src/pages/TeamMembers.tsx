@@ -260,6 +260,14 @@ const TeamMembers = () => {
                   </Button>
                 </div>
               )}
+
+              {(status === 'approved' || status === 'rejected') && (
+                <div className="flex gap-2 pt-2">
+                  <Button size="sm" variant="destructive" onClick={() => removeMember(member.id)}>
+                    <Trash2 className="w-4 h-4" /> Remove
+                  </Button>
+                </div>
+              )}
             </div>
           ))
         )}
