@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
+import { Users } from 'lucide-react';
 
 interface Event {
   id: string;
@@ -13,6 +14,9 @@ interface Event {
 
 export const EventsCarousel = () => {
   const [events, setEvents] = useState<Event[]>([]);
+  const [regCounts, setRegCounts] = useState<Record<string, number>>({});
+  const [isPaused, setIsPaused] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,15 +29,32 @@ export const EventsCarousel = () => {
 
       if (data && !error) {
         setEvents(data);
+
+        // Fetch registration counts via RPC
+        const eventIds = data.map(e => e.id);
+        const { data: counts } = await supabase.rpc('get_event_registration_counts', {
+          event_ids: eventIds,
+        });
+
+        if (counts) {
+          const map: Record<string, number> = {};
+          (counts as { event_id: string; count: number }[]).forEach(c => {
+            map[c.event_id] = c.count;
+          });
+          setRegCounts(map);
+        }
       }
     };
 
     fetchEvents();
   }, []);
 
+  // Touch handlers for mobile pause
+  const handleTouchStart = useCallback(() => setIsPaused(true), []);
+  const handleTouchEnd = useCallback(() => setIsPaused(false), []);
+
   if (events.length === 0) return null;
 
-  // Duplicate the events array exactly twice for seamless loop
   const multipliedEvents = [...events, ...events];
 
   return (
@@ -48,7 +69,15 @@ export const EventsCarousel = () => {
         <div className="absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-        <div className="flex gap-3 md:gap-4 w-max animate-scroll-left-fast will-change-[transform] px-4 md:px-8">
+        <div
+          ref={scrollRef}
+          className="flex gap-3 md:gap-4 w-max animate-scroll-left-fast will-change-[transform] px-4 md:px-8"
+          style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           {multipliedEvents.map((event, index) => (
             <div
               key={`${event.id}-${index}`}
@@ -66,6 +95,7 @@ export const EventsCarousel = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/5 transition-opacity duration-300 group-hover:from-black/80" />
               
+              {/* Date/time badges */}
               <div className="absolute top-3 left-3 md:top-4 md:left-4 flex flex-col gap-0">
                 <div className="bg-background border border-foreground px-2 md:px-3 h-[20px] md:h-[23px] flex items-center">
                   <div className="text-[9px] md:text-[11px] font-medium uppercase leading-none">{event.date}</div>
@@ -75,6 +105,17 @@ export const EventsCarousel = () => {
                 </div>
               </div>
 
+              {/* Registration count badge */}
+              {regCounts[event.id] > 0 && (
+                <div className="absolute top-3 right-3 md:top-4 md:right-4 bg-background/90 backdrop-blur-sm border border-foreground/20 px-2 md:px-2.5 h-[20px] md:h-[23px] flex items-center gap-1">
+                  <Users className="w-2.5 h-2.5 md:w-3 md:h-3 text-foreground" />
+                  <span className="text-[9px] md:text-[11px] font-medium text-foreground leading-none">
+                    {regCounts[event.id]} joined
+                  </span>
+                </div>
+              )}
+
+              {/* Title + address */}
               <div className="absolute bottom-0 left-0 right-0 p-3 md:p-6 text-white">
                 <h3 className="text-base md:text-xl font-medium mb-0.5 md:mb-1 tracking-tight leading-snug line-clamp-2">{event.title}</h3>
                 <p className="text-[11px] md:text-sm text-white/70 line-clamp-1">{event.address}</p>
@@ -82,6 +123,16 @@ export const EventsCarousel = () => {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* CTA Button */}
+      <div className="flex justify-center mt-6 md:mt-8 px-4">
+        <button
+          onClick={() => navigate('/discover')}
+          className="border border-foreground px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] text-foreground hover:bg-foreground hover:text-background transition-colors duration-200"
+        >
+          View All Events →
+        </button>
       </div>
     </div>
   );
