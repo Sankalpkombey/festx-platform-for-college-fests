@@ -192,9 +192,50 @@ const MyEvents = () => {
         </div>
       </div>
 
+      {/* Registrants List Modal */}
+      {viewingEvent && !selectedRegistrant && (
+        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/50" onClick={() => setViewingEvent(null)}>
+          <div className="bg-background border border-foreground/20 w-full max-w-2xl mx-4 max-h-[80vh] flex flex-col relative" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between p-5 border-b border-foreground/10">
+              <div>
+                <h2 className="text-lg font-medium">{viewingEvent.title}</h2>
+                <p className="text-sm text-muted-foreground mt-0.5">{viewingEvent.registrants.length} registrant{viewingEvent.registrants.length !== 1 ? 's' : ''}</p>
+              </div>
+              <button onClick={() => setViewingEvent(null)} className="p-1 hover:bg-muted transition-colors" aria-label="Close">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="overflow-y-auto flex-1">
+              {viewingEvent.registrants.length === 0 ? (
+                <p className="p-6 text-sm text-muted-foreground text-center">No registrants yet.</p>
+              ) : (
+                <div className="divide-y divide-foreground/10">
+                  {viewingEvent.registrants.map((reg) => (
+                    <div key={reg.id} className="flex items-center justify-between px-5 py-4 hover:bg-muted/30 transition-colors">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium truncate">{reg.display_name || 'Unknown'}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {reg.college_name || 'No college'} · Registered {new Date(reg.registered_at).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => setSelectedRegistrant(reg)}
+                        className="flex-shrink-0 ml-4 text-[11px] font-medium uppercase tracking-wider border border-foreground/20 px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors"
+                      >
+                        View Profile
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Registrant Profile Modal */}
       {selectedRegistrant && (
-        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/50" onClick={() => setSelectedRegistrant(null)}>
+        <div className="fixed inset-0 z-[3100] flex items-center justify-center bg-black/50" onClick={() => setSelectedRegistrant(null)}>
           <div className="bg-background border border-foreground/20 w-full max-w-md mx-4 p-6 relative" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={() => setSelectedRegistrant(null)}
