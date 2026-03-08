@@ -82,7 +82,7 @@ const CreateEvent = () => {
     return () => subscription.unsubscribe();
   }, []);
 
-  // Fetch colleges and teams
+  // Fetch colleges, teams, and check membership
   useEffect(() => {
     const fetchOptions = async () => {
       const [colRes, teamRes] = await Promise.all([
@@ -94,6 +94,24 @@ const CreateEvent = () => {
     };
     fetchOptions();
   }, []);
+
+  // Check if user is an approved team member
+  useEffect(() => {
+    if (!user) {
+      setIsApprovedMember(null);
+      return;
+    }
+    const checkMembership = async () => {
+      const { data } = await supabase
+        .from('team_members')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('status', 'approved')
+        .limit(1);
+      setIsApprovedMember(data && data.length > 0);
+    };
+    checkMembership();
+  }, [user]);
 
   useEffect(() => {
     onPlaceSelected((place) => {
