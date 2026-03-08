@@ -73,6 +73,19 @@ const Profile = () => {
     }
   }, [user]);
 
+  const fetchMyEvents = async () => {
+    if (!user) return;
+    const { data: regs } = await supabase
+      .from('event_registrations')
+      .select('event_id, events(id, title, date, address, background_image_url)')
+      .eq('user_id', user.id);
+
+    const events: MyEvent[] = (regs || [])
+      .map((r: any) => r.events)
+      .filter(Boolean);
+    setMyEvents(events);
+  };
+
   const fetchMyClubs = async () => {
     if (!user) return;
     const { data: created } = await supabase
