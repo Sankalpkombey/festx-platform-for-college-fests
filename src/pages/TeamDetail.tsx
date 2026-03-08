@@ -3,8 +3,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
-import { Pencil } from 'lucide-react';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Pencil, UserPlus } from 'lucide-react';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 
 interface Team {
   id: string;
@@ -45,44 +46,74 @@ const TeamDetail = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [coreMembers, setCoreMembers] = useState<CoreMember[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isCreator, setIsCreator] = useState(false);
+  const [canManageTeam, setCanManageTeam] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
       const [teamRes, eventsRes, membersRes] = await Promise.all([
         supabase.from('student_teams').select('*, colleges(id, name)').eq('id', id).single(),
-        supabase.from('events').select('id, title, date, time, background_image_url, address, category').eq('team_id', id).order('target_date', { ascending: true }),
+        supabase
+          .from('events')
+          .select('id, title, date, time, background_image_url, address, category')
+          .eq('team_id', id)
+          .order('target_date', { ascending: true }),
         supabase.from('team_members').select('id, linkedin_url, user_id').eq('team_id', id).eq('status', 'approved'),
       ]);
 
       if (teamRes.data) setTeam(teamRes.data as any);
       if (eventsRes.data) setEvents(eventsRes.data);
 
-      // Fetch profiles for approved members
       if (membersRes.data && membersRes.data.length > 0) {
-        const userIds = membersRes.data.map(m => m.user_id);
-        const { data: profiles } = await supabase.from('profiles').select('user_id, display_name, bio, college_id').in('user_id', userIds);
-        const profileMap = new Map(profiles?.map(p => [p.user_id, p]) || []);
-        setCoreMembers(membersRes.data.map(m => ({
-          id: m.id,
-          linkedin_url: m.linkedin_url,
-          profile: profileMap.get(m.user_id) || null,
-        })));
+        const userIds = membersRes.data.map((m) => m.user_id);
+        const { data: profiles } = await supabase
+          .from('profiles')
+          .select('user_id, display_name, bio, college_id')
+          .in('user_id', userIds);
+
+        const profileMap = new Map(profiles?.map((p) => [p.user_id, p]) || []);
+        setCoreMembers(
+          membersRes.data.map((m) => ({
+            id: m.id,
+            linkedin_url: m.linkedin_url,
+            profile: profileMap.get(m.user_id) || null,
+          }))
+        );
       }
 
-      // Check if current user is the creator
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user && teamRes.data && (teamRes.data as any).created_by === user.id) {
-        setIsCreator(true);
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (user && teamRes.data) {
+        const isCreator = (teamRes.data as any).created_by === user.id;
+        if (isCreator) {
+          setCanManageTeam(true);
+        } else {
+          const { data: isAdmin } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+          setCanManageTeam(!!isAdmin);
+        }
       }
 
       setLoading(false);
     };
+
     if (id) fetchData();
   }, [id]);
 
-  if (loading) return <div className="min-h-screen bg-background"><Navbar /><div className="flex h-screen items-center justify-center">Loading...</div></div>;
-  if (!team) return <div className="min-h-screen bg-background"><Navbar /><div className="flex h-screen items-center justify-center">Team not found</div></div>;
+  if (loading)
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="flex h-screen items-center justify-center">Loading...</div>
+      </div>
+    );
+  if (!team)
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="flex h-screen items-center justify-center">Team not found</div>
+      </div>
+    );
 
   return (
     <div className="min-h-screen bg-background">
@@ -90,26 +121,31 @@ const TeamDetail = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
-          {/* Header */}
-          <div className="flex items-start justify-between mb-4">
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-4">
             <div className="flex items-center gap-4">
               {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-16 h-16 object-contain" />}
               <div>
                 <h1 className="text-3xl md:text-5xl font-medium">{team.name}</h1>
                 {team.colleges?.name && (
-                  <button onClick={() => navigate(`/colleges/${team.colleges!.id}`)} className="text-sm text-muted-foreground underline mt-1">
+                  <button
+                    onClick={() => navigate(`/colleges/${team.colleges!.id}`)}
+                    className="text-sm text-muted-foreground underline mt-1"
+                  >
                     {team.colleges.name}
                   </button>
                 )}
               </div>
             </div>
-            {isCreator && (
-              <button
-                onClick={() => navigate(`/teams/${id}/edit`)}
-                className="flex items-center gap-1.5 text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors"
-              >
-                <Pencil className="w-3.5 h-3.5" /> Edit Page
-              </button>
+
+            {canManageTeam && (
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => navigate(`/teams/${id}/edit`)}>
+                  <Pencil className="w-3.5 h-3.5" /> Edit Page
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => navigate(`/teams/${id}/members`)}>
+                  <UserPlus className="w-3.5 h-3.5" /> Add Members
+                </Button>
+              </div>
             )}
           </div>
 
@@ -117,28 +153,34 @@ const TeamDetail = () => {
 
           <div className="flex gap-3 mb-10">
             {team.instagram_url && (
-              <a href={team.instagram_url} target="_blank" rel="noopener noreferrer" className="text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors">
+              <a
+                href={team.instagram_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors"
+              >
                 Instagram
               </a>
             )}
             {team.website_url && (
-              <a href={team.website_url} target="_blank" rel="noopener noreferrer" className="text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors">
+              <a
+                href={team.website_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors"
+              >
                 Website
               </a>
             )}
           </div>
 
-          {/* About Section */}
           {team.about && (
             <div className="mb-12">
               <h2 className="text-xl font-medium mb-3">About</h2>
-              <div className="text-muted-foreground whitespace-pre-wrap max-w-3xl leading-relaxed">
-                {team.about}
-              </div>
+              <div className="text-muted-foreground whitespace-pre-wrap max-w-3xl leading-relaxed">{team.about}</div>
             </div>
           )}
 
-          {/* Core Members */}
           {coreMembers.length > 0 && (
             <div className="mb-12">
               <h2 className="text-xl font-medium mb-4">Core Members</h2>
@@ -151,9 +193,16 @@ const TeamDetail = () => {
                       </AvatarFallback>
                     </Avatar>
                     <p className="font-medium text-sm">{member.profile?.display_name || 'Member'}</p>
-                    {member.profile?.bio && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{member.profile.bio}</p>}
+                    {member.profile?.bio && (
+                      <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{member.profile.bio}</p>
+                    )}
                     {member.linkedin_url && (
-                      <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline mt-1 inline-block">
+                      <a
+                        href={member.linkedin_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-muted-foreground underline mt-1 inline-block"
+                      >
                         LinkedIn
                       </a>
                     )}
@@ -163,7 +212,6 @@ const TeamDetail = () => {
             </div>
           )}
 
-          {/* Events */}
           <h2 className="text-xl font-medium mb-4">Events</h2>
           {events.length === 0 ? (
             <p className="text-muted-foreground">No events yet from this team.</p>
@@ -172,12 +220,19 @@ const TeamDetail = () => {
               {events.map((event) => (
                 <div key={event.id} onClick={() => navigate(`/event/${event.id}`)} className="cursor-pointer group">
                   <div className="overflow-hidden mb-3">
-                    <div className="aspect-square bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110" style={{ backgroundImage: `url(${event.background_image_url})` }} />
+                    <div
+                      className="aspect-square bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
+                      style={{ backgroundImage: `url(${event.background_image_url})` }}
+                    />
                   </div>
                   <div className="flex gap-1 mb-1">
-                    <span className="bg-background border border-foreground/20 px-2 py-0.5 text-[11px] font-medium uppercase">{event.date}</span>
+                    <span className="bg-background border border-foreground/20 px-2 py-0.5 text-[11px] font-medium uppercase">
+                      {event.date}
+                    </span>
                     {event.category && event.category !== 'other' && (
-                      <span className="bg-[#ff6bff] border border-foreground/20 px-2 py-0.5 text-[11px] font-medium uppercase">{event.category}</span>
+                      <span className="bg-accent text-accent-foreground border border-foreground/20 px-2 py-0.5 text-[11px] font-medium uppercase">
+                        {event.category}
+                      </span>
                     )}
                   </div>
                   <h3 className="text-lg font-medium">{event.title}</h3>
