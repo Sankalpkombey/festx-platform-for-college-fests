@@ -58,8 +58,43 @@ const Profile = () => {
     if (user) {
       fetchProfile();
       fetchColleges();
+      fetchMyClubs();
     }
   }, [user]);
+
+  const fetchMyClubs = async () => {
+    if (!user) return;
+
+    // Clubs created by user
+    const { data: created } = await supabase
+      .from('student_teams')
+      .select('id, name, logo_url, status')
+      .eq('created_by', user.id);
+
+    // Clubs where user is a member
+    const { data: memberships } = await supabase
+      .from('team_members')
+      .select('team_id, status, student_teams(id, name, logo_url)')
+      .eq('user_id', user.id);
+
+    const clubs: MyClub[] = [];
+    const seen = new Set<string>();
+
+    (created || []).forEach((t: any) => {
+      seen.add(t.id);
+      clubs.push({ id: t.id, name: t.name, logo_url: t.logo_url, role: 'creator', status: t.status });
+    });
+
+    (memberships || []).forEach((m: any) => {
+      const team = m.student_teams;
+      if (team && !seen.has(team.id)) {
+        seen.add(team.id);
+        clubs.push({ id: team.id, name: team.name, logo_url: team.logo_url, role: 'member', status: m.status });
+      }
+    });
+
+    setMyClubs(clubs);
+  };
 
   const fetchProfile = async () => {
     if (!user) return;
