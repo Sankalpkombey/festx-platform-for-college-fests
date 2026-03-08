@@ -55,12 +55,11 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
           {/* Starburst shape */}
           <path
             d={generateStarburstPath()}
-            fill="#f9a8d4"
-            stroke="#ec4899"
-            strokeWidth="1.5"
+            fill="#f472b6"
+            stroke="#db2777"
+            strokeWidth="2"
           />
-          {/* Inner circle */}
-          <circle cx="100" cy="100" r="72" fill="none" stroke="#ec4899" strokeWidth="1" opacity="0.5" />
+          <circle cx="100" cy="100" r="72" fill="none" stroke="#db2777" strokeWidth="1.5" opacity="0.6" />
 
           {/* Circular text */}
           <defs>
