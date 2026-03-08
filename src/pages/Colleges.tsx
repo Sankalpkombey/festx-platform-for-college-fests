@@ -3,6 +3,7 @@ import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
+import { CollegeRequestForm } from '@/components/CollegeRequestForm';
 
 interface College {
   id: string;
