@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 interface StatItem {
@@ -113,12 +113,12 @@ export const StatsCounter = () => {
         <div className="w-full h-px bg-foreground/10 mb-10 md:mb-14" />
         <div className="flex flex-wrap items-start justify-center gap-10 md:gap-16 lg:gap-20">
           {stats.map((stat, index) => (
-            <React.Fragment key={stat.label}>
+            <Fragment key={stat.label}>
               {index > 0 && (
                 <div className="hidden md:block w-px h-16 bg-foreground/10 self-center" />
               )}
               <StatCard stat={stat} isVisible={isVisible} delay={index * 0.2} />
-            </React.Fragment>
+            </Fragment>
           ))}
         </div>
       </div>
