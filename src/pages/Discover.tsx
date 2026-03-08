@@ -233,7 +233,11 @@ const Discover = () => {
       />
 
       {/* Hero Section */}
-      <section className="h-screen snap-start snap-always flex flex-col items-center justify-center px-4 md:px-8 relative overflow-hidden">
+      <section
+        ref={heroRef}
+        onMouseMove={handleMouseMove}
+        className="h-screen snap-start snap-always flex flex-col items-center justify-center px-4 md:px-8 relative overflow-hidden"
+      >
         {/* Line grid pattern */}
         <div
           className="absolute inset-0 opacity-[0.12] pointer-events-none"
@@ -247,6 +251,13 @@ const Discover = () => {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: 'radial-gradient(ellipse at center, transparent 40%, hsl(var(--background)) 75%)',
+          }}
+        />
+        {/* Mouse-follow cursor glow */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+          style={{
+            background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, hsl(var(--pink) / 0.15), transparent 60%)`,
           }}
         />
         <div className="max-w-4xl mx-auto text-center relative z-10">
