@@ -351,6 +351,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_event_registration_counts: {
+        Args: { event_ids: string[] }
+        Returns: {
+          count: number
+          event_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
