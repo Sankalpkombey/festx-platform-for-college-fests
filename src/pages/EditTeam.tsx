@@ -89,6 +89,7 @@ const EditTeam = () => {
         instagram_url: form.instagram_url.trim() || null,
         website_url: form.website_url.trim() || null,
         logo_url: form.logo_url.trim() || null,
+        contact_email: form.contact_email.trim() || null,
       } as any)
       .eq('id', id);
 
