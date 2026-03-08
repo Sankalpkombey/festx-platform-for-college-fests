@@ -220,8 +220,6 @@ const Discover = () => {
   const paginatedEvents = filteredEvents.slice(0, visibleCount);
   const hasMore = visibleCount < filteredEvents.length;
 
-  const navigate = useNavigate();
-
   const scrollToEvents = () => {
     const eventsSection = document.getElementById('events-section');
     eventsSection?.scrollIntoView({ behavior: 'smooth' });
