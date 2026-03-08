@@ -1,0 +1,67 @@
+import { useState, useEffect } from 'react';
+import { Navbar } from '@/components/Navbar';
+import { SEOHead } from '@/components/SEOHead';
+import { supabase } from '@/integrations/supabase/client';
+import { useNavigate } from 'react-router-dom';
+
+interface Team {
+  id: string;
+  name: string;
+  description: string | null;
+  logo_url: string | null;
+  instagram_url: string | null;
+  website_url: string | null;
+  colleges: { name: string } | null;
+}
+
+const Teams = () => {
+  const [teams, setTeams] = useState<Team[]>([]);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchTeams = async () => {
+      const { data, error } = await supabase
+        .from('student_teams')
+        .select('id, name, description, logo_url, instagram_url, website_url, colleges(name)')
+        .order('name');
+      if (!error && data) setTeams(data as any);
+      setLoading(false);
+    };
+    fetchTeams();
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <SEOHead title="Student Teams" description="Browse student teams and organizing committees on FestX" />
+      <Navbar />
+      <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-3xl md:text-5xl font-medium mb-10">Student Teams</h1>
+          {loading ? (
+            <p className="text-muted-foreground">Loading teams...</p>
+          ) : teams.length === 0 ? (
+            <p className="text-muted-foreground">No teams added yet.</p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {teams.map((team) => (
+                <div
+                  key={team.id}
+                  onClick={() => navigate(`/teams/${team.id}`)}
+                  className="border border-foreground/20 p-5 cursor-pointer hover:border-foreground transition-colors"
+                >
+                  {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-12 h-12 object-contain mb-3" />}
+                  <h3 className="text-lg font-medium">{team.name}</h3>
+                  {team.colleges?.name && <p className="text-sm text-muted-foreground">{team.colleges.name}</p>}
+                  {team.description && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{team.description}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Teams;

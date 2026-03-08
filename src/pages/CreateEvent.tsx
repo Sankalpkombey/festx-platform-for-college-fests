@@ -390,6 +390,48 @@ const CreateEvent = () => {
               onChange={(e) => setDescription(e.target.value)}
             />
 
+            {/* Category */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="text-[11px] font-medium uppercase tracking-wider text-[#999] mb-1 block">Category</label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full px-3 py-2.5 text-[14px] md:text-[17px] text-black border border-black focus:outline-none bg-white appearance-none cursor-pointer"
+                >
+                  {CATEGORY_OPTIONS.map((c) => (
+                    <option key={c.value} value={c.value}>{c.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-medium uppercase tracking-wider text-[#999] mb-1 block">College</label>
+                <select
+                  value={collegeId}
+                  onChange={(e) => setCollegeId(e.target.value)}
+                  className="w-full px-3 py-2.5 text-[14px] md:text-[17px] text-black border border-black focus:outline-none bg-white appearance-none cursor-pointer"
+                >
+                  <option value="">None</option>
+                  {colleges.map((c) => (
+                    <option key={c.id} value={c.id}>{c.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[11px] font-medium uppercase tracking-wider text-[#999] mb-1 block">Team</label>
+                <select
+                  value={teamId}
+                  onChange={(e) => setTeamId(e.target.value)}
+                  className="w-full px-3 py-2.5 text-[14px] md:text-[17px] text-black border border-black focus:outline-none bg-white appearance-none cursor-pointer"
+                >
+                  <option value="">None</option>
+                  {teams.map((t) => (
+                    <option key={t.id} value={t.id}>{t.name}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
                 {/* Submit Button */}
                 <div className="group flex items-center self-stretch relative overflow-hidden mt-4 md:mt-8">
                   <button
