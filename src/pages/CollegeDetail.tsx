@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { GraduationCap, Users } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
