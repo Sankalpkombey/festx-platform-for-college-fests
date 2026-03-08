@@ -20,6 +20,14 @@ interface ProfileData {
   avatar_url: string | null;
 }
 
+interface MyClub {
+  id: string;
+  name: string;
+  logo_url: string | null;
+  role: 'creator' | 'member';
+  status: string;
+}
+
 const Profile = () => {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<ProfileData>({ display_name: null, phone: null, bio: null, college_id: null, avatar_url: null });
