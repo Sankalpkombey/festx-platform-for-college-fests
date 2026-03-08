@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
-import { Pencil, UserPlus, Users, Globe, Instagram, ExternalLink, Calendar, MapPin } from 'lucide-react';
+import { Pencil, UserPlus, Users, Globe, Instagram, ExternalLink, Calendar, MapPin, Mail } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 
