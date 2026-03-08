@@ -408,22 +408,41 @@ const Discover = () => {
             </div>
 
             {/* Event Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-3 lg:col-start-2 gap-3 sm:gap-5">
-              {loading ? (
-                <div className="col-span-full text-center py-12">Loading events...</div>
-              ) : filteredEvents.length === 0 ? (
-                <div className="col-span-full text-center py-12">
-                  {date ? `No events found for ${date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}` : 'No events found'}
-                </div>
-              ) : (
-                filteredEvents.map((event, index) => (
-                  <div
-                    key={event.id}
-                    className="animate-fade-in"
-                    style={{ animationDelay: `${1.0 + index * 0.1}s`, animationFillMode: 'both' }}>
-                    <EventCard event={event} />
+            <div>
+              <div className="grid grid-cols-2 lg:grid-cols-3 lg:col-start-2 gap-3 sm:gap-5">
+                {loading ? (
+                  <div className="col-span-full text-center py-12">Loading events...</div>
+                ) : paginatedEvents.length === 0 ? (
+                  <div className="col-span-full text-center py-12">
+                    {date ? `No events found for ${date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}` : 'No events found'}
                   </div>
-                ))
+                ) : (
+                  paginatedEvents.map((event, index) => (
+                    <div
+                      key={event.id}
+                      className="animate-fade-in"
+                      style={{ animationDelay: `${0.05 + (index % EVENTS_PER_PAGE) * 0.05}s`, animationFillMode: 'both' }}>
+                      <EventCard event={event} />
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Load More / Showing count */}
+              {!loading && paginatedEvents.length > 0 && (
+                <div className="flex flex-col items-center mt-8 gap-3">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Showing {paginatedEvents.length} of {filteredEvents.length} events
+                  </p>
+                  {hasMore && (
+                    <button
+                      onClick={() => setVisibleCount(prev => prev + EVENTS_PER_PAGE)}
+                      className="border border-foreground px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] text-foreground hover:bg-foreground hover:text-background transition-colors duration-200"
+                    >
+                      Load More Events
+                    </button>
+                  )}
+                </div>
               )}
             </div>
           </div>
