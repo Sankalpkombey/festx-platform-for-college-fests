@@ -220,14 +220,17 @@ const Discover = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-6 md:mb-10 inline-flex flex-col items-center" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>
             <div className="flex items-center flex-wrap justify-center">
               <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>Discover</span>
-              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px relative inline-grid text-center">
+              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px relative inline-grid text-center overflow-hidden">
                 {/* Invisible sizer for consistent width */}
                 <span className="invisible col-start-1 row-start-1">{LONGEST_WORD}</span>
                 {ROTATING_WORDS.map((word, i) => (
                   <span
                     key={word}
-                    className="col-start-1 row-start-1 transition-opacity duration-500 ease-in-out"
-                    style={{ opacity: i === currentWordIndex ? 1 : 0 }}
+                    className="col-start-1 row-start-1 transition-all duration-500 ease-in-out"
+                    style={{
+                      opacity: i === currentWordIndex ? 1 : 0,
+                      transform: i === currentWordIndex ? 'translateY(0)' : i < currentWordIndex || (currentWordIndex === 0 && i === ROTATING_WORDS.length - 1) ? 'translateY(-100%)' : 'translateY(100%)',
+                    }}
                   >
                     {word}
                   </span>
