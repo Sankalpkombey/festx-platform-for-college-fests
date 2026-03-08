@@ -131,7 +131,13 @@ const TeamDetail = () => {
           )}
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-4">
             <div className="flex items-center gap-4">
-              {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-16 h-16 object-contain" />}
+              <div className="w-18 h-18 rounded-2xl bg-muted flex items-center justify-center shrink-0 overflow-hidden border border-border">
+                {team.logo_url ? (
+                  <img src={team.logo_url} alt={team.name} className="w-16 h-16 object-contain" />
+                ) : (
+                  <Users className="w-7 h-7 text-muted-foreground" />
+                )}
+              </div>
               <div>
                 <h1 className="text-3xl md:text-5xl font-medium">{team.name}</h1>
                 {team.colleges?.name && (

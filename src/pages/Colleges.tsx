@@ -53,18 +53,24 @@ const Colleges = () => {
                 <div
                   key={college.id}
                   onClick={() => navigate(`/colleges/${college.id}`)}
-                  className="border border-foreground/20 p-5 cursor-pointer hover:border-foreground transition-colors group"
+                  className="border border-foreground/20 p-5 cursor-pointer hover:border-foreground transition-colors group flex items-start gap-4"
                 >
-                  {college.logo_url && (
-                    <img src={college.logo_url} alt={college.name} className="w-12 h-12 object-contain mb-3" />
-                  )}
-                  <h3 className="text-lg font-medium">{college.name}</h3>
-                  {college.short_name && <p className="text-sm text-muted-foreground">{college.short_name}</p>}
-                  {(college.city || college.state) && (
-                    <p className="text-sm text-muted-foreground mt-1">
-                      {[college.city, college.state].filter(Boolean).join(', ')}
-                    </p>
-                  )}
+                  <div className="w-14 h-14 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+                    {college.logo_url ? (
+                      <img src={college.logo_url} alt={college.name} className="w-full h-full object-contain" />
+                    ) : (
+                      <GraduationCap className="w-6 h-6 text-muted-foreground" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-medium">{college.name}</h3>
+                    {college.short_name && <p className="text-sm text-muted-foreground">{college.short_name}</p>}
+                    {(college.city || college.state) && (
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {[college.city, college.state].filter(Boolean).join(', ')}
+                      </p>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
