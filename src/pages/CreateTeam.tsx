@@ -19,6 +19,7 @@ interface College {
 
 const CreateTeam = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [colleges, setColleges] = useState<College[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
