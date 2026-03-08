@@ -115,8 +115,8 @@ const CollegeDetail = () => {
                   </div>
                 ))}
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* Events */}
           <h2 className="text-xl font-medium mb-4">Events</h2>
