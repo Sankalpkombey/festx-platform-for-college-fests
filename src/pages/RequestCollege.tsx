@@ -157,7 +157,15 @@ const RequestCollege = () => {
                   <Label htmlFor="website_url">College Website</Label>
                   <Input id="website_url" value={form.website_url} onChange={update('website_url')} className="mt-1" placeholder="https://www.iitm.ac.in" />
                 </div>
-              </div>
+                <div>
+                  <Label htmlFor="logo">College Logo</Label>
+                  {logoUrl && (
+                    <img src={logoUrl} alt="Logo preview" className="w-16 h-16 object-contain mt-1 mb-2 border border-foreground/10 p-1" />
+                  )}
+                  <Input id="logo" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleLogoUpload} disabled={uploading} className="mt-1" />
+                  {uploading && <p className="text-xs text-muted-foreground mt-1">Uploading...</p>}
+                  <p className="text-xs text-muted-foreground mt-1">JPG, PNG, or WebP. Max 2MB.</p>
+                </div>
             </div>
 
             {/* Your Credentials */}
