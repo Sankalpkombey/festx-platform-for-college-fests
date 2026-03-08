@@ -166,6 +166,7 @@ const RequestCollege = () => {
                   {uploading && <p className="text-xs text-muted-foreground mt-1">Uploading...</p>}
                   <p className="text-xs text-muted-foreground mt-1">JPG, PNG, or WebP. Max 2MB.</p>
                 </div>
+              </div>
             </div>
 
             {/* Your Credentials */}
