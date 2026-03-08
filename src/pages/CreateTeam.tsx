@@ -73,7 +73,7 @@ const CreateTeam = () => {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
       toast({ title: 'Club submitted!', description: 'Your club has been submitted for admin approval.' });
-      navigate('/teams');
+      navigate(form.college_id ? `/colleges/${form.college_id}` : '/colleges');
     }
   };
 
