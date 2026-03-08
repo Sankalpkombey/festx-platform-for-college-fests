@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      colleges: {
+        Row: {
+          city: string | null
+          created_at: string
+          id: string
+          logo_url: string | null
+          name: string
+          short_name: string | null
+          state: string | null
+          website_url: string | null
+        }
+        Insert: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          name: string
+          short_name?: string | null
+          state?: string | null
+          website_url?: string | null
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          name?: string
+          short_name?: string | null
+          state?: string | null
+          website_url?: string | null
+        }
+        Relationships: []
+      }
       event_registrations: {
         Row: {
           event_id: string
@@ -47,40 +80,64 @@ export type Database = {
         Row: {
           address: string
           background_image_url: string
+          category: Database["public"]["Enums"]["event_category"] | null
+          college_id: string | null
           created_by: string
           creator: string
           date: string
           description: string
           id: string
           target_date: string
+          team_id: string | null
           time: string
           title: string
         }
         Insert: {
           address: string
           background_image_url: string
+          category?: Database["public"]["Enums"]["event_category"] | null
+          college_id?: string | null
           created_by?: string
           creator: string
           date: string
           description: string
           id?: string
           target_date: string
+          team_id?: string | null
           time: string
           title: string
         }
         Update: {
           address?: string
           background_image_url?: string
+          category?: Database["public"]["Enums"]["event_category"] | null
+          college_id?: string | null
           created_by?: string
           creator?: string
           date?: string
           description?: string
           id?: string
           target_date?: string
+          team_id?: string | null
           time?: string
           title?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "events_college_id_fkey"
+            columns: ["college_id"]
+            isOneToOne: false
+            referencedRelation: "colleges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "student_teams"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -105,6 +162,50 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      student_teams: {
+        Row: {
+          college_id: string | null
+          created_at: string
+          created_by: string
+          description: string | null
+          id: string
+          instagram_url: string | null
+          logo_url: string | null
+          name: string
+          website_url: string | null
+        }
+        Insert: {
+          college_id?: string | null
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          id?: string
+          instagram_url?: string | null
+          logo_url?: string | null
+          name: string
+          website_url?: string | null
+        }
+        Update: {
+          college_id?: string | null
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          id?: string
+          instagram_url?: string | null
+          logo_url?: string | null
+          name?: string
+          website_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_teams_college_id_fkey"
+            columns: ["college_id"]
+            isOneToOne: false
+            referencedRelation: "colleges"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -142,6 +243,15 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      event_category:
+        | "hackathon"
+        | "cultural"
+        | "sports"
+        | "workshop"
+        | "seminar"
+        | "fest"
+        | "competition"
+        | "other"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -270,6 +380,16 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      event_category: [
+        "hackathon",
+        "cultural",
+        "sports",
+        "workshop",
+        "seminar",
+        "fest",
+        "competition",
+        "other",
+      ],
     },
   },
 } as const
