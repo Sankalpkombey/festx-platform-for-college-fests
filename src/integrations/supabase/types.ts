@@ -167,7 +167,7 @@ export type Database = {
         Row: {
           college_id: string | null
           created_at: string
-          created_by: string
+          created_by: string | null
           description: string | null
           id: string
           instagram_url: string | null
@@ -178,7 +178,7 @@ export type Database = {
         Insert: {
           college_id?: string | null
           created_at?: string
-          created_by?: string
+          created_by?: string | null
           description?: string | null
           id?: string
           instagram_url?: string | null
@@ -189,7 +189,7 @@ export type Database = {
         Update: {
           college_id?: string | null
           created_at?: string
-          created_by?: string
+          created_by?: string | null
           description?: string | null
           id?: string
           instagram_url?: string | null

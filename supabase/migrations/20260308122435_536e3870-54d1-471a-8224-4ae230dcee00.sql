@@ -1,0 +1,1 @@
+ALTER TABLE public.student_teams ALTER COLUMN created_by DROP NOT NULL, ALTER COLUMN created_by SET DEFAULT auth.uid();
