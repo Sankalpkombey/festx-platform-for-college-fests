@@ -16,6 +16,7 @@ import { Footer } from '@/components/Footer';
 import { MarqueeStrip } from '@/components/MarqueeStrip';
 import { StatsCounter } from '@/components/StatsCounter';
 import { FeaturedEvent } from '@/components/FeaturedEvent';
+import { AuthSheet } from '@/components/AuthSheet';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
@@ -104,6 +105,7 @@ const Discover = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [visibleCount, setVisibleCount] = useState(EVENTS_PER_PAGE);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -234,7 +236,7 @@ const Discover = () => {
 
   const handleGetStarted = async () => {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { setIsAuthOpen(true); return; }
 
     const { data } = await supabase
       .from('team_members')
@@ -253,6 +255,7 @@ const Discover = () => {
 
   return (
     <div className="bg-background h-screen overflow-y-auto snap-y snap-mandatory">
+      <AuthSheet isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
       <SEOHead
         title="Discover Events"
         description="Explore popular events near you, browse by category, or check out some of the great community calendars."
