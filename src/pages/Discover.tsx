@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -12,6 +12,9 @@ import { SEOHead } from '@/components/SEOHead';
 import { EventsCarousel } from '@/components/EventsCarousel';
 import { RotatingBadge } from '@/components/RotatingBadge';
 import { Footer } from '@/components/Footer';
+import { MarqueeStrip } from '@/components/MarqueeStrip';
+import { StatsCounter } from '@/components/StatsCounter';
+import { FeaturedEvent } from '@/components/FeaturedEvent';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
@@ -94,6 +97,14 @@ const Discover = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const heroRef = useRef<HTMLElement>(null);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -222,7 +233,11 @@ const Discover = () => {
       />
 
       {/* Hero Section */}
-      <section className="h-screen snap-start snap-always flex flex-col items-center justify-center px-4 md:px-8 relative overflow-hidden">
+      <section
+        ref={heroRef}
+        onMouseMove={handleMouseMove}
+        className="h-screen snap-start snap-always flex flex-col items-center justify-center px-4 md:px-8 relative overflow-hidden"
+      >
         {/* Line grid pattern */}
         <div
           className="absolute inset-0 opacity-[0.12] pointer-events-none"
@@ -236,6 +251,13 @@ const Discover = () => {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: 'radial-gradient(ellipse at center, transparent 40%, hsl(var(--background)) 75%)',
+          }}
+        />
+        {/* Mouse-follow cursor glow */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+          style={{
+            background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, hsl(var(--pink) / 0.15), transparent 60%)`,
           }}
         />
         <div className="max-w-4xl mx-auto text-center relative z-10">
@@ -270,9 +292,22 @@ const Discover = () => {
         </div>
       </section>
 
+      {/* Marquee Strip */}
+      <MarqueeStrip />
+
       {/* Auto-scrolling Events Carousel */}
       <section className="h-screen snap-start snap-always flex items-center">
         <EventsCarousel />
+      </section>
+
+      {/* Stats Counter */}
+      <section className="h-screen snap-start snap-always flex items-center justify-center">
+        <StatsCounter />
+      </section>
+
+      {/* Featured Event Spotlight */}
+      <section className="h-screen snap-start snap-always">
+        <FeaturedEvent />
       </section>
 
       {/* Events Section */}
