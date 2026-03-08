@@ -196,7 +196,7 @@ const TeamDetail = () => {
                     {member.profile?.bio && (
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{member.profile.bio}</p>
                     )}
-                    {member.linkedin_url && (
+                    {member.linkedin_url && member.linkedin_url !== 'N/A' && (
                       <a
                         href={member.linkedin_url}
                         target="_blank"
