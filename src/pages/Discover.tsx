@@ -224,8 +224,8 @@ const Discover = () => {
               <span className="border border-l-0 border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.75s', animationFillMode: 'both' }}>colleges</span>
             </div>
           </h1>
-          <p className="text-sm md:text-base lg:text-[18px] text-foreground max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '0.7s', animationFillMode: 'both' }}>
-            Explore popular events near you, browse by category, or check out some of the great community calendars.
+          <p className="text-sm md:text-base lg:text-[18px] text-foreground max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
+            Explore fests, hackathons, seminars, sports and more happening across colleges near you.
           </p>
         </div>
       </section>
