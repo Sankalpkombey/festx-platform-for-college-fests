@@ -66,7 +66,6 @@ export const Navbar: React.FC = () => {
           <span className="relative z-10">TEAMS</span>
           <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
         </Link>
-        </Link>
         <button 
           onClick={() => {
             if (user) {
