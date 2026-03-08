@@ -90,7 +90,14 @@ const Discover = () => {
   const [userCountry, setUserCountry] = useState<string>('the world');
   const [initialDateSet, setInitialDateSet] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
   useEffect(() => {
     fetchEvents();
     detectUserCountry();
