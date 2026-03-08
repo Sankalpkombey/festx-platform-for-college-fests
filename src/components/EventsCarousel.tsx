@@ -64,7 +64,7 @@ export const EventsCarousel = () => {
         <p className="text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">Trending Events</p>
       </div>
 
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden flex-1 min-h-0">
         {/* Fade edges */}
         <div className="absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
