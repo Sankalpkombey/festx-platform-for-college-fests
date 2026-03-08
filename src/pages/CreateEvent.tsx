@@ -275,6 +275,15 @@ const CreateEvent = () => {
         <Navbar />
         
         {user ? (
+          isApprovedMember === false ? (
+            <div className="max-w-2xl mx-auto pt-24 md:pt-32 pb-8 md:pb-16 px-4 md:px-8">
+              <h1 className="text-[32px] md:text-[48px] font-medium leading-none mb-4">Create Event</h1>
+              <p className="text-muted-foreground mb-8">
+                You need to be an approved member of a student team to create events. Apply below with your credentials — an admin will review your application.
+              </p>
+              <TeamMemberApplication userId={user.id} />
+            </div>
+          ) : isApprovedMember === true ? (
           <div className="max-w-7xl mx-auto pt-24 md:pt-32 pb-8 md:pb-16 px-4 md:px-8">
             <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-start">
               {/* Left: Image Upload */}
