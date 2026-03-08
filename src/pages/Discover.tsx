@@ -236,7 +236,7 @@ const Discover = () => {
 
   const handleGetStarted = async () => {
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { navigate('/auth'); return; }
+    if (!user) { setIsAuthOpen(true); return; }
 
     const { data } = await supabase
       .from('team_members')
