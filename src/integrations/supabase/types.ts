@@ -182,6 +182,7 @@ export type Database = {
       }
       student_teams: {
         Row: {
+          about: string | null
           college_id: string | null
           created_at: string
           created_by: string | null
@@ -193,6 +194,7 @@ export type Database = {
           website_url: string | null
         }
         Insert: {
+          about?: string | null
           college_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -204,6 +206,7 @@ export type Database = {
           website_url?: string | null
         }
         Update: {
+          about?: string | null
           college_id?: string | null
           created_at?: string
           created_by?: string | null
