@@ -69,8 +69,8 @@ export const Navbar: React.FC = () => {
     <>
       <nav className="fixed top-8 left-4 md:left-8 z-[2000] flex items-center gap-0" >
       {/* Logo */}
-      <Link to="/" className="bg-black text-white h-[34px] w-[34px] border border-black flex items-center justify-center">
-        <img src={festxLogo} alt="FestX" className="w-5 h-5 object-contain invert" />
+      <Link to="/" className="bg-black text-white h-[34px] w-[34px] border border-black flex items-center justify-center p-1">
+        <img src={festxLogo} alt="FestX" className="w-6 h-6 object-contain invert" />
       </Link>
 
       <div className="hidden md:flex items-center">
