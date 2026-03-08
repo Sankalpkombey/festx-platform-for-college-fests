@@ -344,7 +344,50 @@ const Profile = () => {
                 </div>
               )}
             </div>
-          )}
+           )}
+
+          {/* My Clubs */}
+          <div className="border-t border-foreground/10 pt-8 mt-8">
+            <div className="flex items-center gap-2 mb-5">
+              <Users className="w-4 h-4 text-muted-foreground" />
+              <h2 className="text-[11px] font-medium uppercase text-muted-foreground">My Clubs</h2>
+            </div>
+            {myClubs.length === 0 ? (
+              <p className="text-sm text-muted-foreground italic">You haven't joined or created any clubs yet.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {myClubs.map((club) => (
+                  <div
+                    key={club.id}
+                    onClick={() => navigate(`/teams/${club.id}`)}
+                    className="flex items-center gap-3 p-3 border border-foreground/10 hover:border-foreground/30 transition-colors cursor-pointer"
+                  >
+                    {club.logo_url ? (
+                      <img src={club.logo_url} alt={club.name} className="w-10 h-10 object-contain shrink-0" />
+                    ) : (
+                      <div className="w-10 h-10 bg-muted flex items-center justify-center shrink-0">
+                        <Users className="w-4 h-4 text-muted-foreground" />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium truncate">{club.name}</p>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className="text-[10px] uppercase text-muted-foreground">
+                          {club.role === 'creator' ? 'Creator' : 'Member'}
+                        </span>
+                        <span className={`text-[10px] uppercase ${
+                          club.status === 'approved' ? 'text-green-600' :
+                          club.status === 'pending' ? 'text-yellow-600' : 'text-destructive'
+                        }`}>
+                          {club.status}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </>
