@@ -69,6 +69,7 @@ const Profile = () => {
       fetchProfile();
       fetchColleges();
       fetchMyClubs();
+      fetchMyEvents();
     }
   }, [user]);
 
