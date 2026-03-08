@@ -134,14 +134,6 @@ export const Navbar: React.FC = () => {
             >
               COLLEGES
             </Link>
-            <Link 
-              to="/teams" 
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex-1 flex items-center justify-center text-[#1A1A1A] text-[17px] font-medium uppercase border-b border-black tracking-[-0.34px] animate-fade-in"
-              style={{ animationDelay: '0.18s', animationFillMode: 'both' }}
-            >
-              TEAMS
-            </Link>
             <button 
               onClick={() => {
                 if (user) {
