@@ -1,10 +1,17 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Calendar, GraduationCap, Users, Ticket, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Button } from '@/components/ui/button';
 
 interface StatItem {
   label: string;
   value: number;
   suffix: string;
+  icon: LucideIcon;
+  link: string;
+  tooltip: string;
 }
 
 const useCountUp = (target: number, isVisible: boolean, duration = 2000) => {
@@ -19,7 +26,6 @@ const useCountUp = (target: number, isVisible: boolean, duration = 2000) => {
     const animate = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.floor(eased * target));
       if (progress < 1) requestAnimationFrame(animate);
@@ -32,48 +38,63 @@ const useCountUp = (target: number, isVisible: boolean, duration = 2000) => {
 
 const StatCard = ({ stat, isVisible, delay }: { stat: StatItem; isVisible: boolean; delay: number }) => {
   const count = useCountUp(stat.value, isVisible);
+  const Icon = stat.icon;
 
   return (
-    <div
-      className="flex flex-col items-center gap-4 hover:scale-105 transition-transform duration-300 cursor-default"
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-        transition: `opacity 0.6s ease-out ${delay}s, transform 0.6s ease-out ${delay}s`,
-      }}
-    >
-      <span className="text-5xl md:text-7xl lg:text-8xl font-bold tabular-nums leading-none">
-        {count}<span className="text-[hsl(var(--pink))]">{stat.suffix}</span>
-      </span>
-      <div className="w-8 h-px bg-foreground/30" />
-      <span className="text-xs md:text-sm text-muted-foreground uppercase tracking-[0.2em]">
-        {stat.label}
-      </span>
-    </div>
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Link
+            to={stat.link}
+            className="flex flex-col items-center gap-3 hover:scale-105 transition-all duration-300 cursor-pointer group rounded-xl px-6 py-4 hover:bg-accent/50"
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+              transition: `opacity 0.6s ease-out ${delay}s, transform 0.6s ease-out ${delay}s`,
+            }}
+          >
+            <Icon className="size-6 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
+            <span className="text-5xl md:text-7xl lg:text-8xl font-bold tabular-nums leading-none">
+              {count}<span className="text-[hsl(var(--pink))]">{stat.suffix}</span>
+            </span>
+            <div className="w-8 h-px bg-foreground/30 group-hover:bg-primary/50 transition-colors duration-300" />
+            <span className="text-xs md:text-sm text-muted-foreground uppercase tracking-[0.2em] group-hover:text-foreground transition-colors duration-300">
+              {stat.label}
+            </span>
+          </Link>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{stat.tooltip}</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 };
 
 export const StatsCounter = () => {
   const [stats, setStats] = useState<StatItem[]>([
-    { label: 'Events', value: 0, suffix: '+' },
-    { label: 'Colleges', value: 0, suffix: '+' },
-    { label: 'Registrations', value: 0, suffix: '+' },
+    { label: 'Events', value: 0, suffix: '+', icon: Calendar, link: '/discover', tooltip: 'Browse all events' },
+    { label: 'Colleges', value: 0, suffix: '+', icon: GraduationCap, link: '/colleges', tooltip: 'Explore colleges' },
+    { label: 'Teams', value: 0, suffix: '+', icon: Users, link: '/teams', tooltip: 'View teams' },
+    { label: 'Registrations', value: 0, suffix: '+', icon: Ticket, link: '/discover', tooltip: 'See registrations' },
   ]);
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fetchStats = async () => {
-      const [eventsRes, collegesRes, regsRes] = await Promise.all([
+      const [eventsRes, collegesRes, teamsRes, regsRes] = await Promise.all([
         supabase.from('events').select('id', { count: 'exact', head: true }),
         supabase.from('colleges').select('id', { count: 'exact', head: true }),
+        supabase.from('student_teams').select('id', { count: 'exact', head: true }).eq('status', 'approved'),
         supabase.from('event_registrations').select('id', { count: 'exact', head: true }),
       ]);
 
       setStats([
-        { label: 'Events', value: eventsRes.count || 0, suffix: '+' },
-        { label: 'Colleges', value: collegesRes.count || 0, suffix: '+' },
-        { label: 'Registrations', value: regsRes.count || 0, suffix: '+' },
+        { label: 'Events', value: eventsRes.count || 0, suffix: '+', icon: Calendar, link: '/discover', tooltip: 'Browse all events' },
+        { label: 'Colleges', value: collegesRes.count || 0, suffix: '+', icon: GraduationCap, link: '/colleges', tooltip: 'Explore colleges' },
+        { label: 'Teams', value: teamsRes.count || 0, suffix: '+', icon: Users, link: '/teams', tooltip: 'View teams' },
+        { label: 'Registrations', value: regsRes.count || 0, suffix: '+', icon: Ticket, link: '/discover', tooltip: 'See registrations' },
       ]);
     };
     fetchStats();
@@ -109,18 +130,35 @@ export const StatsCounter = () => {
         Our community in numbers
       </h2>
 
-      <div className="relative z-10 w-full max-w-3xl mx-auto">
+      <div className="relative z-10 w-full max-w-4xl mx-auto">
         <div className="w-full h-px bg-foreground/10 mb-10 md:mb-14" />
-        <div className="flex flex-wrap items-start justify-center gap-8 md:gap-16 lg:gap-20">
+        <div className="flex flex-wrap items-start justify-center gap-6 md:gap-10 lg:gap-14">
           {stats.map((stat, index) => (
             <Fragment key={stat.label}>
               {index > 0 && (
                 <div className="hidden md:block w-px h-16 bg-foreground/10 self-center" />
               )}
-              <StatCard stat={stat} isVisible={isVisible} delay={index * 0.2} />
+              <StatCard stat={stat} isVisible={isVisible} delay={index * 0.15} />
             </Fragment>
           ))}
         </div>
+      </div>
+
+      {/* CTA tagline */}
+      <div
+        className="relative z-10 flex flex-col items-center gap-4 text-center"
+        style={{
+          opacity: isVisible ? 1 : 0,
+          transform: isVisible ? 'translateY(0)' : 'translateY(12px)',
+          transition: 'opacity 0.8s ease-out 0.8s, transform 0.8s ease-out 0.8s',
+        }}
+      >
+        <p className="text-sm md:text-base text-muted-foreground max-w-md">
+          Join the movement. Create, discover, and participate.
+        </p>
+        <Button asChild variant="outline" size="sm" className="rounded-full">
+          <Link to="/discover">Explore Events</Link>
+        </Button>
       </div>
     </div>
   );
