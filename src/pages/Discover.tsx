@@ -450,7 +450,7 @@ const Discover = () => {
       </section>
 
       {/* Footer */}
-      <section className="snap-start">
+      <section className="snap-start pt-16 md:pt-20">
         <Footer />
       </section>
     </div>
