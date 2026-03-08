@@ -386,10 +386,18 @@ const Discover = () => {
             {/* Calendar - Desktop only */}
             <div className="hidden lg:block animate-fade-in lg:sticky lg:top-24 self-start" style={{ animationDelay: '0.9s', animationFillMode: 'both' }}>
               <Calendar mode="single" selected={date} onSelect={setDate} className="mx-auto" />
+              {date && (
+                <button
+                  onClick={() => setDate(undefined)}
+                  className="mt-2 w-full text-xs text-muted-foreground hover:text-foreground transition-colors border border-foreground px-3 py-1.5 uppercase font-medium"
+                >
+                  Clear date
+                </button>
+              )}
             </div>
 
             {/* Event Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:col-start-2 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 lg:col-start-2 gap-3 sm:gap-5">
               {loading ? (
                 <div className="col-span-full text-center py-12">Loading events...</div>
               ) : filteredEvents.length === 0 ? (
