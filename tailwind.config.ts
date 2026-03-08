@@ -140,6 +140,7 @@ export default {
         "slide-in-right": "slide-in-right 0.3s ease-out",
         "scroll-left": "scroll-left 40s linear infinite",
         "scroll-left-fast": "scroll-left 110s linear infinite",
+        "scroll-left-marquee": "scroll-left 20s linear infinite",
       },
     },
   },
