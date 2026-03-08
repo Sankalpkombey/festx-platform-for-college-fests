@@ -35,6 +35,7 @@ const App = () => (
       <Route path="/teams/:id/edit" element={<EditTeam />} />
       <Route path="/teams/:id/members" element={<TeamMembers />} />
       <Route path="/create-team" element={<CreateTeam />} />
+      <Route path="/request-college" element={<RequestCollege />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/admin" element={<Admin />} />
