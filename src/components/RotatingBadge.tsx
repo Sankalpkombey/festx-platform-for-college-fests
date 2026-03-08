@@ -31,13 +31,13 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
 
   return (
     <div 
-      className={`${className} w-[60px] h-[60px] md:w-[72px] md:h-[72px] lg:w-[154px] lg:h-[154px] ${onClick ? 'cursor-pointer' : ''} z-40 animate-fade-in drop-shadow-lg`}
+      className={`${className} w-[60px] h-[60px] md:w-[72px] md:h-[72px] lg:w-[154px] lg:h-[154px] ${onClick ? 'cursor-pointer' : ''} z-40 animate-fade-in`}
       style={{ animationDelay: '0.2s', animationFillMode: 'both' }}
       onClick={onClick}
     >
       {/* Rotating badge background */}
-      <div className="w-full h-full animate-[spin_20s_linear_infinite]">
-        <img src={badgeImage} alt="Badge" className="w-full h-full saturate-150 contrast-110" />
+      <div className="w-full h-full animate-[spin_20s_linear_infinite] relative">
+        <div className="w-full h-full rounded-full bg-[#ff6bff] border-2 border-foreground shadow-lg" />
         
         {/* Circular text repeated around badge */}
         <svg viewBox="0 0 200 200" className="w-full h-full absolute inset-0">
