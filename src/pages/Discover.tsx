@@ -81,6 +81,8 @@ const EventCard = ({ event }: { event: Event }) => {
   );
 };
 
+const ROTATING_WORDS = ['fests', 'hackathons', 'seminars', 'sports'];
+
 const Discover = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [events, setEvents] = useState<Event[]>([]);
