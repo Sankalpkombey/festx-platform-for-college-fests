@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Navbar } from './Navbar';
 import { EventCountdown } from './EventCountdown';
 import { EventMeta } from './EventMeta';
+import { ArrowLeft } from 'lucide-react';
 import { EventHeader } from './EventHeader';
 import { EventDescription } from './EventDescription';
 import { EventLocation } from './EventLocation';
