@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from '@/hooks/use-toast';
 import { ArrowLeft } from 'lucide-react';
+import { LogoUpload } from '@/components/LogoUpload';
 
 interface College {
   id: string;
@@ -116,8 +117,10 @@ const CreateTeam = () => {
             </div>
 
             <div>
-              <Label htmlFor="logo_url">Logo URL</Label>
-              <Input id="logo_url" value={form.logo_url} onChange={(e) => setForm({ ...form, logo_url: e.target.value })} className="mt-1" placeholder="https://..." />
+              <Label>Club Logo</Label>
+              <div className="mt-1">
+                <LogoUpload logoUrl={form.logo_url} onLogoChange={(url) => setForm({ ...form, logo_url: url })} />
+              </div>
             </div>
 
             <div>

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { toast } from '@/hooks/use-toast';
 import { ArrowLeft, Save } from 'lucide-react';
+import { LogoUpload } from '@/components/LogoUpload';
 
 const EditTeam = () => {
   const { id } = useParams();
@@ -130,8 +131,10 @@ const EditTeam = () => {
             </div>
 
             <div>
-              <Label htmlFor="logo_url">Logo URL</Label>
-              <Input id="logo_url" value={form.logo_url} onChange={(e) => setForm({ ...form, logo_url: e.target.value })} className="mt-1" placeholder="https://..." />
+              <Label>Club Logo</Label>
+              <div className="mt-1">
+                <LogoUpload logoUrl={form.logo_url} onLogoChange={(url) => setForm({ ...form, logo_url: url })} />
+              </div>
             </div>
 
             <div>
