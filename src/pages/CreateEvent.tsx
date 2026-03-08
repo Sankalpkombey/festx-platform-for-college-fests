@@ -213,18 +213,23 @@ const CreateEvent = () => {
       const creatorName = profile?.display_name || user.email?.split('@')[0] || 'Anonymous';
 
       // Insert event into database
+      const insertData: any = {
+        title: eventName,
+        description: description,
+        date: dateStr,
+        time: timeStr,
+        address: location,
+        background_image_url: publicUrl,
+        target_date: targetDate.toISOString(),
+        creator: creatorName,
+        category: category,
+      };
+      if (collegeId) insertData.college_id = collegeId;
+      if (teamId) insertData.team_id = teamId;
+
       const { error: insertError } = await supabase
         .from('events')
-        .insert({
-          title: eventName,
-          description: description,
-          date: dateStr,
-          time: timeStr,
-          address: location,
-          background_image_url: publicUrl,
-          target_date: targetDate.toISOString(),
-          creator: creatorName,
-        });
+        .insert(insertData);
 
       if (insertError) throw insertError;
 
