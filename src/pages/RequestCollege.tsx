@@ -47,6 +47,40 @@ const RequestCollege = () => {
     check();
   }, [navigate]);
 
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || !e.target.files[0]) return;
+    const file = e.target.files[0];
+
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    if (!validTypes.includes(file.type)) {
+      toast({ title: 'Invalid file type', description: 'Please upload a JPG, PNG, or WebP image', variant: 'destructive' });
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast({ title: 'File too large', description: 'Logo must be less than 2MB', variant: 'destructive' });
+      return;
+    }
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    setUploading(true);
+    const ext = file.name.split('.').pop();
+    const fileName = `${user.id}/${Date.now()}.${ext}`;
+
+    const { error: uploadError } = await supabase.storage.from('college-logos').upload(fileName, file);
+    if (uploadError) {
+      toast({ title: 'Upload failed', description: uploadError.message, variant: 'destructive' });
+      setUploading(false);
+      return;
+    }
+
+    const { data: { publicUrl } } = supabase.storage.from('college-logos').getPublicUrl(fileName);
+    setLogoUrl(publicUrl);
+    setUploading(false);
+    toast({ title: 'Logo uploaded' });
+  };
+
   const handleSubmit = async () => {
     const parsed = requestSchema.safeParse(form);
     if (!parsed.success) {
@@ -67,6 +101,7 @@ const RequestCollege = () => {
       college_email: form.college_email.trim(),
       linkedin_url: form.linkedin_url.trim(),
       designation: form.designation.trim(),
+      logo_url: logoUrl || null,
       requested_by: user.id,
     });
 
