@@ -30,6 +30,7 @@ const CreateTeam = () => {
     logo_url: '',
     instagram_url: '',
     website_url: '',
+    contact_email: '',
   });
 
   useEffect(() => {
