@@ -91,6 +91,7 @@ const Discover = () => {
   const [userCountry, setUserCountry] = useState<string>('the world');
   const [initialDateSet, setInitialDateSet] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
 
   useEffect(() => {
