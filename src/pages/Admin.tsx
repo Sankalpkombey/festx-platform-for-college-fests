@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
 import { SEOHead } from '@/components/SEOHead';
 import { AdminMemberApprovals } from '@/components/AdminMemberApprovals';
+import { AdminTeamApprovals } from '@/components/AdminTeamApprovals';
 
 // Input validation schema
 const eventSchema = z.object({
