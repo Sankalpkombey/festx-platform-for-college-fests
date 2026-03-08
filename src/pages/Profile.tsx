@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { User } from '@supabase/supabase-js';
 import { useToast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEOHead';
-import { Camera, Pencil, X, Check } from 'lucide-react';
+import { Camera, Pencil, X, Check, Users } from 'lucide-react';
 
 interface College {
   id: string;
