@@ -105,7 +105,7 @@ export const StatsCounter = () => {
         }}
       />
 
-      <h2 className="relative z-10 text-lg md:text-xl font-medium text-muted-foreground uppercase tracking-[0.2em]">
+      <h2 className="relative z-10 text-lg md:text-xl font-medium text-muted-foreground uppercase tracking-[0.1em] md:tracking-[0.2em]">
         Our community in numbers
       </h2>
 
