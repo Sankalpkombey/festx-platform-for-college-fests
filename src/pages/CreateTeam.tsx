@@ -66,6 +66,7 @@ const CreateTeam = () => {
       logo_url: form.logo_url.trim() || null,
       instagram_url: form.instagram_url.trim() || null,
       website_url: form.website_url.trim() || null,
+      contact_email: form.contact_email.trim() || null,
       created_by: user.id,
     } as any);
 
