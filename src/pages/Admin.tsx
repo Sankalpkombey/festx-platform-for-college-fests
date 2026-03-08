@@ -268,6 +268,11 @@ const Admin = () => {
           </Button>
         </div>
 
+        {/* Team Member Approvals */}
+        <div className="mb-12">
+          <AdminMemberApprovals />
+        </div>
+
         {selectedEvent && (
           <form onSubmit={handleSave} className="space-y-6">
             <div>
