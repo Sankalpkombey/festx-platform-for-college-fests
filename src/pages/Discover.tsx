@@ -55,32 +55,32 @@ const EventCard = ({ event }: { event: Event }) => {
     <div
       className="relative cursor-pointer group"
       onClick={() => navigate(`/event/${event.id}`)}>
-      <div className="overflow-hidden mb-3">
+      <div className="overflow-hidden mb-1.5 sm:mb-3">
         <div
           className="aspect-square bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
           style={{ backgroundImage: `url(${event.background_image_url})` }}>
         </div>
       </div>
-      <div className="absolute top-4 left-4 flex flex-col gap-0">
-        <div className="bg-background border border-foreground px-3 h-[23px] flex items-center">
-          <div className="text-[11px] font-medium uppercase leading-none">{event.date}</div>
+      <div className="absolute top-2 left-2 sm:top-4 sm:left-4 flex flex-col gap-0">
+        <div className="bg-background border border-foreground px-1.5 sm:px-3 h-[18px] sm:h-[23px] flex items-center">
+          <div className="text-[9px] sm:text-[11px] font-medium uppercase leading-none">{event.date}</div>
         </div>
-        <div className="bg-background border border-t-0 border-foreground px-3 h-[23px] flex items-center">
-          <div className="text-[11px] font-medium leading-none">{event.time}</div>
+        <div className="bg-background border border-t-0 border-foreground px-1.5 sm:px-3 h-[18px] sm:h-[23px] flex items-center">
+          <div className="text-[9px] sm:text-[11px] font-medium leading-none">{event.time}</div>
         </div>
         {event.category && event.category !== 'other' && (
-          <div className="bg-[#ff6bff] border border-t-0 border-foreground px-3 h-[23px] flex items-center">
-            <div className="text-[11px] font-medium uppercase leading-none">{event.category}</div>
+          <div className="bg-[#ff6bff] border border-t-0 border-foreground px-1.5 sm:px-3 h-[18px] sm:h-[23px] flex items-center">
+            <div className="text-[9px] sm:text-[11px] font-medium uppercase leading-none">{event.category}</div>
           </div>
         )}
         {eventLive && (
-          <div className="bg-background border border-t-0 border-foreground px-3 h-[23px] flex items-center">
-            <div className="text-[11px] font-medium uppercase leading-none">LIVE NOW</div>
+          <div className="bg-background border border-t-0 border-foreground px-1.5 sm:px-3 h-[18px] sm:h-[23px] flex items-center">
+            <div className="text-[9px] sm:text-[11px] font-medium uppercase leading-none">LIVE NOW</div>
           </div>
         )}
       </div>
-      <h3 className="text-lg font-medium">{event.title}</h3>
-      <p className="text-sm text-muted-foreground mt-1">{event.address}</p>
+      <h3 className="text-sm sm:text-lg font-medium leading-tight line-clamp-2">{event.title}</h3>
+      <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 line-clamp-1">{event.address}</p>
     </div>
   );
 };
