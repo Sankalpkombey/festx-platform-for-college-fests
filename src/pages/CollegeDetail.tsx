@@ -123,7 +123,7 @@ const CollegeDetail = () => {
           {events.length === 0 ? (
             <p className="text-muted-foreground">No events yet from this college.</p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {events.map((event) => (
                 <div key={event.id} onClick={() => navigate(`/event/${event.id}`)} className="cursor-pointer group">
                   <div className="overflow-hidden mb-3">
