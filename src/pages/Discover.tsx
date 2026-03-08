@@ -314,7 +314,7 @@ const Discover = () => {
       <section id="events-section" className="min-h-screen snap-start snap-always px-4 md:px-8 pb-16 pt-12 md:pt-20">
         <div>
           {/* Search + Location row */}
-          <div className="flex flex-wrap items-center gap-0 mb-6 md:mb-8 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
+          <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-2 sm:gap-0 mb-6 md:mb-8 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
             <div className="relative w-full sm:w-auto mb-2 sm:mb-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
