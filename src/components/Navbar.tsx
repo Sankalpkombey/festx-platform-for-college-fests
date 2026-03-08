@@ -44,7 +44,6 @@ export const Navbar: React.FC = () => {
         </svg>
       </div>
 
-      {/* Desktop Navigation */}
       <div className="hidden md:flex items-center">
         <Link 
           to="/" 
@@ -52,6 +51,21 @@ export const Navbar: React.FC = () => {
         >
           <span className="relative z-10">DISCOVER</span>
           <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
+        </Link>
+        <Link 
+          to="/colleges" 
+          className="relative overflow-hidden bg-white text-black h-[34px] px-3 flex items-center text-[11px] font-medium uppercase border-l-0 border border-black leading-none group"
+        >
+          <span className="relative z-10">COLLEGES</span>
+          <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
+        </Link>
+        <Link 
+          to="/teams" 
+          className="relative overflow-hidden bg-white text-black h-[34px] px-3 flex items-center text-[11px] font-medium uppercase border-l-0 border border-black leading-none group"
+        >
+          <span className="relative z-10">TEAMS</span>
+          <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
+        </Link>
         </Link>
         <button 
           onClick={() => {
