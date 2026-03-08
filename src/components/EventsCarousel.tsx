@@ -58,13 +58,13 @@ export const EventsCarousel = () => {
   const multipliedEvents = [...events, ...events];
 
   return (
-    <div className="w-full overflow-hidden bg-background h-[calc(100vh-4rem)] flex flex-col justify-between py-4 md:py-5">
+    <div className="w-full overflow-hidden py-8 md:py-12 bg-background">
       {/* Section label */}
-      <div className="px-4 md:px-8 mb-3 md:mb-4">
+      <div className="px-4 md:px-8 mb-4 md:mb-6">
         <p className="text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">Trending Events</p>
       </div>
 
-      <div className="relative overflow-hidden flex-1 min-h-0">
+      <div className="relative overflow-hidden">
         {/* Fade edges */}
         <div className="absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
