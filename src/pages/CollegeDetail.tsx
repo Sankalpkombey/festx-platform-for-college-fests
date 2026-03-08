@@ -88,10 +88,17 @@ const CollegeDetail = () => {
           )}
 
           {/* Teams */}
-          {teams.length > 0 && (
-            <div className="mb-12">
-              <h2 className="text-xl font-medium mb-4">Student Teams</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="mb-12">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-medium">Student Teams</h2>
+              <Link to={`/create-team?college=${id}`}>
+                <Button variant="outline" size="sm"><Plus className="w-4 h-4 mr-1" /> Request a Club</Button>
+              </Link>
+            </div>
+            {teams.length === 0 ? (
+              <p className="text-muted-foreground">No clubs yet from this college. Be the first to create one!</p>
+            ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {teams.map((team) => (
                   <div key={team.id} onClick={() => navigate(`/teams/${team.id}`)} className="border border-foreground/20 p-4 cursor-pointer hover:border-foreground transition-colors flex items-start gap-3">
                     <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
