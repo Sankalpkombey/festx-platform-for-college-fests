@@ -219,6 +219,16 @@ export const Navbar: React.FC = () => {
                   MY EVENTS
                 </Link>
                 )}
+                {isAdmin && (
+                <Link 
+                  to="/admin" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex-1 flex items-center justify-center text-[#1A1A1A] text-[17px] font-medium uppercase border-b border-black tracking-[-0.34px] animate-fade-in"
+                  style={{ animationDelay: '0.35s', animationFillMode: 'both' }}
+                >
+                  ADMIN
+                </Link>
+                )}
                 <button 
                   onClick={async () => {
                     await supabase.auth.signOut();
