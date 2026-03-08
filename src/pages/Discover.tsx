@@ -337,12 +337,12 @@ const Discover = () => {
             <span className="text-base md:text-lg lg:text-xl font-normal border border-foreground px-2 py-1 sm:ml-2">{userCountry}</span>
 
             {/* Calendar button for mobile/tablet */}
-            <div className="lg:hidden">
+            <div className="lg:hidden flex items-center gap-0">
               <Popover>
                 <PopoverTrigger asChild>
                   <button
                     className={cn(
-                      "text-base md:text-lg lg:text-xl font-normal border border-l-0 border-foreground px-2 py-1 flex items-center bg-background hover:bg-muted transition-colors",
+                      "text-base md:text-lg lg:text-xl font-normal border border-foreground px-2 py-1 flex items-center bg-background hover:bg-muted transition-colors",
                       !date && "text-muted-foreground"
                     )}>
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -353,6 +353,14 @@ const Discover = () => {
                   <Calendar mode="single" selected={date} onSelect={setDate} className={cn("p-3 pointer-events-auto")} />
                 </PopoverContent>
               </Popover>
+              {date && (
+                <button
+                  onClick={() => setDate(undefined)}
+                  className="border border-l-0 border-foreground px-2 py-1 text-muted-foreground hover:text-foreground transition-colors h-full"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
 
@@ -378,10 +386,18 @@ const Discover = () => {
             {/* Calendar - Desktop only */}
             <div className="hidden lg:block animate-fade-in lg:sticky lg:top-24 self-start" style={{ animationDelay: '0.9s', animationFillMode: 'both' }}>
               <Calendar mode="single" selected={date} onSelect={setDate} className="mx-auto" />
+              {date && (
+                <button
+                  onClick={() => setDate(undefined)}
+                  className="mt-2 w-full text-xs text-muted-foreground hover:text-foreground transition-colors border border-foreground px-3 py-1.5 uppercase font-medium"
+                >
+                  Clear date
+                </button>
+              )}
             </div>
 
             {/* Event Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:col-start-2 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 lg:col-start-2 gap-3 sm:gap-5">
               {loading ? (
                 <div className="col-span-full text-center py-12">Loading events...</div>
               ) : filteredEvents.length === 0 ? (
