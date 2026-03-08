@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
+import { ArrowLeft } from 'lucide-react';
 import { SEOHead } from '@/components/SEOHead';
 import { AdminMemberApprovals } from '@/components/AdminMemberApprovals';
 import { AdminTeamApprovals } from '@/components/AdminTeamApprovals';
