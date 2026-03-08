@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Check, UserPlus, X, Search } from 'lucide-react';
+import { Check, Trash2, UserPlus, X, Search } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { Button } from '@/components/ui/button';
@@ -211,6 +211,18 @@ const TeamMembers = () => {
     toast({ title: `Member ${status}` });
   };
 
+  const removeMember = async (memberId: string) => {
+    const { error } = await supabase.from('team_members').delete().eq('id', memberId).eq('team_id', id);
+
+    if (error) {
+      toast({ title: 'Remove failed', description: error.message, variant: 'destructive' });
+      return;
+    }
+
+    setMembers((prev) => prev.filter((m) => m.id !== memberId));
+    toast({ title: 'Member removed' });
+  };
+
   const renderMembers = (status: 'pending' | 'approved' | 'rejected', title: string) => {
     const list = members.filter((m) => m.status === status);
 
@@ -245,6 +257,14 @@ const TeamMembers = () => {
                   </Button>
                   <Button size="sm" variant="outline" onClick={() => updateStatus(member.id, 'rejected')}>
                     <X className="w-4 h-4" /> Reject
+                  </Button>
+                </div>
+              )}
+
+              {(status === 'approved' || status === 'rejected') && (
+                <div className="flex gap-2 pt-2">
+                  <Button size="sm" variant="destructive" onClick={() => removeMember(member.id)}>
+                    <Trash2 className="w-4 h-4" /> Remove
                   </Button>
                 </div>
               )}
