@@ -1,0 +1,1 @@
+ALTER TABLE public.student_teams ADD COLUMN about text;

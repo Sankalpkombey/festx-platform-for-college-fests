@@ -3,14 +3,18 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
+import { Pencil } from 'lucide-react';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 interface Team {
   id: string;
   name: string;
   description: string | null;
+  about: string | null;
   logo_url: string | null;
   instagram_url: string | null;
   website_url: string | null;
+  created_by: string | null;
   colleges: { id: string; name: string } | null;
 }
 
@@ -24,24 +28,57 @@ interface Event {
   category: string | null;
 }
 
+interface CoreMember {
+  id: string;
+  linkedin_url: string;
+  profile: {
+    display_name: string | null;
+    bio: string | null;
+    college_id: string | null;
+  } | null;
+}
+
 const TeamDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [team, setTeam] = useState<Team | null>(null);
   const [events, setEvents] = useState<Event[]>([]);
+  const [coreMembers, setCoreMembers] = useState<CoreMember[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isCreator, setIsCreator] = useState(false);
 
   useEffect(() => {
-    const fetch = async () => {
-      const [teamRes, eventsRes] = await Promise.all([
+    const fetchData = async () => {
+      const [teamRes, eventsRes, membersRes] = await Promise.all([
         supabase.from('student_teams').select('*, colleges(id, name)').eq('id', id).single(),
         supabase.from('events').select('id, title, date, time, background_image_url, address, category').eq('team_id', id).order('target_date', { ascending: true }),
+        supabase.from('team_members').select('id, linkedin_url, user_id').eq('team_id', id).eq('status', 'approved'),
       ]);
+
       if (teamRes.data) setTeam(teamRes.data as any);
       if (eventsRes.data) setEvents(eventsRes.data);
+
+      // Fetch profiles for approved members
+      if (membersRes.data && membersRes.data.length > 0) {
+        const userIds = membersRes.data.map(m => m.user_id);
+        const { data: profiles } = await supabase.from('profiles').select('user_id, display_name, bio, college_id').in('user_id', userIds);
+        const profileMap = new Map(profiles?.map(p => [p.user_id, p]) || []);
+        setCoreMembers(membersRes.data.map(m => ({
+          id: m.id,
+          linkedin_url: m.linkedin_url,
+          profile: profileMap.get(m.user_id) || null,
+        })));
+      }
+
+      // Check if current user is the creator
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user && teamRes.data && (teamRes.data as any).created_by === user.id) {
+        setIsCreator(true);
+      }
+
       setLoading(false);
     };
-    if (id) fetch();
+    if (id) fetchData();
   }, [id]);
 
   if (loading) return <div className="min-h-screen bg-background"><Navbar /><div className="flex h-screen items-center justify-center">Loading...</div></div>;
@@ -53,19 +90,30 @@ const TeamDetail = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-4 mb-4">
-            {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-16 h-16 object-contain" />}
-            <div>
-              <h1 className="text-3xl md:text-5xl font-medium">{team.name}</h1>
-              {team.colleges?.name && (
-                <button onClick={() => navigate(`/colleges/${team.colleges!.id}`)} className="text-sm text-muted-foreground underline mt-1">
-                  {team.colleges.name}
-                </button>
-              )}
+          {/* Header */}
+          <div className="flex items-start justify-between mb-4">
+            <div className="flex items-center gap-4">
+              {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-16 h-16 object-contain" />}
+              <div>
+                <h1 className="text-3xl md:text-5xl font-medium">{team.name}</h1>
+                {team.colleges?.name && (
+                  <button onClick={() => navigate(`/colleges/${team.colleges!.id}`)} className="text-sm text-muted-foreground underline mt-1">
+                    {team.colleges.name}
+                  </button>
+                )}
+              </div>
             </div>
+            {isCreator && (
+              <button
+                onClick={() => navigate(`/teams/${id}/edit`)}
+                className="flex items-center gap-1.5 text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors"
+              >
+                <Pencil className="w-3.5 h-3.5" /> Edit Page
+              </button>
+            )}
           </div>
 
-          {team.description && <p className="text-base text-muted-foreground mb-6 max-w-2xl">{team.description}</p>}
+          {team.description && <p className="text-base text-muted-foreground mb-4 max-w-2xl">{team.description}</p>}
 
           <div className="flex gap-3 mb-10">
             {team.instagram_url && (
@@ -80,6 +128,42 @@ const TeamDetail = () => {
             )}
           </div>
 
+          {/* About Section */}
+          {team.about && (
+            <div className="mb-12">
+              <h2 className="text-xl font-medium mb-3">About</h2>
+              <div className="text-muted-foreground whitespace-pre-wrap max-w-3xl leading-relaxed">
+                {team.about}
+              </div>
+            </div>
+          )}
+
+          {/* Core Members */}
+          {coreMembers.length > 0 && (
+            <div className="mb-12">
+              <h2 className="text-xl font-medium mb-4">Core Members</h2>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                {coreMembers.map((member) => (
+                  <div key={member.id} className="border border-foreground/10 p-4 text-center">
+                    <Avatar className="w-14 h-14 mx-auto mb-2">
+                      <AvatarFallback className="text-lg">
+                        {(member.profile?.display_name || '?')[0].toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <p className="font-medium text-sm">{member.profile?.display_name || 'Member'}</p>
+                    {member.profile?.bio && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{member.profile.bio}</p>}
+                    {member.linkedin_url && (
+                      <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline mt-1 inline-block">
+                        LinkedIn
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Events */}
           <h2 className="text-xl font-medium mb-4">Events</h2>
           {events.length === 0 ? (
             <p className="text-muted-foreground">No events yet from this team.</p>

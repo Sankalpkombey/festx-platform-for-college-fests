@@ -12,6 +12,7 @@ import EditEvent from "./pages/EditEvent";
 import Colleges from "./pages/Colleges";
 import CollegeDetail from "./pages/CollegeDetail";
 import TeamDetail from "./pages/TeamDetail";
+import EditTeam from "./pages/EditTeam";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
@@ -28,6 +29,7 @@ const App = () => (
       <Route path="/colleges" element={<Colleges />} />
       <Route path="/colleges/:id" element={<CollegeDetail />} />
       <Route path="/teams/:id" element={<TeamDetail />} />
+      <Route path="/teams/:id/edit" element={<EditTeam />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/admin" element={<Admin />} />
