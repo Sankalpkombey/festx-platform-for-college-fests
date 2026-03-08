@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 
 interface StatItem {
@@ -30,17 +30,23 @@ const useCountUp = (target: number, isVisible: boolean, duration = 2000) => {
   return count;
 };
 
-const StatCard = ({ stat, isVisible }: { stat: StatItem; isVisible: boolean }) => {
+const StatCard = ({ stat, isVisible, delay }: { stat: StatItem; isVisible: boolean; delay: number }) => {
   const count = useCountUp(stat.value, isVisible);
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="border border-foreground px-6 md:px-10 py-4 md:py-6">
-        <span className="text-4xl md:text-6xl lg:text-7xl font-medium tabular-nums">
-          {count}{stat.suffix}
-        </span>
-      </div>
-      <span className="text-sm md:text-base text-muted-foreground uppercase tracking-widest">
+    <div
+      className="flex flex-col items-center gap-4 hover:scale-105 transition-transform duration-300 cursor-default"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+        transition: `opacity 0.6s ease-out ${delay}s, transform 0.6s ease-out ${delay}s`,
+      }}
+    >
+      <span className="text-5xl md:text-7xl lg:text-8xl font-bold tabular-nums leading-none">
+        {count}<span className="text-[hsl(var(--pink))]">{stat.suffix}</span>
+      </span>
+      <div className="w-8 h-px bg-foreground/30" />
+      <span className="text-xs md:text-sm text-muted-foreground uppercase tracking-[0.2em]">
         {stat.label}
       </span>
     </div>
@@ -83,14 +89,38 @@ export const StatsCounter = () => {
   }, []);
 
   return (
-    <div ref={ref} className="flex flex-col items-center justify-center gap-8 md:gap-12 px-4">
-      <h2 className="text-lg md:text-xl font-medium text-muted-foreground uppercase tracking-widest">
+    <div ref={ref} className="relative flex flex-col items-center justify-center gap-10 md:gap-14 px-4 py-16">
+      {/* Background grid pattern */}
+      <div
+        className="absolute inset-0 opacity-[0.06] pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(hsl(var(--foreground)) 0.5px, transparent 0.5px), linear-gradient(90deg, hsl(var(--foreground)) 0.5px, transparent 0.5px)`,
+          backgroundSize: '50px 50px',
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, transparent 30%, hsl(var(--background)) 70%)',
+        }}
+      />
+
+      <h2 className="relative z-10 text-lg md:text-xl font-medium text-muted-foreground uppercase tracking-[0.2em]">
         Our community in numbers
       </h2>
-      <div className="flex flex-wrap items-center justify-center gap-6 md:gap-12">
-        {stats.map((stat) => (
-          <StatCard key={stat.label} stat={stat} isVisible={isVisible} />
-        ))}
+
+      <div className="relative z-10 w-full max-w-3xl mx-auto">
+        <div className="w-full h-px bg-foreground/10 mb-10 md:mb-14" />
+        <div className="flex flex-wrap items-start justify-center gap-10 md:gap-16 lg:gap-20">
+          {stats.map((stat, index) => (
+            <React.Fragment key={stat.label}>
+              {index > 0 && (
+                <div className="hidden md:block w-px h-16 bg-foreground/10 self-center" />
+              )}
+              <StatCard stat={stat} isVisible={isVisible} delay={index * 0.2} />
+            </React.Fragment>
+          ))}
+        </div>
       </div>
     </div>
   );
