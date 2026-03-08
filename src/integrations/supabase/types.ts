@@ -235,6 +235,7 @@ export type Database = {
         Row: {
           about: string | null
           college_id: string | null
+          contact_email: string | null
           created_at: string
           created_by: string | null
           description: string | null
@@ -248,6 +249,7 @@ export type Database = {
         Insert: {
           about?: string | null
           college_id?: string | null
+          contact_email?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
@@ -261,6 +263,7 @@ export type Database = {
         Update: {
           about?: string | null
           college_id?: string | null
+          contact_email?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null

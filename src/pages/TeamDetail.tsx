@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
-import { Pencil, UserPlus, Users, Globe, Instagram, ExternalLink, Calendar, MapPin } from 'lucide-react';
+import { Pencil, UserPlus, Users, Globe, Instagram, ExternalLink, Calendar, MapPin, Mail } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 
@@ -15,6 +15,7 @@ interface Team {
   logo_url: string | null;
   instagram_url: string | null;
   website_url: string | null;
+  contact_email: string | null;
   created_by: string | null;
   status: string | null;
   colleges: { id: string; name: string } | null;
@@ -205,6 +206,16 @@ const TeamDetail = () => {
                   <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
                   <span className="text-muted-foreground">Events:</span>
                   <span className="text-foreground">{events.length} event{events.length !== 1 ? 's' : ''}</span>
+                </div>
+               )}
+
+              {team.contact_email && (
+                <div className="flex items-center gap-3 text-sm">
+                  <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-muted-foreground">Contact:</span>
+                  <a href={`mailto:${team.contact_email}`} className="text-foreground underline underline-offset-2 hover:text-primary transition-colors">
+                    {team.contact_email}
+                  </a>
                 </div>
               )}
             </div>

@@ -30,6 +30,7 @@ const CreateTeam = () => {
     logo_url: '',
     instagram_url: '',
     website_url: '',
+    contact_email: '',
   });
 
   useEffect(() => {
@@ -65,6 +66,7 @@ const CreateTeam = () => {
       logo_url: form.logo_url.trim() || null,
       instagram_url: form.instagram_url.trim() || null,
       website_url: form.website_url.trim() || null,
+      contact_email: form.contact_email.trim() || null,
       created_by: user.id,
     } as any);
 
@@ -127,6 +129,11 @@ const CreateTeam = () => {
             <div>
               <Label htmlFor="instagram_url">Instagram URL</Label>
               <Input id="instagram_url" value={form.instagram_url} onChange={(e) => setForm({ ...form, instagram_url: e.target.value })} className="mt-1" placeholder="https://instagram.com/..." />
+            </div>
+
+            <div>
+              <Label htmlFor="contact_email">Contact Email</Label>
+              <Input id="contact_email" type="email" value={form.contact_email} onChange={(e) => setForm({ ...form, contact_email: e.target.value })} className="mt-1" placeholder="club@example.com" />
             </div>
 
             <div>
