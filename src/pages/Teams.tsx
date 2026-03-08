@@ -51,24 +51,24 @@ const Teams = () => {
           ) : teams.length === 0 ? (
             <p className="text-muted-foreground">No teams added yet.</p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {teams.map((team) => (
                 <div
                   key={team.id}
                   onClick={() => navigate(`/teams/${team.id}`)}
-                  className="border border-foreground/20 p-5 cursor-pointer hover:border-foreground transition-colors flex items-start gap-4"
+                  className="border border-foreground/20 p-3 sm:p-5 cursor-pointer hover:border-foreground transition-colors flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-4 text-center sm:text-left"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
                     {team.logo_url ? (
                       <img src={team.logo_url} alt={team.name} className="w-full h-full object-contain" />
                     ) : (
-                      <Users className="w-6 h-6 text-muted-foreground" />
+                      <Users className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground" />
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-lg font-medium">{team.name}</h3>
-                    {team.colleges?.name && <p className="text-sm text-muted-foreground">{team.colleges.name}</p>}
-                    {team.description && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{team.description}</p>}
+                    <h3 className="text-sm sm:text-lg font-medium leading-tight">{team.name}</h3>
+                    {team.colleges?.name && <p className="text-xs sm:text-sm text-muted-foreground">{team.colleges.name}</p>}
+                    {team.description && <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 line-clamp-2">{team.description}</p>}
                   </div>
                 </div>
               ))}
