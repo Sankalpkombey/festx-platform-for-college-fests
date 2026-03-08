@@ -119,6 +119,16 @@ const TeamDetail = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
+          {team.status === 'pending' && (
+            <div className="bg-muted border border-foreground/20 px-4 py-3 mb-6 text-sm text-muted-foreground">
+              ⏳ This club is pending admin approval and is not visible to the public yet.
+            </div>
+          )}
+          {team.status === 'rejected' && (
+            <div className="bg-destructive/10 border border-destructive/30 px-4 py-3 mb-6 text-sm text-destructive">
+              This club submission was rejected.
+            </div>
+          )}
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-4">
             <div className="flex items-center gap-4">
               {team.logo_url && <img src={team.logo_url} alt={team.name} className="w-16 h-16 object-contain" />}

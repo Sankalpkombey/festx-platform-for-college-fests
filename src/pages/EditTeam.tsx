@@ -38,13 +38,22 @@ const EditTeam = () => {
 
       if (!team) { navigate('/'); return; }
 
-      // Check if user is creator or admin
+      // Check if user is creator, admin, or approved member
       if (team.created_by !== user.id) {
         const { data: isAdmin } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
         if (!isAdmin) {
-          toast({ title: 'Unauthorized', description: 'You can only edit teams you created.', variant: 'destructive' });
-          navigate(`/teams/${id}`);
-          return;
+          const { data: membership } = await supabase
+            .from('team_members')
+            .select('id')
+            .eq('team_id', id)
+            .eq('user_id', user.id)
+            .eq('status', 'approved')
+            .maybeSingle();
+          if (!membership) {
+            toast({ title: 'Unauthorized', description: 'You do not have permission to edit this team.', variant: 'destructive' });
+            navigate(`/teams/${id}`);
+            return;
+          }
         }
       }
 

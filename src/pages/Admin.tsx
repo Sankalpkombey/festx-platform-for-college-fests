@@ -269,6 +269,11 @@ const Admin = () => {
           </Button>
         </div>
 
+        {/* Pending Club Approvals */}
+        <div className="mb-12">
+          <AdminTeamApprovals />
+        </div>
+
         {/* Team Member Approvals */}
         <div className="mb-12">
           <AdminMemberApprovals />

@@ -44,7 +44,7 @@ const CollegeDetail = () => {
       const [collegeRes, eventsRes, teamsRes] = await Promise.all([
         supabase.from('colleges').select('*').eq('id', id).single(),
         supabase.from('events').select('id, title, date, time, background_image_url, address, category').eq('college_id', id).order('target_date', { ascending: true }),
-        supabase.from('student_teams').select('id, name, description, logo_url').eq('college_id', id).order('name'),
+        supabase.from('student_teams').select('id, name, description, logo_url').eq('college_id', id).eq('status', 'approved' as any).order('name'),
       ]);
       if (collegeRes.data) setCollege(collegeRes.data);
       if (eventsRes.data) setEvents(eventsRes.data);
