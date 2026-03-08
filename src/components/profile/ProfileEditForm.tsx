@@ -38,7 +38,7 @@ export const ProfileEditForm: React.FC<ProfileEditFormProps> = ({ draft, setDraf
           <button
             onClick={onSave}
             disabled={saving}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-pink text-pink-foreground text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
           >
             <Check className="w-3 h-3" /> {saving ? 'Saving...' : 'Save'}
           </button>
