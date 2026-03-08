@@ -194,19 +194,23 @@ const RequestCollege = () => {
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="designation">Role / Designation *</Label>
-                  <Input id="designation" value={form.designation} onChange={update('designation')} className="mt-1" placeholder="E.g. Student Council President, Cultural Secretary" />
+                  <Input id="designation" value={form.designation} onChange={update('designation')} className={`mt-1 ${errors.designation ? 'border-destructive' : ''}`} placeholder="E.g. Student Council President, Cultural Secretary" />
+                  {errors.designation && <p className="text-xs text-destructive mt-1">{errors.designation}</p>}
                 </div>
                 <div>
                   <Label htmlFor="college_id_number">College ID Number *</Label>
-                  <Input id="college_id_number" value={form.college_id_number} onChange={update('college_id_number')} className="mt-1" placeholder="Your enrollment/ID number" />
+                  <Input id="college_id_number" value={form.college_id_number} onChange={update('college_id_number')} className={`mt-1 ${errors.college_id_number ? 'border-destructive' : ''}`} placeholder="Your enrollment/ID number" />
+                  {errors.college_id_number && <p className="text-xs text-destructive mt-1">{errors.college_id_number}</p>}
                 </div>
                 <div>
                   <Label htmlFor="college_email">College Email *</Label>
-                  <Input id="college_email" type="email" value={form.college_email} onChange={update('college_email')} className="mt-1" placeholder="yourname@college.ac.in" />
+                  <Input id="college_email" type="email" value={form.college_email} onChange={update('college_email')} className={`mt-1 ${errors.college_email ? 'border-destructive' : ''}`} placeholder="yourname@college.ac.in" />
+                  {errors.college_email && <p className="text-xs text-destructive mt-1">{errors.college_email}</p>}
                 </div>
                 <div>
                   <Label htmlFor="linkedin_url">LinkedIn Profile *</Label>
-                  <Input id="linkedin_url" value={form.linkedin_url} onChange={update('linkedin_url')} className="mt-1" placeholder="https://linkedin.com/in/..." />
+                  <Input id="linkedin_url" value={form.linkedin_url} onChange={update('linkedin_url')} className={`mt-1 ${errors.linkedin_url ? 'border-destructive' : ''}`} placeholder="https://linkedin.com/in/..." />
+                  {errors.linkedin_url && <p className="text-xs text-destructive mt-1">{errors.linkedin_url}</p>}
                 </div>
               </div>
             </div>
