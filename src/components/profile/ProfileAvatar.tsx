@@ -23,7 +23,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({ avatarUrl, initial
       <button
         onClick={() => fileRef.current?.click()}
         disabled={uploading}
-        className="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-md hover:opacity-90 transition-opacity border-2 border-background"
+        className="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-pink text-pink-foreground flex items-center justify-center shadow-md hover:opacity-90 transition-opacity border-2 border-background"
       >
         <Camera className="w-3.5 h-3.5" />
       </button>
