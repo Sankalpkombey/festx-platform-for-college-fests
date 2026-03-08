@@ -5,7 +5,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { User } from '@supabase/supabase-js';
 import { useToast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEOHead';
-import { Camera, Pencil, X, Check, Users, ChevronRight, Mail, Phone, GraduationCap, FileText, LogOut } from 'lucide-react';
+import { Camera, Pencil, X, Check, Users, ChevronRight, Mail, Phone, GraduationCap, FileText, LogOut, CalendarDays, MapPin } from 'lucide-react';
+import { format } from 'date-fns';
 
 interface College {
   id: string;
@@ -28,6 +29,14 @@ interface MyClub {
   status: string;
 }
 
+interface MyEvent {
+  id: string;
+  title: string;
+  date: string;
+  address: string;
+  background_image_url: string;
+}
+
 const Profile = () => {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<ProfileData>({ display_name: null, phone: null, bio: null, college_id: null, avatar_url: null });
@@ -38,6 +47,7 @@ const Profile = () => {
   const [uploading, setUploading] = useState(false);
   const [draft, setDraft] = useState<ProfileData>({ display_name: null, phone: null, bio: null, college_id: null, avatar_url: null });
   const [myClubs, setMyClubs] = useState<MyClub[]>([]);
+  const [myEvents, setMyEvents] = useState<MyEvent[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -59,8 +69,22 @@ const Profile = () => {
       fetchProfile();
       fetchColleges();
       fetchMyClubs();
+      fetchMyEvents();
     }
   }, [user]);
+
+  const fetchMyEvents = async () => {
+    if (!user) return;
+    const { data: regs } = await supabase
+      .from('event_registrations')
+      .select('event_id, events(id, title, date, address, background_image_url)')
+      .eq('user_id', user.id);
+
+    const events: MyEvent[] = (regs || [])
+      .map((r: any) => r.events)
+      .filter(Boolean);
+    setMyEvents(events);
+  };
 
   const fetchMyClubs = async () => {
     if (!user) return;
@@ -374,6 +398,49 @@ const Profile = () => {
                           club.status === 'pending' ? 'text-yellow-600' : 'text-destructive'
                         }`}>
                           {club.status}
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* My Events Section */}
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-3 px-1">
+              <CalendarDays className="w-4 h-4 text-muted-foreground" />
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Registered Events</h2>
+            </div>
+            {myEvents.length === 0 ? (
+              <div className="bg-card rounded-xl border border-border p-5 text-center">
+                <p className="text-sm text-muted-foreground">You haven't registered for any events yet.</p>
+              </div>
+            ) : (
+              <div className="bg-card rounded-xl border border-border overflow-hidden divide-y divide-border">
+                {myEvents.map((event) => (
+                  <div
+                    key={event.id}
+                    onClick={() => navigate(`/events/${event.id}`)}
+                    className="flex items-center gap-3 p-4 hover:bg-muted/50 transition-colors cursor-pointer"
+                  >
+                    <img
+                      src={event.background_image_url}
+                      alt={event.title}
+                      className="w-12 h-12 rounded-lg object-cover shrink-0 bg-muted"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium truncate text-foreground">{event.title}</p>
+                      <div className="flex items-center gap-3 mt-0.5">
+                        <span className="text-[11px] text-muted-foreground flex items-center gap-1">
+                          <CalendarDays className="w-3 h-3" />
+                          {event.date}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground flex items-center gap-1 truncate">
+                          <MapPin className="w-3 h-3 shrink-0" />
+                          <span className="truncate">{event.address}</span>
                         </span>
                       </div>
                     </div>
