@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Plus } from 'lucide-react';
 
 interface Team {
   id: string;
@@ -24,6 +26,7 @@ const Teams = () => {
       const { data, error } = await supabase
         .from('student_teams')
         .select('id, name, description, logo_url, instagram_url, website_url, colleges(name)')
+        .eq('status', 'approved' as any)
         .order('name');
       if (!error && data) setTeams(data as any);
       setLoading(false);
@@ -37,7 +40,12 @@ const Teams = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-3xl md:text-5xl font-medium mb-10">Student Teams</h1>
+          <div className="flex items-center justify-between mb-10">
+            <h1 className="text-3xl md:text-5xl font-medium">Student Teams</h1>
+            <Link to="/create-team">
+              <Button variant="outline" size="sm"><Plus className="w-4 h-4 mr-1" /> Create Club</Button>
+            </Link>
+          </div>
           {loading ? (
             <p className="text-muted-foreground">Loading teams...</p>
           ) : teams.length === 0 ? (

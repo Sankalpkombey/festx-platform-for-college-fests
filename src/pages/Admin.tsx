@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
 import { SEOHead } from '@/components/SEOHead';
 import { AdminMemberApprovals } from '@/components/AdminMemberApprovals';
+import { AdminTeamApprovals } from '@/components/AdminTeamApprovals';
 
 // Input validation schema
 const eventSchema = z.object({
@@ -266,6 +267,11 @@ const Admin = () => {
           <Button onClick={handleSignOut} variant="outline">
             Sign Out
           </Button>
+        </div>
+
+        {/* Pending Club Approvals */}
+        <div className="mb-12">
+          <AdminTeamApprovals />
         </div>
 
         {/* Team Member Approvals */}

@@ -15,6 +15,7 @@ import TeamDetail from "./pages/TeamDetail";
 import EditTeam from "./pages/EditTeam";
 import Profile from "./pages/Profile";
 import TeamMembers from "./pages/TeamMembers";
+import CreateTeam from "./pages/CreateTeam";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
@@ -32,6 +33,7 @@ const App = () => (
       <Route path="/teams/:id" element={<TeamDetail />} />
       <Route path="/teams/:id/edit" element={<EditTeam />} />
       <Route path="/teams/:id/members" element={<TeamMembers />} />
+      <Route path="/create-team" element={<CreateTeam />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/admin" element={<Admin />} />
