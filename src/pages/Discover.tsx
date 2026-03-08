@@ -233,7 +233,21 @@ const Discover = () => {
 
   const handleGetStarted = async () => {
     const { data: { user } } = await supabase.auth.getUser();
-    navigate(user ? '/create-event' : '/auth');
+    if (!user) { navigate('/auth'); return; }
+
+    const { data } = await supabase
+      .from('team_members')
+      .select('id')
+      .eq('user_id', user.id)
+      .eq('status', 'approved')
+      .limit(1);
+
+    if (data && data.length > 0) {
+      navigate('/create-event');
+    } else {
+      toast.error('You need to be an approved team member to create events. Join a team first!');
+      navigate('/teams');
+    }
   };
 
   return (
