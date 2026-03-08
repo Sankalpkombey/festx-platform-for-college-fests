@@ -365,6 +365,7 @@ const Discover = () => {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };
