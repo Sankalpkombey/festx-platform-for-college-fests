@@ -13,7 +13,7 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({ avatarUrl, initial
 
   return (
     <div className="relative group">
-      <div className="w-28 h-28 rounded-full border-4 border-primary/15 overflow-hidden bg-muted flex items-center justify-center shadow-lg ring-4 ring-background">
+      <div className="w-28 h-28 rounded-full border-4 border-pink/20 overflow-hidden bg-muted flex items-center justify-center shadow-lg ring-4 ring-background">
         {avatarUrl ? (
           <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
         ) : (
