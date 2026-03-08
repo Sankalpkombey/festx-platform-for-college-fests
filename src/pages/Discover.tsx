@@ -82,6 +82,7 @@ const EventCard = ({ event }: { event: Event }) => {
 };
 
 const ROTATING_WORDS = ['fests', 'hackathons', 'seminars', 'sports'];
+const LONGEST_WORD = 'hackathons';
 
 const Discover = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
