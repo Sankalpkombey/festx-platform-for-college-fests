@@ -148,84 +148,43 @@ const MyEvents = () => {
           ) : events.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">You haven't created any events yet</div>
           ) : (
-            <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8">
               {events.map((event) => (
-                <div key={event.id} className="border border-foreground/20">
-                  {/* Event Header */}
-                  <div className="flex items-center gap-4 p-4">
+                <div key={event.id} className="group">
+                  <div className="overflow-hidden mb-3 relative">
                     <div 
-                      className="w-20 h-20 md:w-24 md:h-24 bg-muted bg-cover bg-center flex-shrink-0 cursor-pointer"
+                      className="aspect-[4/3] bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110 cursor-pointer"
                       style={{ backgroundImage: `url(${event.background_image_url})` }}
                       onClick={() => navigate(`/event/${event.id}/edit`)}
                     />
-                    <div className="flex-1 min-w-0">
-                      <h3 
-                        className="text-lg font-medium cursor-pointer hover:underline truncate"
-                        onClick={() => navigate(`/event/${event.id}/edit`)}
-                      >
-                        {event.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground">{event.date} · {event.time}</p>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {event.registrants.length} registrant{event.registrants.length !== 1 ? 's' : ''}
-                      </p>
+                    <div className="absolute top-4 left-4 flex flex-col gap-0">
+                      <div className="bg-white border border-black px-3 h-[23px] flex items-center">
+                        <div className="text-[11px] font-medium uppercase leading-none">{event.date}</div>
+                      </div>
+                      <div className="bg-white border border-t-0 border-black px-3 h-[23px] flex items-center">
+                        <div className="text-[11px] font-medium leading-none">{event.time}</div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <button
-                        onClick={() => setExpandedEvent(expandedEvent === event.id ? null : event.id)}
-                        className="p-2 border border-foreground/20 hover:bg-muted transition-colors"
-                        aria-label="Toggle registrants"
-                      >
-                        {expandedEvent === event.id ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                      </button>
-                      <button
-                        onClick={() => {
-                          if (window.confirm('Are you sure you want to delete this event?')) {
-                            handleDeleteEvent(event.id);
-                          }
-                        }}
-                        className="p-2 border border-foreground/20 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors"
-                        aria-label="Delete event"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (window.confirm('Are you sure you want to delete this event?')) {
+                          handleDeleteEvent(event.id);
+                        }
+                      }}
+                      className="absolute top-4 right-4 bg-white border border-black p-2 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors opacity-0 group-hover:opacity-100"
+                      aria-label="Delete event"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   </div>
-
-                  {/* Registrants List */}
-                  {expandedEvent === event.id && (
-                    <div className="border-t border-foreground/20 bg-muted/30">
-                      {event.registrants.length === 0 ? (
-                        <p className="p-4 text-sm text-muted-foreground">No registrants yet.</p>
-                      ) : (
-                        <div className="divide-y divide-foreground/10">
-                          <div className="grid grid-cols-[1fr_1fr_1fr_100px_60px] gap-2 px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                            <span>Name</span>
-                            <span>College</span>
-                            <span>Phone</span>
-                            <span>Registered</span>
-                            <span></span>
-                          </div>
-                          {event.registrants.map((reg) => (
-                            <div key={reg.id} className="grid grid-cols-[1fr_1fr_1fr_100px_60px] gap-2 px-4 py-3 text-sm items-center">
-                              <span className="font-medium truncate">{reg.display_name || 'Unknown'}</span>
-                              <span className="text-muted-foreground truncate">{reg.college_name || '—'}</span>
-                              <span className="text-muted-foreground truncate">{reg.phone || '—'}</span>
-                              <span className="text-muted-foreground text-xs">
-                                {new Date(reg.registered_at).toLocaleDateString()}
-                              </span>
-                              <button
-                                onClick={() => setSelectedRegistrant(reg)}
-                                className="text-[11px] font-medium uppercase underline hover:no-underline"
-                              >
-                                View
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
+                  <h3 className="text-base font-medium">{event.title}</h3>
+                  <button
+                    onClick={() => setViewingEvent(event)}
+                    className="mt-2 text-[11px] font-medium uppercase tracking-wider border border-foreground/20 px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors"
+                  >
+                    View Registrants ({event.registrants.length})
+                  </button>
                 </div>
               ))}
             </div>
