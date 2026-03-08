@@ -64,8 +64,14 @@ const CollegeDetail = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-4 mb-8">
-            {college.logo_url && <img src={college.logo_url} alt={college.name} className="w-16 h-16 object-contain" />}
+          <div className="flex items-center gap-5 mb-8">
+            <div className="w-20 h-20 rounded-2xl bg-muted flex items-center justify-center shrink-0 overflow-hidden border border-border">
+              {college.logo_url ? (
+                <img src={college.logo_url} alt={college.name} className="w-full h-full object-contain" />
+              ) : (
+                <GraduationCap className="w-8 h-8 text-muted-foreground" />
+              )}
+            </div>
             <div>
               <h1 className="text-3xl md:text-5xl font-medium">{college.name}</h1>
               {(college.city || college.state) && (
