@@ -146,6 +146,11 @@ const EditTeam = () => {
             </div>
 
             <div>
+              <Label htmlFor="contact_email">Contact Email</Label>
+              <Input id="contact_email" type="email" value={form.contact_email} onChange={(e) => setForm({ ...form, contact_email: e.target.value })} className="mt-1" placeholder="club@example.com" />
+            </div>
+
+            <div>
               <Label htmlFor="website_url">Website URL</Label>
               <Input id="website_url" value={form.website_url} onChange={(e) => setForm({ ...form, website_url: e.target.value })} className="mt-1" placeholder="https://..." />
             </div>
