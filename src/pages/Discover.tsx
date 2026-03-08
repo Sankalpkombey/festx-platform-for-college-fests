@@ -105,6 +105,7 @@ const Discover = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [visibleCount, setVisibleCount] = useState(EVENTS_PER_PAGE);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
