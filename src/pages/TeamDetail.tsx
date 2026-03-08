@@ -87,12 +87,9 @@ const TeamDetail = () => {
 
       if (user && teamRes.data) {
         const isCreator = (teamRes.data as any).created_by === user.id;
-        if (isCreator) {
-          setCanManageTeam(true);
-        } else {
-          const { data: isAdmin } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
-          setCanManageTeam(!!isAdmin);
-        }
+        const { data: isAdmin } = await supabase.rpc('has_role', { _user_id: user.id, _role: 'admin' });
+        const isMember = membersRes.data?.some((m) => m.user_id === user.id);
+        setCanManageTeam(isCreator || !!isAdmin || !!isMember);
       }
 
       setLoading(false);
