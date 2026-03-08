@@ -30,6 +30,7 @@ const MyEvents = () => {
   const [events, setEvents] = useState<EventWithRegistrants[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedEvent, setExpandedEvent] = useState<string | null>(null);
+  const [selectedRegistrant, setSelectedRegistrant] = useState<Registrant | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
