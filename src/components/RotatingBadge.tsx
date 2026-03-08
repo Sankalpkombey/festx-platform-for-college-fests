@@ -45,7 +45,7 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
             <path id="circlePath" d="M 100, 30 a 70,70 0 1,1 0,140 a 70,70 0 1,1 0,-140" />
           </defs>
           {Array.from({ length: repetitions }).map((_, index) => (
-            <text key={index} className="text-[16px] font-black uppercase tracking-wider" fill="white" stroke="white" strokeWidth="0.3">
+            <text key={index} className="text-[16px] font-black uppercase tracking-wider" fill="black" stroke="black" strokeWidth="0.2">
               <textPath href="#circlePath" startOffset={`${index * offsetIncrement}%`}>
                 {text}
               </textPath>
