@@ -12,6 +12,7 @@ import { User } from '@supabase/supabase-js';
 import { AuthSheet } from '@/components/AuthSheet';
 import { SEOHead } from '@/components/SEOHead';
 import { z } from 'zod';
+import { TeamMemberApplication } from '@/components/TeamMemberApplication';
 
 const eventSchema = z.object({
   eventName: z.string().trim().min(1, 'Event name is required').max(200, 'Event name must be less than 200 characters'),
