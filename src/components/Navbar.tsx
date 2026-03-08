@@ -59,13 +59,6 @@ export const Navbar: React.FC = () => {
           <span className="relative z-10">COLLEGES</span>
           <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
         </Link>
-        <Link 
-          to="/teams" 
-          className="relative overflow-hidden bg-white text-black h-[34px] px-3 flex items-center text-[11px] font-medium uppercase border-l-0 border border-black leading-none group"
-        >
-          <span className="relative z-10">TEAMS</span>
-          <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
-        </Link>
         <button 
           onClick={() => {
             if (user) {
@@ -140,14 +133,6 @@ export const Navbar: React.FC = () => {
               style={{ animationDelay: '0.15s', animationFillMode: 'both' }}
             >
               COLLEGES
-            </Link>
-            <Link 
-              to="/teams" 
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex-1 flex items-center justify-center text-[#1A1A1A] text-[17px] font-medium uppercase border-b border-black tracking-[-0.34px] animate-fade-in"
-              style={{ animationDelay: '0.18s', animationFillMode: 'both' }}
-            >
-              TEAMS
             </Link>
             <button 
               onClick={() => {

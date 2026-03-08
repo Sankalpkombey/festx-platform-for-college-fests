@@ -11,7 +11,6 @@ import CreateEvent from "./pages/CreateEvent";
 import EditEvent from "./pages/EditEvent";
 import Colleges from "./pages/Colleges";
 import CollegeDetail from "./pages/CollegeDetail";
-import Teams from "./pages/Teams";
 import TeamDetail from "./pages/TeamDetail";
 import NotFound from "./pages/NotFound";
 
@@ -27,7 +26,6 @@ const App = () => (
       <Route path="/create-event" element={<CreateEvent />} />
       <Route path="/colleges" element={<Colleges />} />
       <Route path="/colleges/:id" element={<CollegeDetail />} />
-      <Route path="/teams" element={<Teams />} />
       <Route path="/teams/:id" element={<TeamDetail />} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/admin" element={<Admin />} />
