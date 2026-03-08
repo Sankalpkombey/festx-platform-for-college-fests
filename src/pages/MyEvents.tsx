@@ -232,6 +232,42 @@ const MyEvents = () => {
           )}
         </div>
       </div>
+
+      {/* Registrant Profile Modal */}
+      {selectedRegistrant && (
+        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/50" onClick={() => setSelectedRegistrant(null)}>
+          <div className="bg-background border border-foreground/20 w-full max-w-md mx-4 p-6 relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setSelectedRegistrant(null)}
+              className="absolute top-4 right-4 p-1 hover:bg-muted transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <h2 className="text-xl font-medium mb-6">{selectedRegistrant.display_name || 'Unknown User'}</h2>
+
+            <div className="space-y-4">
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">College</span>
+                <p className="text-sm">{selectedRegistrant.college_name || '—'}</p>
+              </div>
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">Phone</span>
+                <p className="text-sm">{selectedRegistrant.phone || '—'}</p>
+              </div>
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">Bio</span>
+                <p className="text-sm">{selectedRegistrant.bio || '—'}</p>
+              </div>
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">Registered On</span>
+                <p className="text-sm">{new Date(selectedRegistrant.registered_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };
