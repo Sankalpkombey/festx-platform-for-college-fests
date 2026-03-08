@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      college_requests: {
+        Row: {
+          city: string | null
+          created_at: string
+          id: string
+          name: string
+          requested_by: string
+          state: string | null
+          status: string
+          website_url: string | null
+        }
+        Insert: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          requested_by: string
+          state?: string | null
+          status?: string
+          website_url?: string | null
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          requested_by?: string
+          state?: string | null
+          status?: string
+          website_url?: string | null
+        }
+        Relationships: []
+      }
       colleges: {
         Row: {
           city: string | null
