@@ -64,6 +64,7 @@ export const AdminCollegeRequests = () => {
       city: req.city,
       state: req.state,
       website_url: req.website_url,
+      logo_url: req.logo_url,
     });
 
     if (insertError) {
