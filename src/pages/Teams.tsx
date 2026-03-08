@@ -26,6 +26,7 @@ const Teams = () => {
       const { data, error } = await supabase
         .from('student_teams')
         .select('id, name, description, logo_url, instagram_url, website_url, colleges(name)')
+        .eq('status', 'approved' as any)
         .order('name');
       if (!error && data) setTeams(data as any);
       setLoading(false);
