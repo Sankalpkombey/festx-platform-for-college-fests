@@ -337,12 +337,12 @@ const Discover = () => {
             <span className="text-base md:text-lg lg:text-xl font-normal border border-foreground px-2 py-1 sm:ml-2">{userCountry}</span>
 
             {/* Calendar button for mobile/tablet */}
-            <div className="lg:hidden">
+            <div className="lg:hidden flex items-center gap-0">
               <Popover>
                 <PopoverTrigger asChild>
                   <button
                     className={cn(
-                      "text-base md:text-lg lg:text-xl font-normal border border-l-0 border-foreground px-2 py-1 flex items-center bg-background hover:bg-muted transition-colors",
+                      "text-base md:text-lg lg:text-xl font-normal border border-foreground px-2 py-1 flex items-center bg-background hover:bg-muted transition-colors",
                       !date && "text-muted-foreground"
                     )}>
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -353,6 +353,14 @@ const Discover = () => {
                   <Calendar mode="single" selected={date} onSelect={setDate} className={cn("p-3 pointer-events-auto")} />
                 </PopoverContent>
               </Popover>
+              {date && (
+                <button
+                  onClick={() => setDate(undefined)}
+                  className="border border-l-0 border-foreground px-2 py-1 text-muted-foreground hover:text-foreground transition-colors h-full"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
 
