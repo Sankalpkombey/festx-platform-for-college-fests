@@ -21,12 +21,16 @@ const requestSchema = z.object({
   designation: z.string().trim().min(1, 'Designation is required').max(100),
 });
 
+type FormFields = z.infer<typeof requestSchema>;
+type FieldErrors = Partial<Record<keyof FormFields, string>>;
+
 const RequestCollege = () => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [logoUrl, setLogoUrl] = useState('');
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [form, setForm] = useState({
     name: '',
     city: '',
