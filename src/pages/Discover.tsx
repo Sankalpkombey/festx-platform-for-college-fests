@@ -328,12 +328,14 @@ const Discover = () => {
             Explore fests, hackathons, seminars, sports and more happening across colleges near you.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8 md:mt-10 animate-fade-in" style={{ animationDelay: '1.0s', animationFillMode: 'both' }}>
-            <button
-              onClick={handleGetStarted}
-              className="border border-foreground bg-foreground text-background px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] hover:bg-background hover:text-foreground transition-colors duration-200"
-            >
-              Get Started
-            </button>
+            {!isLoggedIn && (
+              <button
+                onClick={handleGetStarted}
+                className="border border-foreground bg-foreground text-background px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] hover:bg-background hover:text-foreground transition-colors duration-200"
+              >
+                Get Started
+              </button>
+            )}
             <button
               onClick={scrollToEvents}
               className="border border-foreground px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] text-foreground hover:bg-foreground hover:text-background transition-colors duration-200"
