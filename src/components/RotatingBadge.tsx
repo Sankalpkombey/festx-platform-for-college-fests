@@ -31,7 +31,7 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
 
   return (
     <div 
-      className={`${className} w-[60px] h-[60px] md:w-[72px] md:h-[72px] lg:w-[154px] lg:h-[154px] ${onClick ? 'cursor-pointer' : ''} z-40 animate-fade-in`}
+      className={`${className} w-[60px] h-[60px] md:w-[72px] md:h-[72px] lg:w-[154px] lg:h-[154px] ${onClick ? 'cursor-pointer' : ''} z-40 animate-fade-in drop-shadow-md`}
       style={{ animationDelay: '0.2s', animationFillMode: 'both' }}
       onClick={onClick}
     >
