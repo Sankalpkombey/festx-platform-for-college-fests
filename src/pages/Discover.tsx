@@ -11,6 +11,7 @@ import arrowDown from '@/assets/arrow-down.png';
 import { SEOHead } from '@/components/SEOHead';
 import { EventsCarousel } from '@/components/EventsCarousel';
 import { RotatingBadge } from '@/components/RotatingBadge';
+import { Footer } from '@/components/Footer';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
@@ -381,6 +382,8 @@ const Discover = () => {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 };
