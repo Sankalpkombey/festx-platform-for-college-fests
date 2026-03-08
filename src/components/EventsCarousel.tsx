@@ -58,9 +58,9 @@ export const EventsCarousel = () => {
   const multipliedEvents = [...events, ...events];
 
   return (
-    <div className="w-full overflow-hidden py-6 md:py-8 bg-background max-h-screen flex flex-col">
+    <div className="w-full overflow-hidden bg-background h-[calc(100vh-4rem)] flex flex-col justify-between py-4 md:py-5">
       {/* Section label */}
-      <div className="px-4 md:px-8 mb-4 md:mb-6">
+      <div className="px-4 md:px-8 mb-3 md:mb-4">
         <p className="text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">Trending Events</p>
       </div>
 
