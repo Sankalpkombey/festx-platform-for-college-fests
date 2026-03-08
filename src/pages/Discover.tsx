@@ -221,7 +221,14 @@ const Discover = () => {
         <Navbar />
       </div>
 
-      <div className={`transition-opacity duration-300 ${showBadge ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+      <div
+        className="transition-all duration-700 ease-in-out"
+        style={{
+          opacity: showBadge ? 1 : 0,
+          transform: showBadge ? 'scale(1) translateY(0)' : 'scale(0.6) translateY(-20px)',
+          pointerEvents: showBadge ? 'auto' : 'none',
+        }}
+      >
         <RotatingBadge
           text="BROWSE"
           onClick={scrollToEvents}
