@@ -1,4 +1,5 @@
 import React from 'react';
+import badgeImage from '@/assets/badge.png';
 
 interface RotatingBadgeProps {
   text: string;
@@ -15,58 +16,36 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
   icon,
   className = "fixed top-4 right-4 md:top-8 md:right-8"
 }) => {
+  // Calculate how many times to repeat the text based on its length
   const getTextRepetitions = (text: string) => {
+    const baseRepetitions = 5;
     const textLength = text.length;
-    if (textLength <= 4) return 8;
-    if (textLength <= 6) return 6;
-    return 5;
+    
+    if (textLength <= 4) return 8; // Short text like "LIVE"
+    if (textLength <= 6) return 6; // Medium text like "BROWSE"
+    return baseRepetitions; // Longer text
   };
 
   const repetitions = getTextRepetitions(text);
   const offsetIncrement = 100 / repetitions;
 
-  // Generate starburst path with wavy edges
-  const generateStarburstPath = () => {
-    const cx = 100, cy = 100;
-    const outerR = 95, innerR = 80;
-    const points = 18;
-    const path: string[] = [];
-
-    for (let i = 0; i < points * 2; i++) {
-      const angle = (i * Math.PI) / points - Math.PI / 2;
-      const r = i % 2 === 0 ? outerR : innerR;
-      const x = cx + r * Math.cos(angle);
-      const y = cy + r * Math.sin(angle);
-      path.push(i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`);
-    }
-    path.push('Z');
-    return path.join(' ');
-  };
-
   return (
-    <div
+    <div 
       className={`${className} w-[60px] h-[60px] md:w-[72px] md:h-[72px] lg:w-[154px] lg:h-[154px] ${onClick ? 'cursor-pointer' : ''} z-40 animate-fade-in`}
       style={{ animationDelay: '0.2s', animationFillMode: 'both' }}
       onClick={onClick}
     >
-      {/* Rotating badge */}
-      <div className="w-full h-full animate-[spin_20s_linear_infinite] relative">
+      {/* Rotating badge background */}
+      <div className="w-full h-full animate-[spin_20s_linear_infinite]">
+        <img src={badgeImage} alt="Badge" className="w-full h-full" />
+        
+        {/* Circular text repeated around badge */}
         <svg viewBox="0 0 200 200" className="w-full h-full absolute inset-0">
-          {/* Starburst shape */}
-          <path
-            d={generateStarburstPath()}
-            fill="#f472b6"
-            stroke="#db2777"
-            strokeWidth="2"
-          />
-          <circle cx="100" cy="100" r="72" fill="none" stroke="#db2777" strokeWidth="1.5" opacity="0.6" />
-
-          {/* Circular text */}
           <defs>
             <path id="circlePath" d="M 100, 30 a 70,70 0 1,1 0,140 a 70,70 0 1,1 0,-140" />
           </defs>
           {Array.from({ length: repetitions }).map((_, index) => (
-            <text key={index} className="text-[17px] font-black uppercase" fill="#1a1a1a">
+            <text key={index} className="text-[16px] font-bold uppercase" fill="black">
               <textPath href="#circlePath" startOffset={`${index * offsetIncrement}%`}>
                 {text}
               </textPath>
@@ -74,7 +53,7 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
           ))}
         </svg>
       </div>
-
+      
       {/* Static icon in center */}
       {showIcon && icon && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

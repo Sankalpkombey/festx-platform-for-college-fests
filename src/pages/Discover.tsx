@@ -11,7 +11,6 @@ import arrowDown from '@/assets/arrow-down.png';
 import { SEOHead } from '@/components/SEOHead';
 import { EventsCarousel } from '@/components/EventsCarousel';
 import { RotatingBadge } from '@/components/RotatingBadge';
-import { Footer } from '@/components/Footer';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
@@ -94,20 +93,12 @@ const Discover = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [showBadge, setShowBadge] = useState(true);
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
     }, 2000);
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBadge(window.scrollY < 100);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   useEffect(() => {
     fetchEvents();
@@ -222,21 +213,12 @@ const Discover = () => {
         <Navbar />
       </div>
 
-      <div
-        className="transition-all duration-700 ease-in-out"
-        style={{
-          opacity: showBadge ? 1 : 0,
-          transform: showBadge ? 'scale(1) translateY(0)' : 'scale(0.6) translateY(-20px)',
-          pointerEvents: showBadge ? 'auto' : 'none',
-        }}
-      >
-        <RotatingBadge
-          text="BROWSE"
-          onClick={scrollToEvents}
-          showIcon={true}
-          icon={<img src={arrowDown} alt="Arrow down" className="w-6 h-6 md:w-7 md:h-7 lg:w-12 lg:h-12" />}
-        />
-      </div>
+      <RotatingBadge
+        text="BROWSE"
+        onClick={scrollToEvents}
+        showIcon={true}
+        icon={<img src={arrowDown} alt="Arrow down" className="w-6 h-6 md:w-7 md:h-7 lg:w-12 lg:h-12" />}
+      />
 
       {/* Hero Section */}
       <section className="pt-32 md:pt-40 lg:pt-48 pb-6 md:pb-16 lg:pb-24 px-4 md:px-8 relative overflow-hidden">
@@ -382,8 +364,6 @@ const Discover = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
     </div>
   );
 };
