@@ -322,7 +322,7 @@ const Discover = () => {
       </section>
 
       {/* Events Section */}
-      <section id="events-section" className="min-h-screen snap-start snap-always px-4 md:px-8 pb-16 pt-12 md:pt-20">
+      <section id="events-section" className="min-h-screen snap-start snap-always px-4 md:px-8 pb-16 pt-24 md:pt-32">
         <div>
           {/* Search + Location row */}
           <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-2 sm:gap-0 mb-6 md:mb-8 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
