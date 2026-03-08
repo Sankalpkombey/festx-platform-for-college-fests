@@ -255,6 +255,7 @@ const Discover = () => {
 
   return (
     <div className="bg-background h-screen overflow-y-auto snap-y snap-mandatory">
+      <AuthSheet isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
       <SEOHead
         title="Discover Events"
         description="Explore popular events near you, browse by category, or check out some of the great community calendars."
