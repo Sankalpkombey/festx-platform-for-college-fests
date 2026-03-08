@@ -26,7 +26,7 @@ export const AdminCollegeRequests = () => {
   const fetchRequests = async () => {
     const { data, error } = await supabase
       .from('college_requests' as any)
-      .select('id, name, city, state, website_url, college_id_number, college_email, linkedin_url, designation, created_at, requested_by')
+      .select('id, name, city, state, website_url, logo_url, college_id_number, college_email, linkedin_url, designation, created_at, requested_by')
       .eq('status', 'pending')
       .order('created_at', { ascending: true });
 
