@@ -224,6 +224,47 @@ export type Database = {
           },
         ]
       }
+      team_members: {
+        Row: {
+          college_id_number: string
+          created_at: string
+          id: string
+          linkedin_url: string
+          status: Database["public"]["Enums"]["team_member_status"]
+          team_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          college_id_number: string
+          created_at?: string
+          id?: string
+          linkedin_url: string
+          status?: Database["public"]["Enums"]["team_member_status"]
+          team_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          college_id_number?: string
+          created_at?: string
+          id?: string
+          linkedin_url?: string
+          status?: Database["public"]["Enums"]["team_member_status"]
+          team_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "student_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string | null
@@ -257,6 +298,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_approved_team_member: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"
@@ -269,6 +311,7 @@ export type Database = {
         | "fest"
         | "competition"
         | "other"
+      team_member_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -407,6 +450,7 @@ export const Constants = {
         "competition",
         "other",
       ],
+      team_member_status: ["pending", "approved", "rejected"],
     },
   },
 } as const
