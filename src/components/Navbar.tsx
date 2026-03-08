@@ -47,6 +47,15 @@ export const Navbar: React.FC = () => {
     setIsCreator(!!data && data.length > 0);
   };
 
+  const checkAdminStatus = async (userId: string) => {
+    const { data } = await supabase
+      .from('user_roles')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .limit(1);
+    setIsAdmin(!!data && data.length > 0);
+  };
   useEffect(() => {
     if (user && pendingRoute) {
       navigate(pendingRoute);
