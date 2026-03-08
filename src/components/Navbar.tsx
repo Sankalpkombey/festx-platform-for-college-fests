@@ -17,13 +17,21 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
-      if (session?.user) checkCreatorStatus(session.user.id);
+      if (session?.user) {
+        checkCreatorStatus(session.user.id);
+        checkAdminStatus(session.user.id);
+      }
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
-      if (session?.user) checkCreatorStatus(session.user.id);
-      else setIsCreator(false);
+      if (session?.user) {
+        checkCreatorStatus(session.user.id);
+        checkAdminStatus(session.user.id);
+      } else {
+        setIsCreator(false);
+        setIsAdmin(false);
+      }
     });
 
     return () => subscription.unsubscribe();
