@@ -29,7 +29,7 @@ const MyEvents = () => {
   const [user, setUser] = useState<User | null>(null);
   const [events, setEvents] = useState<EventWithRegistrants[]>([]);
   const [loading, setLoading] = useState(true);
-  const [expandedEvent, setExpandedEvent] = useState<string | null>(null);
+  const [viewingEvent, setViewingEvent] = useState<EventWithRegistrants | null>(null);
   const [selectedRegistrant, setSelectedRegistrant] = useState<Registrant | null>(null);
   const navigate = useNavigate();
 
