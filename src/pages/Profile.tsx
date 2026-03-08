@@ -37,6 +37,7 @@ const Profile = () => {
   const [editing, setEditing] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [draft, setDraft] = useState<ProfileData>({ display_name: null, phone: null, bio: null, college_id: null, avatar_url: null });
+  const [myClubs, setMyClubs] = useState<MyClub[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
