@@ -88,9 +88,15 @@ const RequestCollege = () => {
   const handleSubmit = async () => {
     const parsed = requestSchema.safeParse(form);
     if (!parsed.success) {
-      toast({ title: 'Validation Error', description: parsed.error.errors[0].message, variant: 'destructive' });
+      const fieldErrors: FieldErrors = {};
+      parsed.error.errors.forEach((err) => {
+        const field = err.path[0] as keyof FormFields;
+        if (!fieldErrors[field]) fieldErrors[field] = err.message;
+      });
+      setErrors(fieldErrors);
       return;
     }
+    setErrors({});
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { navigate('/auth'); return; }
