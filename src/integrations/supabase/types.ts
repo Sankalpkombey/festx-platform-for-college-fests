@@ -191,6 +191,7 @@ export type Database = {
           instagram_url: string | null
           logo_url: string | null
           name: string
+          status: Database["public"]["Enums"]["team_status"]
           website_url: string | null
         }
         Insert: {
@@ -203,6 +204,7 @@ export type Database = {
           instagram_url?: string | null
           logo_url?: string | null
           name: string
+          status?: Database["public"]["Enums"]["team_status"]
           website_url?: string | null
         }
         Update: {
@@ -215,6 +217,7 @@ export type Database = {
           instagram_url?: string | null
           logo_url?: string | null
           name?: string
+          status?: Database["public"]["Enums"]["team_status"]
           website_url?: string | null
         }
         Relationships: [
@@ -302,6 +305,10 @@ export type Database = {
         Returns: boolean
       }
       is_approved_team_member: { Args: { _user_id: string }; Returns: boolean }
+      is_team_member_of: {
+        Args: { _team_id: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "user"
@@ -315,6 +322,7 @@ export type Database = {
         | "competition"
         | "other"
       team_member_status: "pending" | "approved" | "rejected"
+      team_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -454,6 +462,7 @@ export const Constants = {
         "other",
       ],
       team_member_status: ["pending", "approved", "rejected"],
+      team_status: ["pending", "approved", "rejected"],
     },
   },
 } as const
