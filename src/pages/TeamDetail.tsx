@@ -15,6 +15,8 @@ interface Team {
   logo_url: string | null;
   instagram_url: string | null;
   website_url: string | null;
+  contact_email: string | null;
+  website_url: string | null;
   created_by: string | null;
   status: string | null;
   colleges: { id: string; name: string } | null;

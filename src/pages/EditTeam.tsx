@@ -24,6 +24,7 @@ const EditTeam = () => {
     instagram_url: '',
     website_url: '',
     logo_url: '',
+    contact_email: '',
   });
 
   useEffect(() => {
