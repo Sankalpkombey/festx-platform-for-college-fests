@@ -1,0 +1,1 @@
+UPDATE public.colleges SET name = 'Rajiv Gandhi Institute of Technology', short_name = 'RGIT', city = 'Mumbai', state = 'Maharashtra' WHERE id = '8b685830-0a6f-42ec-b480-171cb36c969d';
