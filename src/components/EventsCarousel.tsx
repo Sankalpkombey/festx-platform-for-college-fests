@@ -58,13 +58,13 @@ export const EventsCarousel = () => {
   const multipliedEvents = [...events, ...events];
 
   return (
-    <div className="w-full overflow-hidden py-8 md:py-12 bg-background">
+    <div className="w-full overflow-hidden py-6 md:py-8 bg-background max-h-screen flex flex-col">
       {/* Section label */}
       <div className="px-4 md:px-8 mb-4 md:mb-6">
         <p className="text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">Trending Events</p>
       </div>
 
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden flex-1 min-h-0">
         {/* Fade edges */}
         <div className="absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
@@ -85,7 +85,7 @@ export const EventsCarousel = () => {
                 e.stopPropagation();
                 navigate(`/event/${event.id}`);
               }}
-              className="relative flex-shrink-0 w-[55vw] sm:w-[45vw] md:w-[32vw] lg:w-[28vw] aspect-[3/4] max-h-[700px] cursor-pointer overflow-hidden rounded-sm group"
+              className="relative flex-shrink-0 w-[55vw] sm:w-[45vw] md:w-[32vw] lg:w-[28vw] aspect-[3/4] max-h-full cursor-pointer overflow-hidden rounded-sm group"
             >
               <img
                 src={event.background_image_url}
