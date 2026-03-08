@@ -21,12 +21,16 @@ const requestSchema = z.object({
   designation: z.string().trim().min(1, 'Designation is required').max(100),
 });
 
+type FormFields = z.infer<typeof requestSchema>;
+type FieldErrors = Partial<Record<keyof FormFields, string>>;
+
 const RequestCollege = () => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [logoUrl, setLogoUrl] = useState('');
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [form, setForm] = useState({
     name: '',
     city: '',
@@ -84,9 +88,15 @@ const RequestCollege = () => {
   const handleSubmit = async () => {
     const parsed = requestSchema.safeParse(form);
     if (!parsed.success) {
-      toast({ title: 'Validation Error', description: parsed.error.errors[0].message, variant: 'destructive' });
+      const fieldErrors: FieldErrors = {};
+      parsed.error.errors.forEach((err) => {
+        const field = err.path[0] as keyof FormFields;
+        if (!fieldErrors[field]) fieldErrors[field] = err.message;
+      });
+      setErrors(fieldErrors);
       return;
     }
+    setErrors({});
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { navigate('/auth'); return; }
@@ -114,8 +124,10 @@ const RequestCollege = () => {
     }
   };
 
-  const update = (field: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
+  const update = (field: keyof FormFields) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [field]: e.target.value });
+    if (errors[field]) setErrors({ ...errors, [field]: undefined });
+  };
 
   if (loading) return <div className="min-h-screen bg-background"><Navbar /><div className="flex h-screen items-center justify-center">Loading...</div></div>;
 
@@ -141,21 +153,25 @@ const RequestCollege = () => {
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="name">College Name *</Label>
-                  <Input id="name" value={form.name} onChange={update('name')} className="mt-1" placeholder="E.g. Indian Institute of Technology Madras" />
+                  <Input id="name" value={form.name} onChange={update('name')} className={`mt-1 ${errors.name ? 'border-destructive' : ''}`} placeholder="E.g. Indian Institute of Technology Madras" />
+                  {errors.name && <p className="text-xs text-destructive mt-1">{errors.name}</p>}
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <Label htmlFor="city">City *</Label>
-                    <Input id="city" value={form.city} onChange={update('city')} className="mt-1" placeholder="E.g. Chennai" />
+                    <Input id="city" value={form.city} onChange={update('city')} className={`mt-1 ${errors.city ? 'border-destructive' : ''}`} placeholder="E.g. Chennai" />
+                    {errors.city && <p className="text-xs text-destructive mt-1">{errors.city}</p>}
                   </div>
                   <div>
                     <Label htmlFor="state">State *</Label>
-                    <Input id="state" value={form.state} onChange={update('state')} className="mt-1" placeholder="E.g. Tamil Nadu" />
+                    <Input id="state" value={form.state} onChange={update('state')} className={`mt-1 ${errors.state ? 'border-destructive' : ''}`} placeholder="E.g. Tamil Nadu" />
+                    {errors.state && <p className="text-xs text-destructive mt-1">{errors.state}</p>}
                   </div>
                 </div>
                 <div>
                   <Label htmlFor="website_url">College Website</Label>
-                  <Input id="website_url" value={form.website_url} onChange={update('website_url')} className="mt-1" placeholder="https://www.iitm.ac.in" />
+                  <Input id="website_url" value={form.website_url} onChange={update('website_url')} className={`mt-1 ${errors.website_url ? 'border-destructive' : ''}`} placeholder="https://www.iitm.ac.in" />
+                  {errors.website_url && <p className="text-xs text-destructive mt-1">{errors.website_url}</p>}
                 </div>
                 <div>
                   <Label htmlFor="logo">College Logo</Label>
@@ -178,19 +194,23 @@ const RequestCollege = () => {
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="designation">Role / Designation *</Label>
-                  <Input id="designation" value={form.designation} onChange={update('designation')} className="mt-1" placeholder="E.g. Student Council President, Cultural Secretary" />
+                  <Input id="designation" value={form.designation} onChange={update('designation')} className={`mt-1 ${errors.designation ? 'border-destructive' : ''}`} placeholder="E.g. Student Council President, Cultural Secretary" />
+                  {errors.designation && <p className="text-xs text-destructive mt-1">{errors.designation}</p>}
                 </div>
                 <div>
                   <Label htmlFor="college_id_number">College ID Number *</Label>
-                  <Input id="college_id_number" value={form.college_id_number} onChange={update('college_id_number')} className="mt-1" placeholder="Your enrollment/ID number" />
+                  <Input id="college_id_number" value={form.college_id_number} onChange={update('college_id_number')} className={`mt-1 ${errors.college_id_number ? 'border-destructive' : ''}`} placeholder="Your enrollment/ID number" />
+                  {errors.college_id_number && <p className="text-xs text-destructive mt-1">{errors.college_id_number}</p>}
                 </div>
                 <div>
                   <Label htmlFor="college_email">College Email *</Label>
-                  <Input id="college_email" type="email" value={form.college_email} onChange={update('college_email')} className="mt-1" placeholder="yourname@college.ac.in" />
+                  <Input id="college_email" type="email" value={form.college_email} onChange={update('college_email')} className={`mt-1 ${errors.college_email ? 'border-destructive' : ''}`} placeholder="yourname@college.ac.in" />
+                  {errors.college_email && <p className="text-xs text-destructive mt-1">{errors.college_email}</p>}
                 </div>
                 <div>
                   <Label htmlFor="linkedin_url">LinkedIn Profile *</Label>
-                  <Input id="linkedin_url" value={form.linkedin_url} onChange={update('linkedin_url')} className="mt-1" placeholder="https://linkedin.com/in/..." />
+                  <Input id="linkedin_url" value={form.linkedin_url} onChange={update('linkedin_url')} className={`mt-1 ${errors.linkedin_url ? 'border-destructive' : ''}`} placeholder="https://linkedin.com/in/..." />
+                  {errors.linkedin_url && <p className="text-xs text-destructive mt-1">{errors.linkedin_url}</p>}
                 </div>
               </div>
             </div>
