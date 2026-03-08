@@ -29,6 +29,14 @@ interface MyClub {
   status: string;
 }
 
+interface MyEvent {
+  id: string;
+  title: string;
+  date: string;
+  address: string;
+  background_image_url: string;
+}
+
 const Profile = () => {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<ProfileData>({ display_name: null, phone: null, bio: null, college_id: null, avatar_url: null });
