@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { User } from '@supabase/supabase-js';
 import { useToast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEOHead';
-import { Camera, Pencil, X, Check } from 'lucide-react';
+import { Camera, Pencil, X, Check, Users } from 'lucide-react';
 
 interface College {
   id: string;
@@ -20,6 +20,14 @@ interface ProfileData {
   avatar_url: string | null;
 }
 
+interface MyClub {
+  id: string;
+  name: string;
+  logo_url: string | null;
+  role: 'creator' | 'member';
+  status: string;
+}
+
 const Profile = () => {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<ProfileData>({ display_name: null, phone: null, bio: null, college_id: null, avatar_url: null });
@@ -29,6 +37,7 @@ const Profile = () => {
   const [editing, setEditing] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [draft, setDraft] = useState<ProfileData>({ display_name: null, phone: null, bio: null, college_id: null, avatar_url: null });
+  const [myClubs, setMyClubs] = useState<MyClub[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -49,8 +58,43 @@ const Profile = () => {
     if (user) {
       fetchProfile();
       fetchColleges();
+      fetchMyClubs();
     }
   }, [user]);
+
+  const fetchMyClubs = async () => {
+    if (!user) return;
+
+    // Clubs created by user
+    const { data: created } = await supabase
+      .from('student_teams')
+      .select('id, name, logo_url, status')
+      .eq('created_by', user.id);
+
+    // Clubs where user is a member
+    const { data: memberships } = await supabase
+      .from('team_members')
+      .select('team_id, status, student_teams(id, name, logo_url)')
+      .eq('user_id', user.id);
+
+    const clubs: MyClub[] = [];
+    const seen = new Set<string>();
+
+    (created || []).forEach((t: any) => {
+      seen.add(t.id);
+      clubs.push({ id: t.id, name: t.name, logo_url: t.logo_url, role: 'creator', status: t.status });
+    });
+
+    (memberships || []).forEach((m: any) => {
+      const team = m.student_teams;
+      if (team && !seen.has(team.id)) {
+        seen.add(team.id);
+        clubs.push({ id: team.id, name: team.name, logo_url: team.logo_url, role: 'member', status: m.status });
+      }
+    });
+
+    setMyClubs(clubs);
+  };
 
   const fetchProfile = async () => {
     if (!user) return;
@@ -300,7 +344,50 @@ const Profile = () => {
                 </div>
               )}
             </div>
-          )}
+           )}
+
+          {/* My Clubs */}
+          <div className="border-t border-foreground/10 pt-8 mt-8">
+            <div className="flex items-center gap-2 mb-5">
+              <Users className="w-4 h-4 text-muted-foreground" />
+              <h2 className="text-[11px] font-medium uppercase text-muted-foreground">My Clubs</h2>
+            </div>
+            {myClubs.length === 0 ? (
+              <p className="text-sm text-muted-foreground italic">You haven't joined or created any clubs yet.</p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {myClubs.map((club) => (
+                  <div
+                    key={club.id}
+                    onClick={() => navigate(`/teams/${club.id}`)}
+                    className="flex items-center gap-3 p-3 border border-foreground/10 hover:border-foreground/30 transition-colors cursor-pointer"
+                  >
+                    {club.logo_url ? (
+                      <img src={club.logo_url} alt={club.name} className="w-10 h-10 object-contain shrink-0" />
+                    ) : (
+                      <div className="w-10 h-10 bg-muted flex items-center justify-center shrink-0">
+                        <Users className="w-4 h-4 text-muted-foreground" />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium truncate">{club.name}</p>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className="text-[10px] uppercase text-muted-foreground">
+                          {club.role === 'creator' ? 'Creator' : 'Member'}
+                        </span>
+                        <span className={`text-[10px] uppercase ${
+                          club.status === 'approved' ? 'text-green-600' :
+                          club.status === 'pending' ? 'text-yellow-600' : 'text-destructive'
+                        }`}>
+                          {club.status}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </>
