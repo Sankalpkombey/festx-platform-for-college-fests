@@ -65,6 +65,9 @@ const CollegeDetail = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
+          <button onClick={() => navigate(-1)} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+            <ArrowLeft className="w-4 h-4" /> Back
+          </button>
           <div className="flex items-center gap-5 mb-8">
             <div className="w-20 h-20 rounded-2xl bg-muted flex items-center justify-center shrink-0 overflow-hidden border border-border">
               {college.logo_url ? (

@@ -121,6 +121,9 @@ export const EventDetailPage: React.FC = () => {
       />
       <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
       <Navbar />
+      <button onClick={() => navigate(-1)} className="fixed top-20 left-4 md:left-8 z-40 flex items-center gap-1.5 text-sm text-white/70 hover:text-white transition-colors bg-black/30 backdrop-blur-sm px-3 py-1.5 border border-white/20">
+        <ArrowLeft className="w-4 h-4" /> Back
+      </button>
 
       <main className="flex h-screen justify-center items-start w-full relative bg-white mx-auto my-0 max-lg:flex-col max-lg:h-auto">
         <div className="flex flex-col justify-end items-start fixed h-screen w-[calc(100%-540px)] pl-[49px] pr-[590px] pt-[calc(100vh-97px)] pb-12 left-0 top-0 overflow-hidden max-lg:relative max-lg:w-full max-lg:h-[400px] max-lg:bg-cover max-lg:bg-center max-lg:pt-80 max-lg:pb-6 max-lg:px-4 max-lg:right-0 max-sm:h-[300px] max-sm:pt-60 max-sm:pb-6 max-sm:px-4" role="img" aria-label="Event background image">

@@ -120,6 +120,9 @@ const TeamDetail = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
+          <button onClick={() => navigate(-1)} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6">
+            <ArrowLeft className="w-4 h-4" /> Back
+          </button>
           {team.status === 'pending' && (
             <div className="bg-muted border border-foreground/20 px-4 py-3 mb-6 text-sm text-muted-foreground">
               ⏳ This club is pending admin approval and is not visible to the public yet.
