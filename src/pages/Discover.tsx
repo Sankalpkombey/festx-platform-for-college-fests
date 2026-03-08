@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -12,6 +12,9 @@ import { SEOHead } from '@/components/SEOHead';
 import { EventsCarousel } from '@/components/EventsCarousel';
 import { RotatingBadge } from '@/components/RotatingBadge';
 import { Footer } from '@/components/Footer';
+import { MarqueeStrip } from '@/components/MarqueeStrip';
+import { StatsCounter } from '@/components/StatsCounter';
+import { FeaturedEvent } from '@/components/FeaturedEvent';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
