@@ -207,6 +207,16 @@ const TeamDetail = () => {
                   <span className="text-muted-foreground">Events:</span>
                   <span className="text-foreground">{events.length} event{events.length !== 1 ? 's' : ''}</span>
                 </div>
+               )}
+
+              {team.contact_email && (
+                <div className="flex items-center gap-3 text-sm">
+                  <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-muted-foreground">Contact:</span>
+                  <a href={`mailto:${team.contact_email}`} className="text-foreground underline underline-offset-2 hover:text-primary transition-colors">
+                    {team.contact_email}
+                  </a>
+                </div>
               )}
             </div>
 
