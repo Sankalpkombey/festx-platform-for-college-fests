@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
@@ -19,12 +19,13 @@ interface College {
 
 const CreateTeam = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [colleges, setColleges] = useState<College[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     name: '',
-    college_id: '',
+    college_id: searchParams.get('college') || '',
     description: '',
     logo_url: '',
     instagram_url: '',
