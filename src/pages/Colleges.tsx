@@ -48,25 +48,25 @@ const Colleges = () => {
           ) : colleges.length === 0 ? (
             <p className="text-muted-foreground">No colleges added yet.</p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {colleges.map((college) => (
                 <div
                   key={college.id}
                   onClick={() => navigate(`/colleges/${college.id}`)}
-                  className="border border-foreground/20 p-5 cursor-pointer hover:border-foreground transition-colors group flex items-start gap-4"
+                  className="border border-foreground/20 p-3 sm:p-5 cursor-pointer hover:border-foreground transition-colors group flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-4 text-center sm:text-left"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
                     {college.logo_url ? (
                       <img src={college.logo_url} alt={college.name} className="w-full h-full object-contain" />
                     ) : (
-                      <GraduationCap className="w-6 h-6 text-muted-foreground" />
+                      <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground" />
                     )}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-lg font-medium">{college.name}</h3>
-                    {college.short_name && <p className="text-sm text-muted-foreground">{college.short_name}</p>}
+                    <h3 className="text-sm sm:text-lg font-medium leading-tight">{college.name}</h3>
+                    {college.short_name && <p className="text-xs sm:text-sm text-muted-foreground">{college.short_name}</p>}
                     {(college.city || college.state) && (
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1">
                         {[college.city, college.state].filter(Boolean).join(', ')}
                       </p>
                     )}
