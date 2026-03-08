@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -81,6 +81,8 @@ const EventCard = ({ event }: { event: Event }) => {
   );
 };
 
+const ROTATING_WORDS = ['fests', 'hackathons', 'seminars', 'sports'];
+
 const Discover = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [events, setEvents] = useState<Event[]>([]);
@@ -88,7 +90,14 @@ const Discover = () => {
   const [userCountry, setUserCountry] = useState<string>('the world');
   const [initialDateSet, setInitialDateSet] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
   useEffect(() => {
     fetchEvents();
     detectUserCountry();
@@ -210,18 +219,16 @@ const Discover = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-6 md:mb-10 inline-flex flex-col items-center" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>
             <div className="flex items-center flex-wrap justify-center">
               <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.3s', animationFillMode: 'both' }}>Discover</span>
-              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px animate-fade-in" style={{ animationDelay: '0.4s', animationFillMode: 'both' }}>fests</span>
-              <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 -ml-px animate-fade-in" style={{ animationDelay: '0.45s', animationFillMode: 'both' }}>/</span>
-              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px animate-fade-in" style={{ animationDelay: '0.5s', animationFillMode: 'both' }}>hackathons</span>
-            </div>
-            <div className="flex items-center flex-wrap justify-center -mt-px">
-              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] animate-fade-in" style={{ animationDelay: '0.55s', animationFillMode: 'both' }}>seminars</span>
-              <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 -ml-px animate-fade-in" style={{ animationDelay: '0.6s', animationFillMode: 'both' }}>/</span>
-              <span className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px animate-fade-in" style={{ animationDelay: '0.65s', animationFillMode: 'both' }}>sports</span>
+              <span
+                key={currentWordIndex}
+                className="bg-[#ff6bff] border border-foreground px-3 md:px-6 py-2 md:py-4 rounded-[20px] md:rounded-[40px] -ml-px animate-fade-in min-w-[120px] md:min-w-[200px] text-center"
+              >
+                {ROTATING_WORDS[currentWordIndex]}
+              </span>
             </div>
             <div className="flex items-center -mt-px">
-              <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.7s', animationFillMode: 'both' }}>across</span>
-              <span className="border border-l-0 border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.75s', animationFillMode: 'both' }}>colleges</span>
+              <span className="border border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.5s', animationFillMode: 'both' }}>across</span>
+              <span className="border border-l-0 border-foreground px-3 md:px-6 py-2 md:py-4 animate-fade-in" style={{ animationDelay: '0.6s', animationFillMode: 'both' }}>colleges</span>
             </div>
           </h1>
           <p className="text-sm md:text-base lg:text-[18px] text-foreground max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
