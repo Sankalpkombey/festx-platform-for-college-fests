@@ -3,7 +3,7 @@ import { Navbar } from '@/components/Navbar';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { User } from '@supabase/supabase-js';
-import { Trash2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Trash2, ChevronDown, ChevronUp, X, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import { SEOHead } from '@/components/SEOHead';
 
@@ -30,6 +30,7 @@ const MyEvents = () => {
   const [events, setEvents] = useState<EventWithRegistrants[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedEvent, setExpandedEvent] = useState<string | null>(null);
+  const [selectedRegistrant, setSelectedRegistrant] = useState<Registrant | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -198,20 +199,27 @@ const MyEvents = () => {
                         <p className="p-4 text-sm text-muted-foreground">No registrants yet.</p>
                       ) : (
                         <div className="divide-y divide-foreground/10">
-                          <div className="grid grid-cols-[1fr_1fr_1fr_120px] gap-2 px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                          <div className="grid grid-cols-[1fr_1fr_1fr_100px_60px] gap-2 px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                             <span>Name</span>
                             <span>College</span>
                             <span>Phone</span>
                             <span>Registered</span>
+                            <span></span>
                           </div>
                           {event.registrants.map((reg) => (
-                            <div key={reg.id} className="grid grid-cols-[1fr_1fr_1fr_120px] gap-2 px-4 py-3 text-sm items-center">
+                            <div key={reg.id} className="grid grid-cols-[1fr_1fr_1fr_100px_60px] gap-2 px-4 py-3 text-sm items-center">
                               <span className="font-medium truncate">{reg.display_name || 'Unknown'}</span>
                               <span className="text-muted-foreground truncate">{reg.college_name || '—'}</span>
                               <span className="text-muted-foreground truncate">{reg.phone || '—'}</span>
                               <span className="text-muted-foreground text-xs">
                                 {new Date(reg.registered_at).toLocaleDateString()}
                               </span>
+                              <button
+                                onClick={() => setSelectedRegistrant(reg)}
+                                className="text-[11px] font-medium uppercase underline hover:no-underline"
+                              >
+                                View
+                              </button>
                             </div>
                           ))}
                         </div>
@@ -224,6 +232,42 @@ const MyEvents = () => {
           )}
         </div>
       </div>
+
+      {/* Registrant Profile Modal */}
+      {selectedRegistrant && (
+        <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black/50" onClick={() => setSelectedRegistrant(null)}>
+          <div className="bg-background border border-foreground/20 w-full max-w-md mx-4 p-6 relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setSelectedRegistrant(null)}
+              className="absolute top-4 right-4 p-1 hover:bg-muted transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <h2 className="text-xl font-medium mb-6">{selectedRegistrant.display_name || 'Unknown User'}</h2>
+
+            <div className="space-y-4">
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">College</span>
+                <p className="text-sm">{selectedRegistrant.college_name || '—'}</p>
+              </div>
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">Phone</span>
+                <p className="text-sm">{selectedRegistrant.phone || '—'}</p>
+              </div>
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">Bio</span>
+                <p className="text-sm">{selectedRegistrant.bio || '—'}</p>
+              </div>
+              <div>
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block mb-1">Registered On</span>
+                <p className="text-sm">{new Date(selectedRegistrant.registered_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };
