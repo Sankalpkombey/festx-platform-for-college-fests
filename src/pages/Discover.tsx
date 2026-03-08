@@ -307,12 +307,12 @@ const Discover = () => {
       <MarqueeStrip />
 
       {/* Auto-scrolling Events Carousel */}
-      <section className="h-screen snap-start snap-always flex items-center overflow-hidden">
+      <section className="min-h-screen snap-start flex items-center overflow-hidden">
         <EventsCarousel />
       </section>
 
       {/* Stats Counter */}
-      <section className="h-screen snap-start snap-always flex items-center justify-center">
+      <section className="min-h-screen snap-start flex items-center justify-center">
         <StatsCounter />
       </section>
 
