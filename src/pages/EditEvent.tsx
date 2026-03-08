@@ -13,6 +13,7 @@ import { AuthSheet } from '@/components/AuthSheet';
 import { SEOHead } from '@/components/SEOHead';
 import { Trash2 } from 'lucide-react';
 import { z } from 'zod';
+import { EventRegistrants } from '@/components/EventRegistrants';
 
 const eventSchema = z.object({
   eventName: z.string().trim().min(1, 'Event name is required').max(200, 'Event name must be less than 200 characters'),
@@ -557,6 +558,9 @@ const EditEvent = () => {
                   </button>
                 </div>
               </div>
+
+              {/* Registrants Section */}
+              {id && <EventRegistrants eventId={id} />}
             </div>
           </div>
         ) : null}
