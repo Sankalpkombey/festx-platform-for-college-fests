@@ -80,6 +80,19 @@ const CreateEvent = () => {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Fetch colleges and teams
+  useEffect(() => {
+    const fetchOptions = async () => {
+      const [colRes, teamRes] = await Promise.all([
+        supabase.from('colleges').select('id, name').order('name'),
+        supabase.from('student_teams').select('id, name').order('name'),
+      ]);
+      if (colRes.data) setColleges(colRes.data);
+      if (teamRes.data) setTeams(teamRes.data);
+    };
+    fetchOptions();
+  }, []);
+
   useEffect(() => {
     onPlaceSelected((place) => {
       const address = place.formatted_address || place.name || '';
