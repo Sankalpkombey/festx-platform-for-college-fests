@@ -153,21 +153,25 @@ const RequestCollege = () => {
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="name">College Name *</Label>
-                  <Input id="name" value={form.name} onChange={update('name')} className="mt-1" placeholder="E.g. Indian Institute of Technology Madras" />
+                  <Input id="name" value={form.name} onChange={update('name')} className={`mt-1 ${errors.name ? 'border-destructive' : ''}`} placeholder="E.g. Indian Institute of Technology Madras" />
+                  {errors.name && <p className="text-xs text-destructive mt-1">{errors.name}</p>}
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <Label htmlFor="city">City *</Label>
-                    <Input id="city" value={form.city} onChange={update('city')} className="mt-1" placeholder="E.g. Chennai" />
+                    <Input id="city" value={form.city} onChange={update('city')} className={`mt-1 ${errors.city ? 'border-destructive' : ''}`} placeholder="E.g. Chennai" />
+                    {errors.city && <p className="text-xs text-destructive mt-1">{errors.city}</p>}
                   </div>
                   <div>
                     <Label htmlFor="state">State *</Label>
-                    <Input id="state" value={form.state} onChange={update('state')} className="mt-1" placeholder="E.g. Tamil Nadu" />
+                    <Input id="state" value={form.state} onChange={update('state')} className={`mt-1 ${errors.state ? 'border-destructive' : ''}`} placeholder="E.g. Tamil Nadu" />
+                    {errors.state && <p className="text-xs text-destructive mt-1">{errors.state}</p>}
                   </div>
                 </div>
                 <div>
                   <Label htmlFor="website_url">College Website</Label>
-                  <Input id="website_url" value={form.website_url} onChange={update('website_url')} className="mt-1" placeholder="https://www.iitm.ac.in" />
+                  <Input id="website_url" value={form.website_url} onChange={update('website_url')} className={`mt-1 ${errors.website_url ? 'border-destructive' : ''}`} placeholder="https://www.iitm.ac.in" />
+                  {errors.website_url && <p className="text-xs text-destructive mt-1">{errors.website_url}</p>}
                 </div>
                 <div>
                   <Label htmlFor="logo">College Logo</Label>
