@@ -17,8 +17,12 @@ export type Database = {
       college_requests: {
         Row: {
           city: string | null
+          college_email: string | null
+          college_id_number: string | null
           created_at: string
+          designation: string | null
           id: string
+          linkedin_url: string | null
           name: string
           requested_by: string
           state: string | null
@@ -27,8 +31,12 @@ export type Database = {
         }
         Insert: {
           city?: string | null
+          college_email?: string | null
+          college_id_number?: string | null
           created_at?: string
+          designation?: string | null
           id?: string
+          linkedin_url?: string | null
           name: string
           requested_by: string
           state?: string | null
@@ -37,8 +45,12 @@ export type Database = {
         }
         Update: {
           city?: string | null
+          college_email?: string | null
+          college_id_number?: string | null
           created_at?: string
+          designation?: string | null
           id?: string
+          linkedin_url?: string | null
           name?: string
           requested_by?: string
           state?: string | null

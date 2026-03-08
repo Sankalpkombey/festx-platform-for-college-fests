@@ -9,6 +9,10 @@ interface CollegeRequest {
   city: string | null;
   state: string | null;
   website_url: string | null;
+  college_id_number: string | null;
+  college_email: string | null;
+  linkedin_url: string | null;
+  designation: string | null;
   created_at: string;
   profiles: { display_name: string | null } | null;
 }
@@ -21,7 +25,7 @@ export const AdminCollegeRequests = () => {
   const fetchRequests = async () => {
     const { data, error } = await supabase
       .from('college_requests' as any)
-      .select('id, name, city, state, website_url, created_at, requested_by')
+      .select('id, name, city, state, website_url, college_id_number, college_email, linkedin_url, designation, created_at, requested_by')
       .eq('status', 'pending')
       .order('created_at', { ascending: true });
 
@@ -54,7 +58,6 @@ export const AdminCollegeRequests = () => {
   useEffect(() => { fetchRequests(); }, []);
 
   const handleApprove = async (req: CollegeRequest) => {
-    // Create the college
     const { error: insertError } = await supabase.from('colleges').insert({
       name: req.name,
       city: req.city,
@@ -67,7 +70,6 @@ export const AdminCollegeRequests = () => {
       return;
     }
 
-    // Mark request as approved
     const { error } = await supabase
       .from('college_requests' as any)
       .update({ status: 'approved' })
@@ -102,22 +104,36 @@ export const AdminCollegeRequests = () => {
     <div className="space-y-4">
       <h2 className="text-xl font-medium">Pending College Requests</h2>
       {requests.map((req) => (
-        <div key={req.id} className="border border-foreground/20 p-4 space-y-2">
+        <div key={req.id} className="border border-foreground/20 p-4 space-y-3">
           <div className="flex justify-between items-start">
-            <div>
-              <h3 className="font-medium">{req.name}</h3>
+            <div className="space-y-1">
+              <h3 className="font-medium text-lg">{req.name}</h3>
               {(req.city || req.state) && (
                 <p className="text-sm text-muted-foreground">{[req.city, req.state].filter(Boolean).join(', ')}</p>
               )}
               {req.website_url && (
-                <a href={req.website_url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline">{req.website_url}</a>
+                <a href={req.website_url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground underline block">{req.website_url}</a>
               )}
-              {req.profiles?.display_name && <p className="text-xs text-muted-foreground mt-1">by {req.profiles.display_name}</p>}
             </div>
             <div className="flex gap-2 shrink-0">
               <Button size="sm" onClick={() => handleApprove(req)}>Approve</Button>
               <Button size="sm" variant="destructive" onClick={() => handleReject(req.id)}>Reject</Button>
             </div>
+          </div>
+
+          {/* Credentials */}
+          <div className="bg-muted/50 border border-foreground/10 p-3 space-y-1 text-sm">
+            <p className="text-xs font-medium uppercase text-muted-foreground mb-2">Requester Credentials</p>
+            {req.profiles?.display_name && <p><span className="text-muted-foreground">Name:</span> {req.profiles.display_name}</p>}
+            {req.designation && <p><span className="text-muted-foreground">Designation:</span> {req.designation}</p>}
+            {req.college_id_number && <p><span className="text-muted-foreground">College ID:</span> {req.college_id_number}</p>}
+            {req.college_email && <p><span className="text-muted-foreground">College Email:</span> {req.college_email}</p>}
+            {req.linkedin_url && (
+              <p>
+                <span className="text-muted-foreground">LinkedIn:</span>{' '}
+                <a href={req.linkedin_url} target="_blank" rel="noopener noreferrer" className="underline">{req.linkedin_url}</a>
+              </p>
+            )}
           </div>
         </div>
       ))}
