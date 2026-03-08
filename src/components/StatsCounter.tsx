@@ -30,17 +30,23 @@ const useCountUp = (target: number, isVisible: boolean, duration = 2000) => {
   return count;
 };
 
-const StatCard = ({ stat, isVisible }: { stat: StatItem; isVisible: boolean }) => {
+const StatCard = ({ stat, isVisible, delay }: { stat: StatItem; isVisible: boolean; delay: number }) => {
   const count = useCountUp(stat.value, isVisible);
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="border border-foreground px-6 md:px-10 py-4 md:py-6">
-        <span className="text-4xl md:text-6xl lg:text-7xl font-medium tabular-nums">
-          {count}{stat.suffix}
-        </span>
-      </div>
-      <span className="text-sm md:text-base text-muted-foreground uppercase tracking-widest">
+    <div
+      className="flex flex-col items-center gap-4 hover:scale-105 transition-transform duration-300 cursor-default"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+        transition: `opacity 0.6s ease-out ${delay}s, transform 0.6s ease-out ${delay}s`,
+      }}
+    >
+      <span className="text-5xl md:text-7xl lg:text-8xl font-bold tabular-nums leading-none">
+        {count}<span className="text-[hsl(var(--pink))]">{stat.suffix}</span>
+      </span>
+      <div className="w-8 h-px bg-foreground/30" />
+      <span className="text-xs md:text-sm text-muted-foreground uppercase tracking-[0.2em]">
         {stat.label}
       </span>
     </div>
