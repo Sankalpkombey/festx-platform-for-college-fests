@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { toast } from 'sonner';
 import { Navbar } from '@/components/Navbar';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -102,6 +103,7 @@ const Discover = () => {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [visibleCount, setVisibleCount] = useState(EVENTS_PER_PAGE);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -119,6 +121,11 @@ const Discover = () => {
   useEffect(() => {
     fetchEvents();
     detectUserCountry();
+    supabase.auth.getUser().then(({ data: { user } }) => setIsLoggedIn(!!user));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session?.user);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   // Set initial date only if there are events today
@@ -227,7 +234,21 @@ const Discover = () => {
 
   const handleGetStarted = async () => {
     const { data: { user } } = await supabase.auth.getUser();
-    navigate(user ? '/create-event' : '/auth');
+    if (!user) { navigate('/auth'); return; }
+
+    const { data } = await supabase
+      .from('team_members')
+      .select('id')
+      .eq('user_id', user.id)
+      .eq('status', 'approved')
+      .limit(1);
+
+    if (data && data.length > 0) {
+      navigate('/create-event');
+    } else {
+      toast.error('You need to be an approved team member to create events. Join a team first!');
+      navigate('/teams');
+    }
   };
 
   return (
@@ -307,12 +328,14 @@ const Discover = () => {
             Explore fests, hackathons, seminars, sports and more happening across colleges near you.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8 md:mt-10 animate-fade-in" style={{ animationDelay: '1.0s', animationFillMode: 'both' }}>
-            <button
-              onClick={handleGetStarted}
-              className="border border-foreground bg-foreground text-background px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] hover:bg-background hover:text-foreground transition-colors duration-200"
-            >
-              Get Started
-            </button>
+            {!isLoggedIn && (
+              <button
+                onClick={handleGetStarted}
+                className="border border-foreground bg-foreground text-background px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] hover:bg-background hover:text-foreground transition-colors duration-200"
+              >
+                Get Started
+              </button>
+            )}
             <button
               onClick={scrollToEvents}
               className="border border-foreground px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] text-foreground hover:bg-foreground hover:text-background transition-colors duration-200"
