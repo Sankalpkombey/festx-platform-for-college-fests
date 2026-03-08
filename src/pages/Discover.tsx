@@ -88,6 +88,8 @@ const EventCard = ({ event }: { event: Event }) => {
 const ROTATING_WORDS = ['fests', 'hackathons', 'seminars', 'sports'];
 const LONGEST_WORD = 'hackathons';
 
+const EVENTS_PER_PAGE = 12;
+
 const Discover = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [events, setEvents] = useState<Event[]>([]);
@@ -98,6 +100,7 @@ const Discover = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [visibleCount, setVisibleCount] = useState(EVENTS_PER_PAGE);
   const heroRef = useRef<HTMLElement>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
