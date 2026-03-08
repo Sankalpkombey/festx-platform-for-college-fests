@@ -211,6 +211,18 @@ const TeamMembers = () => {
     toast({ title: `Member ${status}` });
   };
 
+  const removeMember = async (memberId: string) => {
+    const { error } = await supabase.from('team_members').delete().eq('id', memberId).eq('team_id', id);
+
+    if (error) {
+      toast({ title: 'Remove failed', description: error.message, variant: 'destructive' });
+      return;
+    }
+
+    setMembers((prev) => prev.filter((m) => m.id !== memberId));
+    toast({ title: 'Member removed' });
+  };
+
   const renderMembers = (status: 'pending' | 'approved' | 'rejected', title: string) => {
     const list = members.filter((m) => m.status === status);
 
