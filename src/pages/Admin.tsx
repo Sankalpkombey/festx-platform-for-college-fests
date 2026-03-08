@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
 import { SEOHead } from '@/components/SEOHead';
+import { AdminMemberApprovals } from '@/components/AdminMemberApprovals';
 
 // Input validation schema
 const eventSchema = z.object({
