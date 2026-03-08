@@ -37,7 +37,7 @@ export const RotatingBadge: React.FC<RotatingBadgeProps> = ({
     >
       {/* Rotating badge background */}
       <div className="w-full h-full animate-[spin_20s_linear_infinite] relative">
-        <div className="w-full h-full rounded-full bg-[#ff6bff] border-2 border-foreground shadow-lg" />
+        <img src={badgeImage} alt="Badge" className="w-full h-full" style={{ filter: 'brightness(0.75) saturate(2.5)' }} />
         
         {/* Circular text repeated around badge */}
         <svg viewBox="0 0 200 200" className="w-full h-full absolute inset-0">
