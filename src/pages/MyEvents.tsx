@@ -1,97 +1,45 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { User } from '@supabase/supabase-js';
-import { Trash2 } from 'lucide-react';
+import { Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 import { toast } from 'sonner';
 import { SEOHead } from '@/components/SEOHead';
 
-interface Event {
+interface Registrant {
+  id: string;
+  registered_at: string;
+  display_name: string | null;
+  phone: string | null;
+  bio: string | null;
+  college_name: string | null;
+}
+
+interface EventWithRegistrants {
   id: string;
   title: string;
   date: string;
   time: string;
   background_image_url: string;
+  registrants: Registrant[];
 }
-
-const EventCard = ({ 
-  event, 
-  isCreated, 
-  onDelete 
-}: { 
-  event: Event; 
-  isCreated?: boolean; 
-  onDelete?: (id: string) => void;
-}) => {
-  const navigate = useNavigate();
-  
-  const handleDelete = async (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (window.confirm('Are you sure you want to delete this event?')) {
-      onDelete?.(event.id);
-    }
-  };
-  
-  return (
-    <div 
-      className="relative cursor-pointer group"
-      onClick={() => navigate(isCreated ? `/event/${event.id}/edit` : `/event/${event.id}`)}
-    >
-      <div className="overflow-hidden mb-3">
-        <div 
-          className="aspect-[4/3] bg-gray-300 bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
-          style={{ backgroundImage: `url(${event.background_image_url})` }}
-        ></div>
-      </div>
-      <div className="absolute top-4 left-4 flex flex-col gap-0">
-        <div className="bg-white border border-black px-3 h-[23px] flex items-center">
-          <div className="text-[11px] font-medium uppercase leading-none">{event.date}</div>
-        </div>
-        <div className="bg-white border border-t-0 border-black px-3 h-[23px] flex items-center">
-          <div className="text-[11px] font-medium leading-none">{event.time}</div>
-        </div>
-      </div>
-      {isCreated && (
-        <button
-          onClick={handleDelete}
-          className="absolute top-4 right-4 bg-white border border-black p-2 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors opacity-0 group-hover:opacity-100"
-          aria-label="Delete event"
-        >
-          <Trash2 className="w-4 h-4" />
-        </button>
-      )}
-      <h3 className="text-base font-medium">{event.title}</h3>
-    </div>
-  );
-};
 
 const MyEvents = () => {
   const [user, setUser] = useState<User | null>(null);
-  const [createdEvents, setCreatedEvents] = useState<Event[]>([]);
-  const [registeredEvents, setRegisteredEvents] = useState<Event[]>([]);
+  const [events, setEvents] = useState<EventWithRegistrants[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'created' | 'registered'>('created');
-  const [slideStyle, setSlideStyle] = useState({ width: 0, transform: 'translateX(0)' });
-  const createdRef = useRef<HTMLButtonElement>(null);
-  const registeredRef = useRef<HTMLButtonElement>(null);
+  const [expandedEvent, setExpandedEvent] = useState<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check auth state
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) {
-        navigate('/');
-        return;
-      }
+      if (!session) { navigate('/'); return; }
       setUser(session.user);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!session) {
-        navigate('/');
-        return;
-      }
+      if (!session) { navigate('/'); return; }
       setUser(session.user);
     });
 
@@ -99,68 +47,69 @@ const MyEvents = () => {
   }, [navigate]);
 
   useEffect(() => {
-    if (user) {
-      fetchMyEvents();
-    }
+    if (user) fetchMyEvents();
   }, [user]);
-
-  useEffect(() => {
-    const updateSlidePosition = () => {
-      if (activeTab === 'created' && createdRef.current) {
-        setSlideStyle({
-          width: createdRef.current.offsetWidth,
-          transform: 'translateX(0)'
-        });
-      } else if (activeTab === 'registered' && registeredRef.current && createdRef.current) {
-        setSlideStyle({
-          width: registeredRef.current.offsetWidth,
-          transform: `translateX(${createdRef.current.offsetWidth}px)`
-        });
-      }
-    };
-
-    updateSlidePosition();
-    window.addEventListener('resize', updateSlidePosition);
-    return () => window.removeEventListener('resize', updateSlidePosition);
-  }, [activeTab, createdEvents.length, registeredEvents.length]);
 
   const fetchMyEvents = async () => {
     if (!user) return;
-    
     setLoading(true);
     try {
       // Fetch created events
-      const { data: created, error: createdError } = await supabase
+      const { data: created, error } = await supabase
         .from('events')
         .select('id, title, date, time, background_image_url')
         .eq('created_by', user.id)
         .order('target_date', { ascending: true });
 
-      if (createdError) throw createdError;
-      setCreatedEvents(created || []);
+      if (error) throw error;
 
-      // Fetch registered events
-      const { data: registrations, error: regError } = await supabase
-        .from('event_registrations')
-        .select(`
-          event_id,
-          events (
-            id,
-            title,
-            date,
-            time,
-            background_image_url
-          )
-        `)
-        .eq('user_id', user.id);
+      // Fetch registrations for all created events
+      const eventIds = (created || []).map(e => e.id);
+      let registrantMap: Record<string, Registrant[]> = {};
 
-      if (regError) throw regError;
-      
-      const registeredEventsData = registrations
-        ?.map(r => r.events)
-        .filter(Boolean) as Event[] || [];
-      
-      setRegisteredEvents(registeredEventsData);
+      if (eventIds.length > 0) {
+        const { data: regs } = await supabase
+          .from('event_registrations')
+          .select('id, event_id, registered_at, user_id')
+          .in('event_id', eventIds);
+
+        if (regs && regs.length > 0) {
+          const userIds = [...new Set(regs.map(r => r.user_id))];
+          const { data: profiles } = await supabase
+            .from('profiles')
+            .select('user_id, display_name, phone, bio, college_id')
+            .in('user_id', userIds);
+
+          // Get college names
+          const collegeIds = [...new Set((profiles || []).map(p => p.college_id).filter(Boolean))] as string[];
+          let collegeMap: Record<string, string> = {};
+          if (collegeIds.length > 0) {
+            const { data: colleges } = await supabase.from('colleges').select('id, name').in('id', collegeIds);
+            collegeMap = Object.fromEntries((colleges || []).map(c => [c.id, c.name]));
+          }
+
+          const profileMap = Object.fromEntries((profiles || []).map(p => [p.user_id, p]));
+
+          for (const reg of regs) {
+            const profile = profileMap[reg.user_id];
+            const registrant: Registrant = {
+              id: reg.id,
+              registered_at: reg.registered_at,
+              display_name: profile?.display_name || null,
+              phone: profile?.phone || null,
+              bio: profile?.bio || null,
+              college_name: profile?.college_id ? collegeMap[profile.college_id] || null : null,
+            };
+            if (!registrantMap[reg.event_id]) registrantMap[reg.event_id] = [];
+            registrantMap[reg.event_id].push(registrant);
+          }
+        }
+      }
+
+      setEvents((created || []).map(e => ({
+        ...e,
+        registrants: registrantMap[e.id] || [],
+      })));
     } catch (error) {
       if (import.meta.env.DEV) console.error('Error fetching events:', error);
     } finally {
@@ -170,13 +119,8 @@ const MyEvents = () => {
 
   const handleDeleteEvent = async (eventId: string) => {
     try {
-      const { error } = await supabase
-        .from('events')
-        .delete()
-        .eq('id', eventId);
-
+      const { error } = await supabase.from('events').delete().eq('id', eventId);
       if (error) throw error;
-
       toast.success('Event deleted successfully');
       fetchMyEvents();
     } catch (error) {
@@ -185,74 +129,99 @@ const MyEvents = () => {
     }
   };
 
-  const displayedEvents = activeTab === 'created' ? createdEvents : registeredEvents;
-
   return (
     <>
       <SEOHead 
         title="My Events"
-        description="Manage your created events and view events you've registered for"
+        description="Manage your created events and view registrants"
       />
-      <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      
       <div className="min-h-screen bg-white">
         <Navbar />
-        
         <div className="pt-32 pb-20 px-4 md:px-8">
-          <div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-tight mb-8">
-              My Events
-            </h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-tight mb-8">
+            My Events
+          </h1>
 
-            {/* Tabs */}
-            <div className="relative flex gap-0 mb-12">
-              {/* Sliding background */}
-              <div 
-                className="absolute top-0 left-0 h-full bg-[#ff6bff] border border-black transition-all duration-300 ease-out pointer-events-none"
-                style={{
-                  width: `${slideStyle.width}px`,
-                  transform: slideStyle.transform
-                }}
-              />
-              
-              <button
-                ref={createdRef}
-                onClick={() => setActiveTab('created')}
-                className="relative z-10 px-6 py-3 text-[11px] font-medium uppercase text-black border border-black transition-colors max-sm:flex-1 bg-transparent"
-              >
-                Created by me ({createdEvents.length})
-              </button>
-              <button
-                ref={registeredRef}
-                onClick={() => setActiveTab('registered')}
-                className="relative z-10 px-6 py-3 text-[11px] font-medium uppercase text-black border border-l-0 border-black transition-colors max-sm:flex-1 bg-transparent"
-              >
-                Registered ({registeredEvents.length})
-              </button>
-            </div>
+          {loading ? (
+            <div className="text-center py-12 text-muted-foreground">Loading events...</div>
+          ) : events.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">You haven't created any events yet</div>
+          ) : (
+            <div className="space-y-6">
+              {events.map((event) => (
+                <div key={event.id} className="border border-foreground/20">
+                  {/* Event Header */}
+                  <div className="flex items-center gap-4 p-4">
+                    <div 
+                      className="w-20 h-20 md:w-24 md:h-24 bg-muted bg-cover bg-center flex-shrink-0 cursor-pointer"
+                      style={{ backgroundImage: `url(${event.background_image_url})` }}
+                      onClick={() => navigate(`/event/${event.id}/edit`)}
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h3 
+                        className="text-lg font-medium cursor-pointer hover:underline truncate"
+                        onClick={() => navigate(`/event/${event.id}/edit`)}
+                      >
+                        {event.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">{event.date} · {event.time}</p>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {event.registrants.length} registrant{event.registrants.length !== 1 ? 's' : ''}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <button
+                        onClick={() => setExpandedEvent(expandedEvent === event.id ? null : event.id)}
+                        className="p-2 border border-foreground/20 hover:bg-muted transition-colors"
+                        aria-label="Toggle registrants"
+                      >
+                        {expandedEvent === event.id ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (window.confirm('Are you sure you want to delete this event?')) {
+                            handleDeleteEvent(event.id);
+                          }
+                        }}
+                        className="p-2 border border-foreground/20 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors"
+                        aria-label="Delete event"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
 
-            {/* Events Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8">
-              {loading ? (
-                <div className="col-span-full text-center py-12">Loading events...</div>
-              ) : displayedEvents.length === 0 ? (
-                <div className="col-span-full text-center py-12">
-                  {activeTab === 'created' 
-                    ? 'You haven\'t created any events yet' 
-                    : 'You haven\'t registered for any events yet'}
+                  {/* Registrants List */}
+                  {expandedEvent === event.id && (
+                    <div className="border-t border-foreground/20 bg-muted/30">
+                      {event.registrants.length === 0 ? (
+                        <p className="p-4 text-sm text-muted-foreground">No registrants yet.</p>
+                      ) : (
+                        <div className="divide-y divide-foreground/10">
+                          <div className="grid grid-cols-[1fr_1fr_1fr_120px] gap-2 px-4 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                            <span>Name</span>
+                            <span>College</span>
+                            <span>Phone</span>
+                            <span>Registered</span>
+                          </div>
+                          {event.registrants.map((reg) => (
+                            <div key={reg.id} className="grid grid-cols-[1fr_1fr_1fr_120px] gap-2 px-4 py-3 text-sm items-center">
+                              <span className="font-medium truncate">{reg.display_name || 'Unknown'}</span>
+                              <span className="text-muted-foreground truncate">{reg.college_name || '—'}</span>
+                              <span className="text-muted-foreground truncate">{reg.phone || '—'}</span>
+                              <span className="text-muted-foreground text-xs">
+                                {new Date(reg.registered_at).toLocaleDateString()}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
-              ) : (
-                displayedEvents.map((event) => (
-                  <EventCard 
-                    key={event.id} 
-                    event={event} 
-                    isCreated={activeTab === 'created'}
-                    onDelete={activeTab === 'created' ? handleDeleteEvent : undefined}
-                  />
-                ))
-              )}
+              ))}
             </div>
-          </div>
+          )}
         </div>
       </div>
     </>

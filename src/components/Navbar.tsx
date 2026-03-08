@@ -9,20 +9,34 @@ export const Navbar: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCreator, setIsCreator] = useState(false);
   const navigate = useNavigate();
   const [pendingRoute, setPendingRoute] = useState<string | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
+      if (session?.user) checkCreatorStatus(session.user.id);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
+      if (session?.user) checkCreatorStatus(session.user.id);
+      else setIsCreator(false);
     });
 
     return () => subscription.unsubscribe();
   }, []);
+
+  const checkCreatorStatus = async (userId: string) => {
+    const { data } = await supabase
+      .from('team_members')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('status', 'approved')
+      .limit(1);
+    setIsCreator(!!data && data.length > 0);
+  };
 
   useEffect(() => {
     if (user && pendingRoute) {
@@ -82,6 +96,7 @@ export const Navbar: React.FC = () => {
               <span className="relative z-10">PROFILE</span>
               <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
             </Link>
+            {isCreator && (
             <Link 
               to="/my-events" 
               className="relative overflow-hidden bg-white text-black h-[34px] px-3 flex items-center text-[11px] font-medium uppercase border-l-0 border border-black leading-none group"
@@ -89,6 +104,7 @@ export const Navbar: React.FC = () => {
               <span className="relative z-10">MY EVENTS</span>
               <span className="absolute inset-0 bg-[#FA76FF] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
             </Link>
+            )}
             <button 
               onClick={async () => {
                 await supabase.auth.signOut();
@@ -166,6 +182,7 @@ export const Navbar: React.FC = () => {
                 >
                   PROFILE
                 </Link>
+                {isCreator && (
                 <Link 
                   to="/my-events" 
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -174,6 +191,7 @@ export const Navbar: React.FC = () => {
                 >
                   MY EVENTS
                 </Link>
+                )}
                 <button 
                   onClick={async () => {
                     await supabase.auth.signOut();
