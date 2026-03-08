@@ -27,7 +27,6 @@ const App = () => (
       <Route path="/create-event" element={<CreateEvent />} />
       <Route path="/colleges" element={<Colleges />} />
       <Route path="/colleges/:id" element={<CollegeDetail />} />
-      <Route path="/teams" element={<Teams />} />
       <Route path="/teams/:id" element={<TeamDetail />} />
       <Route path="/auth" element={<Auth />} />
       <Route path="/admin" element={<Admin />} />
