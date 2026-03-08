@@ -16,6 +16,7 @@ import EditTeam from "./pages/EditTeam";
 import Profile from "./pages/Profile";
 import TeamMembers from "./pages/TeamMembers";
 import CreateTeam from "./pages/CreateTeam";
+import RequestCollege from "./pages/RequestCollege";
 import NotFound from "./pages/NotFound";
 
 const App = () => (
