@@ -91,6 +91,7 @@ const LONGEST_WORD = 'hackathons';
 const EVENTS_PER_PAGE = 12;
 
 const Discover = () => {
+  const navigate = useNavigate();
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
