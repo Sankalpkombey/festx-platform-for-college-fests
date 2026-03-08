@@ -11,7 +11,6 @@ import CreateEvent from "./pages/CreateEvent";
 import EditEvent from "./pages/EditEvent";
 import Colleges from "./pages/Colleges";
 import CollegeDetail from "./pages/CollegeDetail";
-import Teams from "./pages/Teams";
 import TeamDetail from "./pages/TeamDetail";
 import NotFound from "./pages/NotFound";
 
