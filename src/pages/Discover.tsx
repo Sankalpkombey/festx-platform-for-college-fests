@@ -102,6 +102,7 @@ const Discover = () => {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [visibleCount, setVisibleCount] = useState(EVENTS_PER_PAGE);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
