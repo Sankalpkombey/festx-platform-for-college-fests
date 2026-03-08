@@ -21,6 +21,20 @@ const eventSchema = z.object({
   description: z.string().trim().min(1, 'Description is required').max(2000, 'Description must be less than 2000 characters'),
 });
 
+interface CollegeOption { id: string; name: string; }
+interface TeamOption { id: string; name: string; }
+
+const CATEGORY_OPTIONS = [
+  { value: 'hackathon', label: 'Hackathon' },
+  { value: 'cultural', label: 'Cultural' },
+  { value: 'sports', label: 'Sports' },
+  { value: 'workshop', label: 'Workshop' },
+  { value: 'seminar', label: 'Seminar' },
+  { value: 'fest', label: 'Fest' },
+  { value: 'competition', label: 'Competition' },
+  { value: 'other', label: 'Other' },
+];
+
 const CreateEvent = () => {
   const [eventName, setEventName] = useState('');
   const [startDate, setStartDate] = useState<Date | undefined>();
@@ -34,6 +48,11 @@ const CreateEvent = () => {
   const [user, setUser] = useState<User | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [category, setCategory] = useState('other');
+  const [collegeId, setCollegeId] = useState('');
+  const [teamId, setTeamId] = useState('');
+  const [colleges, setColleges] = useState<CollegeOption[]>([]);
+  const [teams, setTeams] = useState<TeamOption[]>([]);
   
   const locationInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
