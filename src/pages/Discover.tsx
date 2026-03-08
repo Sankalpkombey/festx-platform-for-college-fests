@@ -120,6 +120,11 @@ const Discover = () => {
   useEffect(() => {
     fetchEvents();
     detectUserCountry();
+    supabase.auth.getUser().then(({ data: { user } }) => setIsLoggedIn(!!user));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session?.user);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   // Set initial date only if there are events today
