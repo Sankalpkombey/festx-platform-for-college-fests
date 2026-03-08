@@ -307,7 +307,7 @@ const Discover = () => {
       <MarqueeStrip />
 
       {/* Auto-scrolling Events Carousel */}
-      <section className="h-screen snap-start snap-always flex items-center">
+      <section className="h-screen snap-start snap-always flex items-center overflow-hidden">
         <EventsCarousel />
       </section>
 
