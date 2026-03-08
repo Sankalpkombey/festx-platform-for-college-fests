@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
-import { Pencil, UserPlus, Users } from 'lucide-react';
+import { Pencil, UserPlus, Users, Globe, Instagram, ExternalLink, Calendar, MapPin } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 
@@ -163,37 +163,80 @@ const TeamDetail = () => {
             )}
           </div>
 
-          {team.description && <p className="text-base text-muted-foreground mb-4 max-w-2xl">{team.description}</p>}
-
-          <div className="flex gap-3 mb-10">
-            {team.instagram_url && (
-              <a
-                href={team.instagram_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors"
-              >
-                Instagram
-              </a>
+          {/* About Section */}
+          <div className="mb-12 border border-border rounded-lg p-6 md:p-8 bg-muted/30">
+            <h2 className="text-xl font-medium mb-5">About {team.name}</h2>
+            
+            {team.description && (
+              <p className="text-base text-muted-foreground mb-6 max-w-2xl leading-relaxed">{team.description}</p>
             )}
-            {team.website_url && (
-              <a
-                href={team.website_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors"
-              >
-                Website
-              </a>
+
+            {team.about && (
+              <div className="mb-6">
+                <div className="text-foreground/80 whitespace-pre-wrap max-w-3xl leading-relaxed">{team.about}</div>
+              </div>
+            )}
+
+            {/* Info Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+              {team.colleges?.name && (
+                <div className="flex items-center gap-3 text-sm">
+                  <MapPin className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-muted-foreground">College:</span>
+                  <button
+                    onClick={() => navigate(`/colleges/${team.colleges!.id}`)}
+                    className="text-foreground underline underline-offset-2 hover:text-primary transition-colors"
+                  >
+                    {team.colleges.name}
+                  </button>
+                </div>
+              )}
+
+              {coreMembers.length > 0 && (
+                <div className="flex items-center gap-3 text-sm">
+                  <Users className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-muted-foreground">Members:</span>
+                  <span className="text-foreground">{coreMembers.length} core member{coreMembers.length !== 1 ? 's' : ''}</span>
+                </div>
+              )}
+
+              {events.length > 0 && (
+                <div className="flex items-center gap-3 text-sm">
+                  <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-muted-foreground">Events:</span>
+                  <span className="text-foreground">{events.length} event{events.length !== 1 ? 's' : ''}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Links */}
+            {(team.instagram_url || team.website_url) && (
+              <div className="flex flex-wrap gap-3 mt-6 pt-6 border-t border-border">
+                {team.instagram_url && (
+                  <a
+                    href={team.instagram_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm border border-foreground/20 px-4 py-2 rounded-md hover:bg-foreground/5 transition-colors"
+                  >
+                    <Instagram className="w-4 h-4" /> Instagram
+                    <ExternalLink className="w-3 h-3 text-muted-foreground" />
+                  </a>
+                )}
+                {team.website_url && (
+                  <a
+                    href={team.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm border border-foreground/20 px-4 py-2 rounded-md hover:bg-foreground/5 transition-colors"
+                  >
+                    <Globe className="w-4 h-4" /> Website
+                    <ExternalLink className="w-3 h-3 text-muted-foreground" />
+                  </a>
+                )}
+              </div>
             )}
           </div>
-
-          {team.about && (
-            <div className="mb-12">
-              <h2 className="text-xl font-medium mb-3">About</h2>
-              <div className="text-muted-foreground whitespace-pre-wrap max-w-3xl leading-relaxed">{team.about}</div>
-            </div>
-          )}
 
           {coreMembers.length > 0 && (
             <div className="mb-12">
