@@ -25,6 +25,8 @@ const RequestCollege = () => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [logoUrl, setLogoUrl] = useState('');
   const [form, setForm] = useState({
     name: '',
     city: '',
