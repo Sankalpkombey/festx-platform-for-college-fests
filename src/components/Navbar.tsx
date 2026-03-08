@@ -16,14 +16,27 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
+      if (session?.user) checkCreatorStatus(session.user.id);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
+      if (session?.user) checkCreatorStatus(session.user.id);
+      else setIsCreator(false);
     });
 
     return () => subscription.unsubscribe();
   }, []);
+
+  const checkCreatorStatus = async (userId: string) => {
+    const { data } = await supabase
+      .from('team_members')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('status', 'approved')
+      .limit(1);
+    setIsCreator(!!data && data.length > 0);
+  };
 
   useEffect(() => {
     if (user && pendingRoute) {
