@@ -85,7 +85,7 @@ export const FeaturedEvent = () => {
           )}
         </div>
 
-        <h2 className="text-3xl md:text-5xl lg:text-6xl font-medium text-white leading-tight">
+        <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-medium text-white leading-tight line-clamp-3">
           {event.title}
         </h2>
 
