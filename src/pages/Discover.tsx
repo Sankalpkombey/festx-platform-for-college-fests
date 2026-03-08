@@ -4,7 +4,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
-import { CalendarIcon } from 'lucide-react';
+import { CalendarIcon, Search, X } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import arrowDown from '@/assets/arrow-down.png';
@@ -91,6 +91,7 @@ const Discover = () => {
   const [userCountry, setUserCountry] = useState<string>('the world');
   const [initialDateSet, setInitialDateSet] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
 
   useEffect(() => {
@@ -179,6 +180,11 @@ const Discover = () => {
     if (hasEnded) return false;
 
     if (selectedCategory !== 'all' && event.category !== selectedCategory) return false;
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      if (!event.title.toLowerCase().includes(q) && !event.address.toLowerCase().includes(q)) return false;
+    }
 
     if (!date) return true;
     const eventDate = new Date(event.target_date);
@@ -269,8 +275,27 @@ const Discover = () => {
       {/* Events Section */}
       <section id="events-section" className="px-4 md:px-8 pb-16 pt-6 md:pt-16">
         <div>
+          {/* Search + Location row */}
           <div className="flex flex-wrap items-center gap-0 mb-6 md:mb-8 animate-fade-in" style={{ animationDelay: '0.8s', animationFillMode: 'both' }}>
-            <h2 className="text-base md:text-lg lg:text-xl font-normal w-full sm:w-auto mb-2 sm:mb-0">Browsing events in</h2>
+            <div className="relative w-full sm:w-auto mb-2 sm:mb-0">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Search events..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="border border-foreground bg-background px-3 py-1 pl-9 pr-8 text-base md:text-lg lg:text-xl font-normal w-full sm:w-[240px] md:w-[300px] focus:outline-none focus:ring-1 focus:ring-foreground transition-colors placeholder:text-muted-foreground"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            <h2 className="text-base md:text-lg lg:text-xl font-normal sm:ml-2">Browsing events in</h2>
             <span className="text-base md:text-lg lg:text-xl font-normal border border-foreground px-2 py-1 sm:ml-2">{userCountry}</span>
 
             {/* Calendar button for mobile/tablet */}
