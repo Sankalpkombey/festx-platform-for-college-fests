@@ -223,12 +223,12 @@ const Discover = () => {
 
       {/* Hero Section */}
       <section className="h-screen snap-start snap-always flex flex-col items-center justify-center px-4 md:px-8 relative overflow-hidden">
-        {/* Dot grid pattern */}
+        {/* Line grid pattern */}
         <div
-          className="absolute inset-0 opacity-[0.15] pointer-events-none"
+          className="absolute inset-0 opacity-[0.12] pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
+            backgroundImage: `linear-gradient(hsl(var(--foreground)) 0.5px, transparent 0.5px), linear-gradient(90deg, hsl(var(--foreground)) 0.5px, transparent 0.5px)`,
+            backgroundSize: '50px 50px',
           }}
         />
         {/* Radial fade so dots dissolve at edges */}
