@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { SEOHead } from '@/components/SEOHead';
 import { AdminMemberApprovals } from '@/components/AdminMemberApprovals';
 import { AdminTeamApprovals } from '@/components/AdminTeamApprovals';
+import { AdminCollegeRequests } from '@/components/AdminCollegeRequests';
 
 // Input validation schema
 const eventSchema = z.object({
@@ -267,6 +268,11 @@ const Admin = () => {
           <Button onClick={handleSignOut} variant="outline">
             Sign Out
           </Button>
+        </div>
+
+        {/* Pending College Requests */}
+        <div className="mb-12">
+          <AdminCollegeRequests />
         </div>
 
         {/* Pending Club Approvals */}

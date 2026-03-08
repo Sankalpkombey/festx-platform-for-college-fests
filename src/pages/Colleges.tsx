@@ -3,6 +3,7 @@ import { Navbar } from '@/components/Navbar';
 import { SEOHead } from '@/components/SEOHead';
 import { supabase } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
+import { CollegeRequestForm } from '@/components/CollegeRequestForm';
 
 interface College {
   id: string;
@@ -37,7 +38,10 @@ const Colleges = () => {
       <Navbar />
       <section className="pt-32 md:pt-40 px-4 md:px-8 pb-16">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-3xl md:text-5xl font-medium mb-10">Colleges</h1>
+          <div className="flex items-center justify-between mb-10">
+            <h1 className="text-3xl md:text-5xl font-medium">Colleges</h1>
+            <CollegeRequestForm />
+          </div>
           {loading ? (
             <p className="text-muted-foreground">Loading colleges...</p>
           ) : colleges.length === 0 ? (
