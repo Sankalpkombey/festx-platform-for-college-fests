@@ -503,6 +503,7 @@ const CreateEvent = () => {
               </div>
             </div>
           </div>
+          ) : <div className="flex h-screen items-center justify-center"><span className="text-muted-foreground">Loading...</span></div>
         ) : null}
       </div>
     </>
