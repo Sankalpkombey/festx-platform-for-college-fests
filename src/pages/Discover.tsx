@@ -341,7 +341,12 @@ const Discover = () => {
             )}
             <button
               onClick={scrollToEvents}
-              className="border border-foreground px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] text-foreground hover:bg-foreground hover:text-background transition-colors duration-200"
+              className={cn(
+                "border border-foreground px-6 py-2.5 text-[11px] md:text-xs font-medium uppercase tracking-[0.15em] transition-colors duration-200",
+                isLoggedIn
+                  ? "bg-foreground text-background hover:bg-background hover:text-foreground"
+                  : "text-foreground hover:bg-foreground hover:text-background"
+              )}
             >
               Browse Events
             </button>
