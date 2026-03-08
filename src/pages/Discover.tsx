@@ -221,12 +221,14 @@ const Discover = () => {
         <Navbar />
       </div>
 
-      <RotatingBadge
-        text="BROWSE"
-        onClick={scrollToEvents}
-        showIcon={true}
-        icon={<img src={arrowDown} alt="Arrow down" className="w-6 h-6 md:w-7 md:h-7 lg:w-12 lg:h-12" />}
-      />
+      <div className={`transition-opacity duration-300 ${showBadge ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+        <RotatingBadge
+          text="BROWSE"
+          onClick={scrollToEvents}
+          showIcon={true}
+          icon={<img src={arrowDown} alt="Arrow down" className="w-6 h-6 md:w-7 md:h-7 lg:w-12 lg:h-12" />}
+        />
+      </div>
 
       {/* Hero Section */}
       <section className="pt-32 md:pt-40 lg:pt-48 pb-6 md:pb-16 lg:pb-24 px-4 md:px-8 relative overflow-hidden">
