@@ -200,7 +200,7 @@ const Profile = () => {
             {!editing && (
               <button
                 onClick={startEditing}
-                className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity shadow-sm"
+                className="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-pink text-pink-foreground text-sm font-medium hover:opacity-90 transition-opacity shadow-sm"
               >
                 <Pencil className="w-3.5 h-3.5" /> Edit Profile
               </button>

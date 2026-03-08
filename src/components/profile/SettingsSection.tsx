@@ -18,9 +18,9 @@ export const SettingsRow: React.FC<SettingsRowProps> = ({ icon: Icon, label, des
     }`}
   >
     <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-      destructive ? 'bg-destructive/10' : 'bg-muted'
+      destructive ? 'bg-destructive/10' : 'bg-pink/10'
     }`}>
-      <Icon className="w-4 h-4" />
+      <Icon className={`w-4 h-4 ${destructive ? '' : 'text-pink'}`} />
     </div>
     <div className="flex-1 min-w-0">
       <p className="text-sm font-medium">{label}</p>
