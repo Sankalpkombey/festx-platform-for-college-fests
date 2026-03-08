@@ -236,6 +236,7 @@ const TeamDetail = () => {
                 )}
               </div>
             )}
+          </div>
 
           {coreMembers.length > 0 && (
             <div className="mb-12">
