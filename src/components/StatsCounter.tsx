@@ -91,10 +91,10 @@ export const StatsCounter = () => {
       ]);
 
       setStats([
-        { label: 'Events', value: eventsRes.count || 0, suffix: '+', icon: Calendar, link: '/discover', tooltip: 'Browse all events' },
+        { label: 'Events', value: eventsRes.count || 0, suffix: '+', icon: Calendar, link: '/', tooltip: 'Browse all events' },
         { label: 'Colleges', value: collegesRes.count || 0, suffix: '+', icon: GraduationCap, link: '/colleges', tooltip: 'Explore colleges' },
         { label: 'Teams', value: teamsRes.count || 0, suffix: '+', icon: Users, link: '/teams', tooltip: 'View teams' },
-        { label: 'Registrations', value: regsRes.count || 0, suffix: '+', icon: Ticket, link: '/discover', tooltip: 'See registrations' },
+        { label: 'Registrations', value: regsRes.count || 0, suffix: '+', icon: Ticket, link: '/', tooltip: 'See registrations' },
       ]);
     };
     fetchStats();
