@@ -73,10 +73,10 @@ const StatCard = ({ stat, isVisible, delay }: { stat: StatItem; isVisible: boole
 
 export const StatsCounter = () => {
   const [stats, setStats] = useState<StatItem[]>([
-    { label: 'Events', value: 0, suffix: '+', icon: Calendar, link: '/discover', tooltip: 'Browse all events' },
+    { label: 'Events', value: 0, suffix: '+', icon: Calendar, link: '/', tooltip: 'Browse all events' },
     { label: 'Colleges', value: 0, suffix: '+', icon: GraduationCap, link: '/colleges', tooltip: 'Explore colleges' },
     { label: 'Teams', value: 0, suffix: '+', icon: Users, link: '/teams', tooltip: 'View teams' },
-    { label: 'Registrations', value: 0, suffix: '+', icon: Ticket, link: '/discover', tooltip: 'See registrations' },
+    { label: 'Registrations', value: 0, suffix: '+', icon: Ticket, link: '/', tooltip: 'See registrations' },
   ]);
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
