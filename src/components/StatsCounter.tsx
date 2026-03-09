@@ -157,7 +157,7 @@ export const StatsCounter = () => {
           Join the movement. Create, discover, and participate.
         </p>
         <Button asChild variant="outline" size="sm" className="rounded-full">
-          <Link to="/discover">Explore Events</Link>
+          <Link to="/">Explore Events</Link>
         </Button>
       </div>
     </div>
