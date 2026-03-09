@@ -156,8 +156,20 @@ export const StatsCounter = () => {
         <p className="text-sm md:text-base text-muted-foreground max-w-md">
           Join the movement. Create, discover, and participate.
         </p>
-        <Button asChild variant="outline" size="sm" className="rounded-full">
-          <Link to="/">Explore Events</Link>
+        <Button
+          variant="outline"
+          size="sm"
+          className="rounded-full"
+          onClick={() => {
+            const section = document.getElementById('events-section');
+            if (section) {
+              section.scrollIntoView({ behavior: 'smooth' });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+        >
+          Explore Events
         </Button>
       </div>
     </div>
