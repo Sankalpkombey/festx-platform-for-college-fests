@@ -187,7 +187,7 @@ const MyEvents = () => {
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  <h3 className="text-base font-medium">{event.title}</h3>
+                  <h3 className={`text-base font-medium ${isConducted ? 'text-muted-foreground' : ''}`}>{event.title}</h3>
                   <button
                     onClick={() => setViewingEvent(event)}
                     className="mt-2 text-[11px] font-medium uppercase tracking-wider border border-foreground/20 px-3 py-1.5 hover:bg-foreground hover:text-background transition-colors"
@@ -195,7 +195,7 @@ const MyEvents = () => {
                     View Registrants ({event.registrants.length})
                   </button>
                 </div>
-              ))}
+              )})}
             </div>
           )}
         </div>

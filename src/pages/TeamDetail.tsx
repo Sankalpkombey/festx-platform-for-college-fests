@@ -289,13 +289,16 @@ const TeamDetail = () => {
             <p className="text-muted-foreground">No events yet from this team.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {events.map((event) => (
+              {events.map((event) => {
+                const isConducted = new Date(event.target_date).getTime() + 3600000 < Date.now();
+                return (
                 <div key={event.id} onClick={() => navigate(`/event/${event.id}`)} className="cursor-pointer group">
-                  <div className="overflow-hidden mb-3">
+                  <div className="overflow-hidden mb-3 relative">
                     <div
-                      className="aspect-square bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
+                      className={`aspect-square bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110 ${isConducted ? 'grayscale-[40%]' : ''}`}
                       style={{ backgroundImage: `url(${event.background_image_url})` }}
                     />
+                    {isConducted && <div className="absolute inset-0 bg-black/20" />}
                   </div>
                   <div className="flex gap-1 mb-1">
                     <span className="bg-background border border-foreground/20 px-2 py-0.5 text-[11px] font-medium uppercase">
@@ -306,11 +309,16 @@ const TeamDetail = () => {
                         {event.category}
                       </span>
                     )}
+                    {isConducted && (
+                      <span className="bg-muted text-muted-foreground border border-foreground/20 px-2 py-0.5 text-[11px] font-medium uppercase">
+                        Conducted
+                      </span>
+                    )}
                   </div>
-                  <h3 className="text-lg font-medium">{event.title}</h3>
+                  <h3 className={`text-lg font-medium ${isConducted ? 'text-muted-foreground' : ''}`}>{event.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1">{event.address}</p>
                 </div>
-              ))}
+              )})}
             </div>
           )}
         </div>
