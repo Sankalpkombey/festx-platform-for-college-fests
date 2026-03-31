@@ -59,9 +59,9 @@ const MyEvents = () => {
       // Fetch created events
       const { data: created, error } = await supabase
         .from('events')
-        .select('id, title, date, time, background_image_url')
+        .select('id, title, date, time, background_image_url, target_date')
         .eq('created_by', user.id)
-        .order('target_date', { ascending: true });
+        .order('target_date', { ascending: false });
 
       if (error) throw error;
 
