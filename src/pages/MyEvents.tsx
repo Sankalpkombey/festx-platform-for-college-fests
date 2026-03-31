@@ -150,21 +150,29 @@ const MyEvents = () => {
             <div className="text-center py-12 text-muted-foreground">You haven't created any events yet</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8">
-              {events.map((event) => (
+              {events.map((event) => {
+                const isConducted = new Date(event.target_date).getTime() + 3600000 < Date.now();
+                return (
                 <div key={event.id} className="group">
                   <div className="overflow-hidden mb-3 relative">
                     <div 
-                      className="aspect-[4/3] bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110 cursor-pointer"
+                      className={`aspect-[4/3] bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110 cursor-pointer ${isConducted ? 'grayscale-[40%]' : ''}`}
                       style={{ backgroundImage: `url(${event.background_image_url})` }}
                       onClick={() => navigate(`/event/${event.id}/edit`)}
                     />
+                    {isConducted && <div className="absolute inset-0 bg-black/20 pointer-events-none" />}
                     <div className="absolute top-4 left-4 flex flex-col gap-0">
-                      <div className="bg-white border border-black px-3 h-[23px] flex items-center">
+                      <div className="bg-background border border-foreground px-3 h-[23px] flex items-center">
                         <div className="text-[11px] font-medium uppercase leading-none">{event.date}</div>
                       </div>
-                      <div className="bg-white border border-t-0 border-black px-3 h-[23px] flex items-center">
+                      <div className="bg-background border border-t-0 border-foreground px-3 h-[23px] flex items-center">
                         <div className="text-[11px] font-medium leading-none">{event.time}</div>
                       </div>
+                      {isConducted && (
+                        <div className="bg-muted border border-t-0 border-foreground px-3 h-[23px] flex items-center">
+                          <div className="text-[11px] font-medium uppercase leading-none text-muted-foreground">CONDUCTED</div>
+                        </div>
+                      )}
                     </div>
                     <button
                       onClick={(e) => {
