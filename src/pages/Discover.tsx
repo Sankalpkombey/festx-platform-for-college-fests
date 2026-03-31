@@ -44,24 +44,30 @@ interface Event {
 const EventCard = ({ event }: { event: Event }) => {
   const navigate = useNavigate();
 
-  const isEventLive = () => {
+  const getEventStatus = () => {
     const now = new Date().getTime();
     const target = new Date(event.target_date).getTime();
     const oneHour = 1000 * 60 * 60;
-    return now >= target && now <= target + oneHour;
+    if (now > target + oneHour) return 'conducted';
+    if (now >= target && now <= target + oneHour) return 'live';
+    return 'upcoming';
   };
 
-  const eventLive = isEventLive();
+  const eventStatus = getEventStatus();
+  const isConducted = eventStatus === 'conducted';
 
   return (
     <div
       className="relative cursor-pointer group"
       onClick={() => navigate(`/event/${event.id}`)}>
-      <div className="overflow-hidden mb-1.5 sm:mb-3">
+      <div className="overflow-hidden mb-1.5 sm:mb-3 relative">
         <div
-          className="aspect-square bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110"
+          className={`aspect-square bg-muted bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-110 ${isConducted ? 'grayscale-[40%]' : ''}`}
           style={{ backgroundImage: `url(${event.background_image_url})` }}>
         </div>
+        {isConducted && (
+          <div className="absolute inset-0 bg-black/20" />
+        )}
       </div>
       <div className="absolute top-2 left-2 sm:top-4 sm:left-4 flex flex-col gap-0">
         <div className="bg-background border border-foreground px-1.5 sm:px-3 h-[18px] sm:h-[23px] flex items-center">
@@ -75,13 +81,18 @@ const EventCard = ({ event }: { event: Event }) => {
             <div className="text-[9px] sm:text-[11px] font-medium uppercase leading-none">{event.category}</div>
           </div>
         )}
-        {eventLive && (
+        {eventStatus === 'live' && (
           <div className="bg-background border border-t-0 border-foreground px-1.5 sm:px-3 h-[18px] sm:h-[23px] flex items-center">
             <div className="text-[9px] sm:text-[11px] font-medium uppercase leading-none">LIVE NOW</div>
           </div>
         )}
+        {isConducted && (
+          <div className="bg-muted border border-t-0 border-foreground px-1.5 sm:px-3 h-[18px] sm:h-[23px] flex items-center">
+            <div className="text-[9px] sm:text-[11px] font-medium uppercase leading-none text-muted-foreground">CONDUCTED</div>
+          </div>
+        )}
       </div>
-      <h3 className="text-sm sm:text-lg font-medium leading-tight line-clamp-2">{event.title}</h3>
+      <h3 className={`text-sm sm:text-lg font-medium leading-tight line-clamp-2 ${isConducted ? 'text-muted-foreground' : ''}`}>{event.title}</h3>
       <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 line-clamp-1">{event.address}</p>
     </div>
   );
