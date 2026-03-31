@@ -54,7 +54,7 @@ export const FeaturedEvent = () => {
 
   const countdown = useCountdown(event?.target_date || new Date().toISOString());
 
-  if (!event) return null;
+  if (!event) return <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">No upcoming events</div>;
 
   const units = [
     { label: 'Days', value: countdown.days },
