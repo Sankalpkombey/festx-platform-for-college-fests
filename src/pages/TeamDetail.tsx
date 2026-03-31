@@ -57,9 +57,9 @@ const TeamDetail = () => {
         supabase.from('student_teams').select('*, colleges(id, name)').eq('id', id).single(),
         supabase
           .from('events')
-          .select('id, title, date, time, background_image_url, address, category')
+          .select('id, title, date, time, background_image_url, address, category, target_date')
           .eq('team_id', id)
-          .order('target_date', { ascending: true }),
+          .order('target_date', { ascending: false }),
         supabase.from('team_members').select('id, linkedin_url, user_id').eq('team_id', id).eq('status', 'approved'),
       ]);
 
