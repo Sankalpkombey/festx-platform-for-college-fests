@@ -22,6 +22,7 @@ interface EventWithRegistrants {
   date: string;
   time: string;
   background_image_url: string;
+  target_date: string;
   registrants: Registrant[];
 }
 
