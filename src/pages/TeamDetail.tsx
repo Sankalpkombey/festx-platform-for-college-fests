@@ -29,6 +29,7 @@ interface Event {
   background_image_url: string;
   address: string;
   category: string | null;
+  target_date: string;
 }
 
 interface CoreMember {
