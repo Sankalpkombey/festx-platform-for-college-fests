@@ -1,0 +1,1 @@
+UPDATE events SET background_image_url = 'https://neyxanxjqbavbebypipp.supabase.co/storage/v1/object/public/event-images/sports-fest-2026.jpg' WHERE id = '7c1bdfee-9539-4593-9452-145a8ffddb68';
